@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-102",
+  "question_id": "q04",
+  "public_id": "associate-102-q04",
+  "revision": 1,
+  "title": "수치형 변수의 상관관계 (heatmap)",
+  "topic": "visualization",
+  "difficulty": "medium",
+  "prompt": "수치형 변수들의 상관관계를 확인하세요.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 을 사용하세요.\n    - 수치형 컬럼만 사용하여 상관계수를 계산하고 heatmap 을 그리세요. (`df.corr(numeric_only=True)`)\n    - 그래프 안에 상관계수 수치를 표시하세요.\n- pick_minutes 와 상관계수가 가장 높은 변수를 찾아 `답안04` 변수에 문자열 형태로 저장하세요. (예: 답안04='pick_minutes')\n    - 단, pick_minutes 자신은 제외하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "warehouse_orders",
+      "url_path": "content/associate-102/datasets/warehouse_orders.csv",
+      "sha256": "3376dfe0980179ca23c830b98079fb02ec38356cb4a59e1d7e82e5260793ad0c",
+      "size_bytes": 97585,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261202, SHA-256 3376dfe09801"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** heatmap 으로 상관계수 표를 그리고 타깃과 가장 큰 상관을 가진 컬럼을 찾는다.\n\n**핵심 개념:** `df.corr(numeric_only=True)` 로 수치형 컬럼만 상관계수를 계산하고 `annot=True` 로 칸마다 값을 적는다.\n\n```python\nsns.heatmap(df.corr(numeric_only=True), annot=True, fmt='.2f')\nplt.show()\n답안04 = 'items_count'\n```\n\n**기준 결과:** `pick_minutes` 와의 상관계수: `items_count` 0.558 (가장 큼), `sku_diversity` 0.469, `walking_distance_m` 0.463.\n\n**다른 풀이 (수치형만 골라 corr, 소수 첫째 자리):**\n\n```python\nimport matplotlib.pyplot as plt\nsns.heatmap(df.select_dtypes('number').corr(), annot=True, fmt='.1f', cmap='coolwarm')\nplt.show()\n답안04 = 'items_count'\n```\n\n**자주 틀리는 부분:** 자기 자신(1.0)을 답으로 적는 것.\n\n**채점 항목:**\n\n1. 상관계수 행렬 값\n2. 행과 열 컬럼 이름\n3. 칸마다 올바른 상관계수 표시\n4. 답안04 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "sns.heatmap(df.corr(numeric_only=True), annot=True, fmt='.2f')\nplt.show()\n답안04 = 'items_count'\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

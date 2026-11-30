@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.3.0",
+  "pack_id": "associate-102",
+  "title": "AICE Associate 실전형 모의고사 2회차: 물류센터 피킹 소요시간 예측",
+  "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn histplot, barplot, heatmap 해석, pivot_table, 이상치와 결측 처리, 원-핫 인코딩, MinMax 스케일링, 의사결정나무와 랜덤포레스트 회귀, MAE 비교, 특징 중요도, 회귀 딥러닝과 손실 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+  "mode": "production",
+  "mock": false,
+  "time_limit_minutes": 90,
+  "question_count": 14,
+  "questions": [
+    {
+      "question_id": "q01",
+      "public_id": "associate-102-q01",
+      "revision": 1,
+      "title": "라이브러리 임포트와 데이터 읽기",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q01.json",
+      "sha256": "09c39a3d4fb21767a34f195cf7ab2b794aa6e87e300bfdd0a2da5dbfe59e5494"
+    },
+    {
+      "question_id": "q02",
+      "public_id": "associate-102-q02",
+      "revision": 1,
+      "title": "피킹 소요시간 분포 (histplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q02.json",
+      "sha256": "e95b5ffb1de838466b9cbcfba548b2e390828e842af4f2a946137ac3c99b5a6e"
+    },
+    {
+      "question_id": "q03",
+      "public_id": "associate-102-q03",
+      "revision": 1,
+      "title": "근무조별 평균 소요시간 (barplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q03.json",
+      "sha256": "37b6d3f7a02643e256ca8fbc96c6ac98d0f079041c8ae1cb6d17907dbe1d1507"
+    },
+    {
+      "question_id": "q04",
+      "public_id": "associate-102-q04",
+      "revision": 1,
+      "title": "수치형 변수의 상관관계 (heatmap)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q04.json",
+      "sha256": "734eb2d5155187bfe23018c7f9cfbd77f61af351be90a8ff844d1549a65e57a7"
+    },
+    {
+      "question_id": "q05",
+      "public_id": "associate-102-q05",
+      "revision": 1,
+      "title": "구역별 평균 소요시간 (pivot_table)",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q05.json",
+      "sha256": "039e0f999785b724ca0214413cafe9e13affbae253fafa7f405054555bbe8096"
+    },
+    {
+      "question_id": "q06",
+      "public_id": "associate-102-q06",
+      "revision": 1,
+      "title": "이상치와 불필요한 변수 삭제",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q06.json",
+      "sha256": "e6dc548a605766aacdc97cfd3480183275a6e5baca67c297d1d4ab9194e3f9d5"
+    },
+    {
+      "question_id": "q07",
+      "public_id": "associate-102-q07",
+      "revision": 1,
+      "title": "결측치 처리",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q07.json",
+      "sha256": "8fd6d836b054c8acff52fe96bf261ca327e993fa8162b2607c6acda250ebefb2"
+    },
+    {
+      "question_id": "q08",
+      "public_id": "associate-102-q08",
+      "revision": 1,
+      "title": "원-핫 인코딩",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q08.json",
+      "sha256": "c40cb22333d7c1ed1a5ee6488c34c9afa7a1d739b6b38e15c6c0ab055b9ff4de"
+    },
+    {
+      "question_id": "q09",
+      "public_id": "associate-102-q09",
+      "revision": 1,
+      "title": "데이터셋 분리와 MinMax 스케일링",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q09.json",
+      "sha256": "8eb8e46bd99b34b21e58cb1d9d2dc941c570a13a952ec769be7b0144e988b6da"
+    },
+    {
+      "question_id": "q10",
+      "public_id": "associate-102-q10",
+      "revision": 1,
+      "title": "의사결정나무와 랜덤포레스트 회귀 모델 학습",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q10.json",
+      "sha256": "cd478debdcaf6ba46f33307e65c48df6c9c2163ac10f69bb520ccf48a832a5c2"
+    },
+    {
+      "question_id": "q11",
+      "public_id": "associate-102-q11",
+      "revision": 1,
+      "title": "두 회귀 모델의 성능 평가 (MAE)",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q11.json",
+      "sha256": "e47a73c0f33e495f5158bc9411ac9b5b595713acd2280c522e2657ffd44d88e0"
+    },
+    {
+      "question_id": "q12",
+      "public_id": "associate-102-q12",
+      "revision": 1,
+      "title": "특징 중요도 확인",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q12.json",
+      "sha256": "bcd92866006737cf45773837aceb39552ff7a2f66fffd2f84ed7a34b123e9d86"
+    },
+    {
+      "question_id": "q13",
+      "public_id": "associate-102-q13",
+      "revision": 1,
+      "title": "회귀 딥러닝 모델 학습",
+      "topic": "deep_learning",
+      "difficulty": "hard",
+      "file": "q13.json",
+      "sha256": "c1dcd3ae54ab518e95a4e9c6deec891588fd10194d33cad38232f903a892229c"
+    },
+    {
+      "question_id": "q14",
+      "public_id": "associate-102-q14",
+      "revision": 1,
+      "title": "손실 곡선과 저장 모델 시뮬레이션",
+      "topic": "deep_learning",
+      "difficulty": "medium",
+      "file": "q14.json",
+      "sha256": "f7cd4a8c1badf9794bcc3687aef3bc832be5afe5d9891bee5b1cd5d7aa3eee8b"
+    }
+  ],
+  "scenario_md": "물류센터 FulfillLab(가상)의 주문별 피킹 작업 데이터를 읽어들여 데이터를 분석 및 전처리한 후 머신러닝과 딥러닝으로 주문별 피킹 소요시간(**pick_minutes, 분**)을 예측하고 결과를 분석하세요.\n\n- 데이터: `warehouse_orders.csv` (주문 1,500건, 14개 컬럼)\n- 문항 구성: 데이터 확인과 시각화(1~5번), 전처리(6~9번), 머신러닝(10~12번), 딥러닝(13~14번)\n\n> 모든 데이터는 실제 기업이나 개인과 관계없는 합성 데이터입니다.",
+  "datasets": [
+    {
+      "dataset_id": "warehouse_orders",
+      "url_path": "content/associate-102/datasets/warehouse_orders.csv",
+      "sha256": "3376dfe0980179ca23c830b98079fb02ec38356cb4a59e1d7e82e5260793ad0c",
+      "size_bytes": 97585,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261202, SHA-256 3376dfe09801",
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "문자열",
+          "description": "주문 고유 번호 (WO00001~WO01500). 식별용이라 모델 입력에는 쓰지 않습니다."
+        },
+        {
+          "name": "warehouse_zone",
+          "type": "문자열",
+          "description": "상품이 보관된 창고 구역: A, B, C, D"
+        },
+        {
+          "name": "shift",
+          "type": "문자열",
+          "description": "작업 근무조: Morning(오전), Afternoon(오후), Night(야간)"
+        },
+        {
+          "name": "item_category",
+          "type": "문자열",
+          "description": "주문 상품 분류: Grocery(식품), Beauty(뷰티), Electronics(전자), Home(생활)"
+        },
+        {
+          "name": "priority",
+          "type": "문자열",
+          "description": "주문 우선순위: Standard(일반), Express(긴급)"
+        },
+        {
+          "name": "items_count",
+          "type": "정수",
+          "description": "주문에 담긴 상품 수 (개)"
+        },
+        {
+          "name": "sku_diversity",
+          "type": "정수",
+          "description": "주문에 포함된 서로 다른 상품 종류 수 (개, 상품 수 이하)"
+        },
+        {
+          "name": "walking_distance_m",
+          "type": "실수",
+          "description": "피킹 동선의 이동거리 (m)"
+        },
+        {
+          "name": "shelf_levels",
+          "type": "정수",
+          "description": "상품을 꺼내야 하는 선반 높이 단계 수 (1~5)"
+        },
+        {
+          "name": "picker_experience_months",
+          "type": "정수",
+          "description": "작업자 경력 (개월)"
+        },
+        {
+          "name": "congestion_index",
+          "type": "실수",
+          "description": "피킹 시작 시점에 측정한 창고 혼잡도 (0~1, 1에 가까울수록 혼잡)"
+        },
+        {
+          "name": "packing_items",
+          "type": "정수",
+          "description": "별도 포장이 필요한 상품 수 (개)"
+        },
+        {
+          "name": "scanner_errors",
+          "type": "정수",
+          "description": "주문 접수 및 사전 바코드 검증 과정에서 확인된 오류 횟수 (회). 피킹 작업 시작 전에 확인할 수 있는 정보"
+        },
+        {
+          "name": "pick_minutes",
+          "type": "실수",
+          "description": "예측 대상. 상품을 모두 찾아 포장 구역으로 옮기기까지 걸린 시간 (분)"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "name": "acf content build",
+    "version": "0.1.0",
+    "content_contract": "1.3.0"
+  },
+  "source_fingerprint": "bbd039e318390ac7215dc5d61c175e23375f644b3fa4c23d899876ba9337830c",
+  "notebook": {
+    "kind": "question_notebook",
+    "format": "nbformat4.5",
+    "url_path": "content/associate-102/notebooks/associate-102-questions-e03f3f3dd430.ipynb",
+    "sha256": "e03f3f3dd430a33328722259a73a3147ade1e820859ac843d7cdc977028354b9",
+    "size_bytes": 20699,
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  },
+  "grading": {
+    "kind": "grading_bundle",
+    "url_path": "content/associate-102/grading/associate-102-grading-627513f69f5f.json",
+    "sha256": "627513f69f5ff82ad2374734c4f2c8f9c5035cd3670859350e1b2f2986d525b7",
+    "size_bytes": 40965,
+    "engine_version": "1.11.0",
+    "grading_version": "associate-102-g12b18c533fc0",
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  }
+}

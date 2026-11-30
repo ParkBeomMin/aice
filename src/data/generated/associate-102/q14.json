@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-102",
+  "question_id": "q14",
+  "public_id": "associate-102-q14",
+  "revision": 1,
+  "title": "손실 곡선과 저장 모델 시뮬레이션",
+  "topic": "deep_learning",
+  "difficulty": "medium",
+  "prompt": "13번 딥러닝 모델의 학습 과정을 확인하고, 저장한 모델로 시뮬레이션을 하려고 합니다.\n\n---\nMatplotlib 라이브러리를 활용해서 학습 loss 와 검증 loss 를 그래프로 표시하세요.\n- `history` 를 활용하여 1개의 그래프에 학습 loss 와 검증 loss 2가지를 모두 표시하세요.\n- 위 2가지 각각의 범례를 'loss', 'val_loss' 로 표시하세요.\n- 그래프의 타이틀은 'Model Loss' 로 표시하세요.\n- X축에는 'Epochs' 라고 표시하고 Y축에는 'Loss' 라고 표시하세요.\n\n다음 가이드를 따라 시뮬레이션을 진행하세요.\n- load_model 을 사용하여 'best_model.h5' 모델을 `best` 변수로 불러오세요.\n- 셀에 주어진 시뮬레이션 데이터 `simul` 에 대한 예측 결과(피킹 소요시간)를 `sim_pred` 변수에 저장하세요.\n- 예측한 소요시간을 반올림하여 정수로 `답안14` 변수에 저장하세요. (예: 답안14=30)\n---",
+  "starter_code": "simul = np.array([[0.307692, 0.222222, 0.315452, 0.0, 0.614458, 0.187366, 0.2, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]])\n\n# 위 코드를 실행한 후 아래에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "warehouse_orders",
+      "url_path": "content/associate-102/datasets/warehouse_orders.csv",
+      "sha256": "3376dfe0980179ca23c830b98079fb02ec38356cb4a59e1d7e82e5260793ad0c",
+      "size_bytes": 97585,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261202, SHA-256 3376dfe09801"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** history 로 손실 곡선을 그리고 저장한 회귀 모델로 새 주문 1건의 소요시간을 예측한다.\n\n**핵심 개념:** `history.history['loss']`, `['val_loss']` 로 손실 곡선을 그린다. 회귀 모델의 `predict` 결과는 2차원 배열이라 `[0][0]` 으로 값 하나를 꺼내 `round` 로 반올림한다.\n\n```python\nplt.plot(history.history['loss'], label='loss')\nplt.plot(history.history['val_loss'], label='val_loss')\nplt.title('Model Loss')\nplt.xlabel('Epochs')\nplt.ylabel('Loss')\nplt.legend()\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul)\nprint(sim_pred)\n답안14 = int(round(float(sim_pred[0][0])))\n```\n\n**기준 결과:** 주어진 주문의 예측 소요시간은 약 22.00분이라 답은 22.\n\n**다른 풀이 (선 순서를 바꿔 그림, round 사용):**\n\n```python\nsimul = np.array([[0.307692, 0.222222, 0.315452, 0.0, 0.614458, 0.187366, 0.2, 0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]])\nimport matplotlib.pyplot as plt\nplt.figure()\nplt.plot(history.history['val_loss'], label='val_loss')\nplt.plot(history.history['loss'], label='loss')\nplt.legend()\nplt.title('Model Loss')\nplt.xlabel('Epochs')\nplt.ylabel('Loss')\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul, verbose=0)\n답안14 = round(float(sim_pred[0, 0]))\n```\n\n**자주 틀리는 부분:** int() 로 버림하는 것, MAE 곡선을 그리는 것.\n\n**채점 항목:**\n\n1. 제목 Model Loss\n2. 범례 loss, val_loss\n3. x 축 Epochs\n4. y 축 Loss\n5. loss 선은 학습 손실\n6. val_loss 선은 검증 손실\n7. simul 그대로\n8. 저장 모델과 같은 best (구조, 활성화 함수, 가중치)\n9. 저장 모델의 예측값\n10. sim_pred 를 반올림한 정수\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "plt.plot(history.history['loss'], label='loss')\nplt.plot(history.history['val_loss'], label='val_loss')\nplt.title('Model Loss')\nplt.xlabel('Epochs')\nplt.ylabel('Loss')\nplt.legend()\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul)\nprint(sim_pred)\n답안14 = int(round(float(sim_pred[0][0])))\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

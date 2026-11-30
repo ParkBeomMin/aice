@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-105",
+  "question_id": "q12",
+  "public_id": "associate-105-q12",
+  "revision": 1,
+  "title": "특징 중요도 확인",
+  "topic": "machine_learning",
+  "difficulty": "medium",
+  "prompt": "랜덤포레스트 모델이 예측에 어떤 변수를 중요하게 사용했는지 확인하려고 합니다.\n\n---\n아래 가이드를 따라 특징 중요도(feature importance)를 정리하세요.\n- 10번에서 학습한 `rf` 모델의 feature_importances_ 를 활용하세요.\n- 컬럼명이 'Feature'(변수 이름, `X` 의 컬럼), 'Importance'(중요도)인 데이터프레임을 만들어 `fi_df` 변수에 저장하세요.\n- Importance 기준 내림차순으로 정렬하고, 인덱스를 0부터 다시 지정하세요. (`reset_index(drop=True)`)\n- 중요도가 가장 높은 변수 이름을 `답안12` 변수에 문자열 형태로 저장하세요. (예: 답안12='responded')\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "promotion_offers",
+      "url_path": "content/associate-105/datasets/promotion_offers.csv",
+      "sha256": "5e683fcf9ede1ea713edd498976b3751b560d17be2bda1007bc534ad488238b3",
+      "size_bytes": 115132,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261205, SHA-256 5e683fcf9ede"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** feature_importances_ 를 컬럼 이름과 묶어 내림차순으로 정리한다.\n\n**핵심 개념:** `feature_importances_` 는 `X` 의 컬럼 순서와 같은 순서로 들어 있다. 이름과 묶은 뒤 큰 값부터 정렬한다.\n\n```python\nfi_df = pd.DataFrame({'Feature': X.columns, 'Importance': rf.feature_importances_})\nfi_df = fi_df.sort_values(by='Importance', ascending=False).reset_index(drop=True)\nprint(fi_df.head(10))\n답안12 = fi_df.loc[0, 'Feature']\n```\n\n**기준 결과:** 상위 3개: `discount_pct` 0.177, `days_since_last_purchase` 0.150, `email_open_rate` 0.121.\n\n**다른 풀이 (Series 로 정렬 후 DataFrame):**\n\n```python\nimport pandas as pd\ns = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=False)\nfi_df = pd.DataFrame({'Feature': s.index, 'Importance': s.values})\n답안12 = fi_df['Feature'][0]\n```\n\n**자주 틀리는 부분:** ascending 을 빼서 오름차순이 되는 것, reset_index 를 빼는 것.\n\n**채점 항목:**\n\n1. 중요도 내림차순 특징 이름\n2. 중요도 값\n3. 인덱스 0부터\n4. 컬럼 Feature, Importance\n5. 답안12 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "fi_df = pd.DataFrame({'Feature': X.columns, 'Importance': rf.feature_importances_})\nfi_df = fi_df.sort_values(by='Importance', ascending=False).reset_index(drop=True)\nprint(fi_df.head(10))\n답안12 = fi_df.loc[0, 'Feature']\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

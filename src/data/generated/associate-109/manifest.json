@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.3.0",
+  "pack_id": "associate-109",
+  "title": "AICE Associate 실전형 모의고사 9회차: 건강검진 예약 미방문 예측",
+  "summary": "실제 시험과 비슷한 흐름(데이터 확인, countplot, histplot, heatmap 해석, pivot_table, 불필요한 변수와 결측 처리, 원-핫 인코딩 빈칸 채우기, 분할과 표준화, 의사결정나무와 랜덤포레스트 F1 비교, 특징 중요도, 2클래스 softmax 딥러닝과 손실 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+  "mode": "production",
+  "mock": false,
+  "time_limit_minutes": 90,
+  "question_count": 14,
+  "questions": [
+    {
+      "question_id": "q01",
+      "public_id": "associate-109-q01",
+      "revision": 1,
+      "title": "라이브러리 임포트와 데이터 읽기",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q01.json",
+      "sha256": "6e132847aaa777d61e88c4eee41d1f6a11468db360b50cb6929945793f80b551"
+    },
+    {
+      "question_id": "q02",
+      "public_id": "associate-109-q02",
+      "revision": 1,
+      "title": "예약 경로별 미방문 분포 (countplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q02.json",
+      "sha256": "61da485569df9a88fb0754674dc4002747d300638938be0f6f588c0148a1eeb3"
+    },
+    {
+      "question_id": "q03",
+      "public_id": "associate-109-q03",
+      "revision": 1,
+      "title": "예약까지 남은 일수 분포 (histplot)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q03.json",
+      "sha256": "5c82c295b168519e081be6993dc88d72c55f9cd8c7933c5636371fb7f0df5422"
+    },
+    {
+      "question_id": "q04",
+      "public_id": "associate-109-q04",
+      "revision": 1,
+      "title": "수치형 변수의 상관관계 (heatmap)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q04.json",
+      "sha256": "19261a3a6bea4098f3bf38debbba110ebdbd031e3e49aa76cf92eb339d2e5b2f"
+    },
+    {
+      "question_id": "q05",
+      "public_id": "associate-109-q05",
+      "revision": 1,
+      "title": "검진 종류별 미방문률 (pivot_table)",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q05.json",
+      "sha256": "dae02b69cafc6578cdb8c94408af320a8dd5194f3faeba017181db3ffdf4391b"
+    },
+    {
+      "question_id": "q06",
+      "public_id": "associate-109-q06",
+      "revision": 1,
+      "title": "불필요한 변수 삭제",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q06.json",
+      "sha256": "7af068fd90b9ae87102f72c368b8a9fd35cbec09d131935fb7a6c0b091a30eb5"
+    },
+    {
+      "question_id": "q07",
+      "public_id": "associate-109-q07",
+      "revision": 1,
+      "title": "결측치 처리",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q07.json",
+      "sha256": "0dcc134bc643248583cd21cd61559b0651c7e0777642b36f38e4a402003f9089"
+    },
+    {
+      "question_id": "q08",
+      "public_id": "associate-109-q08",
+      "revision": 1,
+      "title": "원-핫 인코딩 (빈칸 채우기)",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q08.json",
+      "sha256": "f257621813a5a611ee48b0077983786e122aa4bce1b817019409d2a5c3dfc097"
+    },
+    {
+      "question_id": "q09",
+      "public_id": "associate-109-q09",
+      "revision": 1,
+      "title": "데이터셋 분리와 스케일링",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q09.json",
+      "sha256": "f71717d8dd5637d2284c9786567577baf21522027ec64c9d33904d83c180f326"
+    },
+    {
+      "question_id": "q10",
+      "public_id": "associate-109-q10",
+      "revision": 1,
+      "title": "의사결정나무와 랜덤포레스트 학습",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q10.json",
+      "sha256": "b79f83ef4d27e2a449bb6209286e8ee01ef605efdca89acb71a55691ed41fff4"
+    },
+    {
+      "question_id": "q11",
+      "public_id": "associate-109-q11",
+      "revision": 1,
+      "title": "두 모델의 성능 평가 (F1-score)",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q11.json",
+      "sha256": "4887ad0bdaf95f6e348b808d7f98a16b4ae17e17ecb08815f27926e7ce41a9df"
+    },
+    {
+      "question_id": "q12",
+      "public_id": "associate-109-q12",
+      "revision": 1,
+      "title": "특징 중요도 확인",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q12.json",
+      "sha256": "e19f65a16354cc51f6777e8ac89c19da2d9c0b89075eb2587322610dd7c1db26"
+    },
+    {
+      "question_id": "q13",
+      "public_id": "associate-109-q13",
+      "revision": 1,
+      "title": "딥러닝 분류 모델 학습 (softmax)",
+      "topic": "deep_learning",
+      "difficulty": "hard",
+      "file": "q13.json",
+      "sha256": "d0c92348346018e51b676fb3fdc528b1e96b49cc9fd743aac1781ecc7567ae7d"
+    },
+    {
+      "question_id": "q14",
+      "public_id": "associate-109-q14",
+      "revision": 1,
+      "title": "손실 곡선과 저장 모델 시뮬레이션",
+      "topic": "deep_learning",
+      "difficulty": "medium",
+      "file": "q14.json",
+      "sha256": "f4cea77ea212b48378c937b15dd1568cc4b70db63e4760bd8b637da3e751d87d"
+    }
+  ],
+  "scenario_md": "검진센터 CareCheck(가상)의 예약 데이터를 읽어들여 데이터를 분석 및 전처리한 후 머신러닝과 딥러닝으로 예약자의 미방문 여부(**no_show: 1 미방문, 0 방문**)를 예측하고 결과를 분석하세요.\n\n- 데이터: `checkup_bookings.csv` (예약 1,750건, 14개 컬럼)\n- 문항 구성: 데이터 확인과 시각화(1~5번), 전처리(6~9번), 머신러닝(10~12번), 딥러닝(13~14번)\n\n> 모든 데이터는 실제 개인과 관계없는 합성 데이터입니다.",
+  "datasets": [
+    {
+      "dataset_id": "checkup_bookings",
+      "url_path": "content/associate-109/datasets/checkup_bookings.csv",
+      "sha256": "7ca011850295c6a54fe598bb17bf34d8b9417787ff640e06215b40d08bf65ff2",
+      "size_bytes": 89856,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261209, SHA-256 7ca011850295",
+      "columns": [
+        {
+          "name": "reservation_id",
+          "type": "문자열",
+          "description": "가상 예약 번호 (HC00001~HC01750). 식별용이라 모델 입력에는 쓰지 않습니다."
+        },
+        {
+          "name": "clinic_type",
+          "type": "문자열",
+          "description": "검진 종류: General(일반), Dental(치과), Screening(정밀)"
+        },
+        {
+          "name": "booking_channel",
+          "type": "문자열",
+          "description": "예약 경로: App, Web, Phone"
+        },
+        {
+          "name": "appointment_weekday",
+          "type": "정수",
+          "description": "예약 요일 (0: 월요일 ~ 6: 일요일)"
+        },
+        {
+          "name": "lead_days",
+          "type": "정수",
+          "description": "예약한 날부터 예약일까지 남은 일수 (1~100)"
+        },
+        {
+          "name": "reminder_sent",
+          "type": "정수",
+          "description": "예약 전날 18시까지 안내 문자를 보냈으면 1"
+        },
+        {
+          "name": "prior_no_shows",
+          "type": "정수",
+          "description": "과거 미방문 횟수 (0~5)"
+        },
+        {
+          "name": "visits_12m",
+          "type": "정수",
+          "description": "최근 12개월 방문 횟수"
+        },
+        {
+          "name": "travel_minutes",
+          "type": "실수",
+          "description": "예상 이동 시간 (분). 일부 결측"
+        },
+        {
+          "name": "slot_popularity",
+          "type": "실수",
+          "description": "예약 시간대 인기도 (0~1)"
+        },
+        {
+          "name": "appointment_hour",
+          "type": "정수",
+          "description": "예약 시각 (8~18시)"
+        },
+        {
+          "name": "digital_checkin_enabled",
+          "type": "정수",
+          "description": "모바일 사전 접수를 켰으면 1"
+        },
+        {
+          "name": "weather_forecast_alert",
+          "type": "정수",
+          "description": "예약 전날 발표된 예약일 기상 특보가 있으면 1"
+        },
+        {
+          "name": "no_show",
+          "type": "정수",
+          "description": "미방문 여부 (1: 미방문, 0: 방문). 예측 대상"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "name": "acf content build",
+    "version": "0.1.0",
+    "content_contract": "1.3.0"
+  },
+  "source_fingerprint": "348a51e2485aa81db7910e65520d344d1b30bfbe7540dc74fa27e2e2a2c1706f",
+  "notebook": {
+    "kind": "question_notebook",
+    "format": "nbformat4.5",
+    "url_path": "content/associate-109/notebooks/associate-109-questions-b37d70955bae.ipynb",
+    "sha256": "b37d70955baecfca113a8de9e326e22fc4baf6e995d237264b1fedc28b8b85e0",
+    "size_bytes": 21007,
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  },
+  "grading": {
+    "kind": "grading_bundle",
+    "url_path": "content/associate-109/grading/associate-109-grading-dd18045acb0b.json",
+    "sha256": "dd18045acb0b04e6d42ef6ec859ba9ead30db51bd732d6c54a3b4b9f15849be2",
+    "size_bytes": 40028,
+    "engine_version": "1.11.0",
+    "grading_version": "associate-109-ge44fbacad4b9",
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-107",
+  "question_id": "q07",
+  "public_id": "associate-107-q07",
+  "revision": 1,
+  "title": "결측치 처리",
+  "topic": "preprocessing",
+  "difficulty": "medium",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 결측치 처리는 필수입니다.\n\n---\n아래 가이드를 따라 결측치를 처리하세요.\n- 대상 데이터프레임: `df_del`\n- 각 컬럼별 결측치 개수를 확인하는 코드를 작성하세요.\n- 전체 결측치 개수를 `답안07` 변수에 저장하세요. (예: 답안07=10)\n- vibration_mm_s 컬럼의 결측치는 중앙값으로 대체하세요.\n- pressure_bar 컬럼의 결측치는 평균값으로 대체하세요.\n- 결측치 처리가 반영된 결과를 새로운 데이터프레임 변수명 `df_na` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 컬럼마다 다른 통계(중앙값, 평균)로 결측을 채운다.\n\n**핵심 개념:** 결측을 채울 때는 컬럼마다 다른 통계를 쓸 수 있다. 중앙값은 이상치 영향을 덜 받고, 평균은 전체 수준을 유지한다. `fillna` 에 딕셔너리를 넘기면 한 번에 채울 수 있다.\n\n```python\nprint(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['vibration_mm_s'] = df_na['vibration_mm_s'].fillna(df_na['vibration_mm_s'].median())\ndf_na['pressure_bar'] = df_na['pressure_bar'].fillna(df_na['pressure_bar'].mean())\n```\n\n**기준 결과:** `df_del` 전체 결측 166개 (`vibration_mm_s` 91개, `pressure_bar` 75개). 채운 뒤 `df_na` 결측 0개.\n\n**다른 풀이 (fillna 에 딕셔너리):**\n\n```python\nprint(df_del.isnull().sum())\n답안07 = 166\ndf_na = df_del.fillna({'vibration_mm_s': df_del['vibration_mm_s'].median(), 'pressure_bar': df_del['pressure_bar'].mean()})\n```\n\n**자주 틀리는 부분:** 두 컬럼의 통계를 바꿔 쓰는 것, dropna 로 행을 지우는 것.\n\n**채점 항목:**\n\n1. 답안07 정답\n2. vibration_mm_s 중앙값으로 채움\n3. pressure_bar 평균으로 채움\n4. 다른 컬럼은 그대로\n5. df_del 은 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "print(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['vibration_mm_s'] = df_na['vibration_mm_s'].fillna(df_na['vibration_mm_s'].median())\ndf_na['pressure_bar'] = df_na['pressure_bar'].fillna(df_na['pressure_bar'].mean())\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

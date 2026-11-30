@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-110",
+  "question_id": "q11",
+  "public_id": "associate-110-q11",
+  "revision": 1,
+  "title": "두 모델의 재현율 비교",
+  "topic": "evaluation",
+  "difficulty": "medium",
+  "prompt": "10번에서 학습한 두 모델의 성능을 평가하려고 합니다.\n\n---\n취소될 예약을 최대한 놓치지 않는 것이 중요하므로 재현율(Recall)로 성능을 비교하려고 합니다.\n- 성능 평가는 검증 데이터셋(`X_valid`, `y_valid`)을 활용하세요.\n- `lr` 모델로 y값을 예측(predict)하여 `y_pred_lr` 에 저장하세요.\n- `rfc` 모델로 y값을 예측(predict)하여 `y_pred_rfc` 에 저장하세요.\n- 검증 정답(`y_valid`)과 각 예측값의 recall 을 구하여 `lr_recall`, `rfc_recall` 변수에 저장하세요.\n- recall 이 더 높은 모델의 이름을 `답안11` 변수에 저장하세요.\n    - 예) 답안11='LogisticRegression' 혹은 답안11='RandomForestClassifier'\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "hotel_bookings",
+      "url_path": "content/associate-110/datasets/hotel_bookings.csv",
+      "sha256": "1089d769a53456db5ac12aff55f45d866653f19fad3cbccff50406f48c97b8f8",
+      "size_bytes": 144239,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261210, SHA-256 1089d769a534"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 재현율(recall)로 두 모델을 비교한다.\n\n**핵심 개념:** 재현율(recall)은 실제 취소(1) 가운데 모델이 취소로 맞힌 비율이다. `recall_score(정답, 예측)` 순서로 넣는다.\n\n```python\nfrom sklearn.metrics import recall_score\ny_pred_lr = lr.predict(X_valid)\ny_pred_rfc = rfc.predict(X_valid)\nlr_recall = recall_score(y_valid, y_pred_lr)\nrfc_recall = recall_score(y_valid, y_pred_rfc)\nprint('LogisticRegression:', lr_recall, 'RandomForestClassifier:', rfc_recall)\n답안11 = 'LogisticRegression' if lr_recall > rfc_recall else 'RandomForestClassifier'\n```\n\n**기준 결과:** 로지스틱 회귀 0.4333, 랜덤포레스트 0.3533 으로 로지스틱 회귀가 더 높다. 답은 'LogisticRegression'.\n\n**다른 풀이 (직접 계산):**\n\n```python\ny_pred_lr = lr.predict(X_valid)\ny_pred_rfc = rfc.predict(X_valid)\nimport numpy as np\nyv = np.asarray(y_valid)\nlr_recall = ((y_pred_lr == 1) & (yv == 1)).sum() / (yv == 1).sum()\nrfc_recall = ((y_pred_rfc == 1) & (yv == 1)).sum() / (yv == 1).sum()\n답안11 = 'LogisticRegression'\n```\n\n**자주 틀리는 부분:** 정밀도(precision)나 정확도로 비교하는 것.\n\n**채점 항목:**\n\n1. lr 예측\n2. rfc 예측\n3. lr 재현율\n4. rfc 재현율\n5. 재현율이 더 높은 모델\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.metrics import recall_score\ny_pred_lr = lr.predict(X_valid)\ny_pred_rfc = rfc.predict(X_valid)\nlr_recall = recall_score(y_valid, y_pred_lr)\nrfc_recall = recall_score(y_valid, y_pred_rfc)\nprint('LogisticRegression:', lr_recall, 'RandomForestClassifier:', rfc_recall)\n답안11 = 'LogisticRegression' if lr_recall > rfc_recall else 'RandomForestClassifier'\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

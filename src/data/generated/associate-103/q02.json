@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q02",
+  "public_id": "associate-103-q02",
+  "revision": 1,
+  "title": "지역별 이상 로그인 분포 (countplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "접속 지역(region_group)에 따른 이상 로그인 여부(suspicious_login)의 분포를 확인해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 countplot 을 활용하세요.\n    - x: region_group, hue: suspicious_login\n- 출력된 그래프를 보고 해석한 것으로 옳은 선택지를 골라 `답안02` 변수에 저장하세요. (예: 답안02=1)\n    1. 모든 지역에서 정상 로그인(0)이 이상 로그인(1)보다 많다.\n    2. Overseas 지역의 이상 로그인(1)은 50건 이상이다.\n    3. Nearby 지역의 이상 로그인(1)은 Domestic 지역보다 많다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** countplot 에 hue 를 주어 범주별 개수를 두 그룹으로 나눠 비교한다.\n\n**핵심 개념:** `hue` 를 지정하면 x 축 범주마다 막대가 hue 값 수만큼 나뉜다. 지역 3개 x 이상 여부 2개로 막대 6개가 그려진다.\n\n```python\nimport matplotlib.pyplot as plt\nsns.countplot(data=df, x='region_group', hue='suspicious_login')\nplt.show()\n답안02 = 1\n```\n\n**기준 결과:** Domestic 0:1065, 1:183, Nearby 0:303, 1:58, Overseas 0:164, 1:27. 모든 지역에서 정상 로그인이 더 많으므로 1번이 옳다.\n\n**다른 풀이 (order 와 palette 지정):**\n\n```python\nimport matplotlib.pyplot as plt\nsns.countplot(data=df, x='region_group', hue='suspicious_login', order=['Overseas', 'Nearby', 'Domestic'], palette='Set2')\nplt.show()\n답안02 = 1\n```\n\n**자주 틀리는 부분:** hue 를 빼서 이상 여부 구분이 사라지는 것.\n\n**채점 항목:**\n\n1. 지역별, 이상 로그인 여부별 실제 건수 막대\n2. 답안02 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import matplotlib.pyplot as plt\nsns.countplot(data=df, x='region_group', hue='suspicious_login')\nplt.show()\n답안02 = 1\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-102",
+  "question_id": "q03",
+  "public_id": "associate-102-q03",
+  "revision": 1,
+  "title": "근무조별 평균 소요시간 (barplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "근무조(shift)에 따라 피킹 소요시간(pick_minutes)의 평균을 비교해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 barplot 을 활용하세요.\n    - x: shift, y: pick_minutes (막대 높이는 기본값인 평균)\n- 출력된 그래프와 다른 해석을 하는 선택지를 골라 `답안03` 변수에 저장하세요. (예: 답안03=1)\n    1. Night 근무조의 평균 소요시간이 가장 길다.\n    2. Morning 근무조의 평균 소요시간이 가장 짧다.\n    3. 세 근무조의 평균 소요시간은 모두 24분 이상이다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "warehouse_orders",
+      "url_path": "content/associate-102/datasets/warehouse_orders.csv",
+      "sha256": "3376dfe0980179ca23c830b98079fb02ec38356cb4a59e1d7e82e5260793ad0c",
+      "size_bytes": 97585,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261202, SHA-256 3376dfe09801"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** barplot 의 막대 높이가 범주별 평균이라는 점을 이해하고 비교한다.\n\n**핵심 개념:** seaborn barplot 은 기본으로 범주별 평균을 막대 높이로 그리고, 위에 신뢰구간 선을 함께 그린다.\n\n```python\nsns.barplot(data=df, x='shift', y='pick_minutes')\nplt.show()\n답안03 = 2\n```\n\n**기준 결과:** 근무조별 평균: Night 26.74분, Morning 24.93분, Afternoon 24.58분. 가장 짧은 것은 Afternoon 이므로 2번이 다른 해석이다.\n\n**다른 풀이 (order 지정, 오차 막대 없음):**\n\n```python\nimport matplotlib.pyplot as plt\nsns.barplot(data=df, x='shift', y='pick_minutes', order=['Morning', 'Afternoon', 'Night'], errorbar=None)\nplt.show()\n답안03 = 2\n```\n\n**자주 틀리는 부분:** 막대 높이를 개수로 읽는 것.\n\n**채점 항목:**\n\n1. 근무조별 평균 막대\n2. 답안03 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "sns.barplot(data=df, x='shift', y='pick_minutes')\nplt.show()\n답안03 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

@@ -1097,14 +1097,71 @@ def _probe(p):
             if abs(got - float(cm.loc[ry, cx])) > 0.5 * 10 ** (-d) + 1e-9:
                 return False
         return len(seen) == n * n
+    if k == "cell_hist_match":
+        # (엔진 1.11.0) 이 셀 첫 그래프의 히스토그램 막대가 source[column] (결측 제외) 의 numpy.histogram(bins) 와 같은지 (구간 경계와 빈도)
+        import numpy as np
+        figs = _g_last["figures"]
+        if not figs:
+            return False
+        col, bins = p.get("column"), p.get("bins")
+        df = _df(p["source"])
+        if col not in df.columns or not isinstance(bins, int) or isinstance(bins, bool) or not 1 <= bins <= 100:
+            raise _ProbeError("히스토그램 설정 오류")
+        counts, edges = np.histogram(df[col].dropna().to_numpy(dtype=float), bins=bins)
+        rects = [x for x in figs[0].get("rects", []) if x[2] != 0 or True]
+        if len(rects) != bins:
+            return False
+        xs = np.array([x[0] for x in rects]); ws = np.array([x[1] for x in rects]); hs = np.array([x[2] for x in rects])
+        return bool(np.allclose(xs, edges[:-1], atol=1e-6, rtol=1e-9) and np.allclose(xs + ws, edges[1:], atol=1e-6, rtol=1e-9) and np.allclose(hs, counts, atol=1e-9))
+    if k == "cell_scatter_match":
+        # (엔진 1.11.0) 이 셀 첫 그래프의 산점도 점 (x, y) 쌍이 source 의 (x_column, y_column) 쌍(결측 행 제외)과 순서 무관 같은지
+        import numpy as np
+        figs = _g_last["figures"]
+        sc = figs[0].get("scatter") if figs else None
+        if not sc:
+            return False
+        df = _df(p["source"])
+        xc, yc = p.get("x_column"), p.get("y_column")
+        if xc not in df.columns or yc not in df.columns:
+            raise _ProbeError("컬럼이 없습니다")
+        got = np.asarray(sc, dtype=float); exp = df[[xc, yc]].dropna().to_numpy(dtype=float)
+        if got.shape != exp.shape:
+            return False
+        got = got[np.lexsort((got[:, 1], got[:, 0]))]; exp = exp[np.lexsort((exp[:, 1], exp[:, 0]))]
+        return bool(np.allclose(got, exp, atol=1e-6, rtol=1e-9))
+    if k == "group_stat":
+        # (엔진 1.11.0) source 를 x_column 으로 나눈 y_column 통계 (mean, median, sum). {x: {"": 값}} (bar_table 과 같은 모양, seaborn barplot 비교용)
+        df = _df(p["source"])
+        xc, yc, st = p.get("x_column"), p.get("y_column"), p.get("stat", "mean")
+        if xc not in df.columns or yc not in df.columns or st not in ("mean", "median", "sum"):
+            raise _ProbeError("설정 오류")
+        g2 = getattr(df.groupby(xc)[yc], st)()
+        return {str(key): {"": round(float(v), 9)} for key, v in g2.items()}
+    if k == "first_value":
+        # (엔진 1.11.0) var 의 첫 값을 digits 자리로 반올림 (digits 0 이면 정수). 회귀 예측 답 독립 검산용
+        import numpy as np
+        try:
+            a = np.asarray(_var(p["var"]), dtype=float).reshape(-1)
+        except (TypeError, ValueError):
+            raise _ProbeError(f"{p['var']} 가 숫자 배열이 아닙니다")
+        if a.size == 0 or not np.isfinite(a[0]):
+            raise _ProbeError(f"{p['var']} 에 값이 없습니다")
+        d = int(p.get("digits", 0))
+        if not 0 <= d <= 4:
+            raise _ProbeError("digits 범위 오류")
+        return int(round(float(a[0]))) if d == 0 else round(float(a[0]), d)
     if k == "threshold_yn":
         # (엔진 1.11.0) var 의 첫 값이 threshold 이상이면 'Y', 아니면 'N' (학생 예측값으로 독립 검산)
         import numpy as np
         th = p.get("threshold", 0.5)
         try:
-            a = np.asarray(_var(p["var"]), dtype=float).reshape(-1)
+            a = np.asarray(_var(p["var"]), dtype=float)
         except (TypeError, ValueError):
             raise _ProbeError(f"{p['var']} 가 숫자 배열이 아닙니다")
+        if a.ndim == 2 and a.shape[1] == 2 and a.shape[0] >= 1:
+            # 2열 softmax 출력 (to_categorical): 1번 클래스 확률이 더 크면 'Y'
+            return "Y" if int(np.argmax(a[0])) == 1 else "N"
+        a = a.reshape(-1)
         if a.size == 0 or not np.isfinite(a[0]):
             raise _ProbeError(f"{p['var']} 에 값이 없습니다")
         return "Y" if float(a[0]) >= float(th) else "N"
@@ -1136,7 +1193,11 @@ def _probe(p):
             raise _ProbeError("분할 설정 오류")
         X = df.drop(columns=drop); y = df[tgt]
         Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=float(ts), random_state=rs, stratify=(y if p.get("stratify") is True else None))
-        sc = StandardScaler().fit(Xtr)
+        if p.get("scaler_kind", "standard") == "minmax":
+            from sklearn.preprocessing import MinMaxScaler
+            sc = MinMaxScaler().fit(Xtr)
+        else:
+            sc = StandardScaler().fit(Xtr)
         exp = {"X_train": sc.transform(Xtr), "X_test": sc.transform(Xte), "y_train": ytr.to_numpy(), "y_test": yte.to_numpy()}
         res = {}
         for key, vn in (p.get("outputs") or {}).items():
@@ -1472,7 +1533,15 @@ def _g_tick_label(ax, x):
 def _g_fig_tables(ax):
     # (엔진 1.11.0) 그래프 데이터 검증용: 막대 표 {x 눈금: 높이들(정렬)}, 상자 표 {x 눈금: [Q1, 중앙값, Q3]}, 히트맵 값과 눈금, 범례 글자별 선 y 값
     import numpy as np
-    out = {"bar_table": {}, "box_table": {}, "heatmap": None, "legend_lines": {}}
+    out = {"bar_table": {}, "box_table": {}, "heatmap": None, "legend_lines": {}, "rects": [], "scatter": None}
+    rs = [q for q in ax.patches if type(q).__name__ == "Rectangle"]
+    if len(rs) <= 400:
+        out["rects"] = sorted([[float(q.get_x()), float(q.get_width()), float(q.get_height())] for q in rs])
+    pts = [np.asarray(c.get_offsets(), dtype=float) for c in ax.collections if type(c).__name__ == "PathCollection" and len(c.get_offsets())]
+    if pts:
+        allp = np.concatenate(pts)
+        if allp.ndim == 2 and allp.shape[1] == 2 and len(allp) <= 20000:
+            out["scatter"] = allp.tolist()
     # 막대 색 -> 범례 글자 (hue). 범례가 없으면 ""
     colmap = {}
     lg = ax.get_legend()

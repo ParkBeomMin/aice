@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.3.0",
+  "pack_id": "associate-110",
+  "title": "AICE Associate 실전형 모의고사 10회차: 호텔 예약 취소 예측",
+  "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn countplot, scatterplot, heatmap 해석, 이상치와 결측 처리, 원-핫 인코딩, 분할과 MinMax 스케일링, 로지스틱 회귀와 랜덤포레스트, 재현율 비교, 특징 중요도, BatchNormalization 을 넣은 딥러닝과 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+  "mode": "production",
+  "mock": false,
+  "time_limit_minutes": 90,
+  "question_count": 14,
+  "questions": [
+    {
+      "question_id": "q01",
+      "public_id": "associate-110-q01",
+      "revision": 1,
+      "title": "라이브러리 임포트와 데이터 읽기",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q01.json",
+      "sha256": "38adbe66e76de07b379802ee888d54cd6b0125cce7876a54e02d2f4b0a30a21d"
+    },
+    {
+      "question_id": "q02",
+      "public_id": "associate-110-q02",
+      "revision": 1,
+      "title": "보증금 유형별 취소 분포 (countplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q02.json",
+      "sha256": "6d37e7cb0a027f6bfbf8e6b50a68f5e82eed10ed61f322efd79f7b8b4544031f"
+    },
+    {
+      "question_id": "q03",
+      "public_id": "associate-110-q03",
+      "revision": 1,
+      "title": "숙박 일수와 주말 박수의 관계 (scatterplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q03.json",
+      "sha256": "6bda8d165e36c53a6d046a55e10cc9b6d5d2d58204c37dbf389ed1bfd4826c9b"
+    },
+    {
+      "question_id": "q04",
+      "public_id": "associate-110-q04",
+      "revision": 1,
+      "title": "수치형 변수의 상관관계 (heatmap)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q04.json",
+      "sha256": "d5e255f1338d220d411fae75693ad23d4216b3e2266fbaf1eafa0ad25790e28c"
+    },
+    {
+      "question_id": "q05",
+      "public_id": "associate-110-q05",
+      "revision": 1,
+      "title": "객실 등급별 취소율 (groupby)",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q05.json",
+      "sha256": "9e39d1948c7f5c0024f48825f859d97740c03362c9ddfdf354d043443a6b9949"
+    },
+    {
+      "question_id": "q06",
+      "public_id": "associate-110-q06",
+      "revision": 1,
+      "title": "이상치와 불필요한 변수 삭제",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q06.json",
+      "sha256": "526edae33e88a4e81d95a5e978f950ab31d6e0e4e23888588813d6744bf9a2dc"
+    },
+    {
+      "question_id": "q07",
+      "public_id": "associate-110-q07",
+      "revision": 1,
+      "title": "결측치 처리",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q07.json",
+      "sha256": "80c7cd544d20eee4fec892405d0bf3d369aa68e7933468ccccb51c5167535898"
+    },
+    {
+      "question_id": "q08",
+      "public_id": "associate-110-q08",
+      "revision": 1,
+      "title": "원-핫 인코딩 (빈칸 채우기)",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q08.json",
+      "sha256": "51d4cb700d87bdfb8180cfba971aa75fa48f198a520098bc48064d3d2a040014"
+    },
+    {
+      "question_id": "q09",
+      "public_id": "associate-110-q09",
+      "revision": 1,
+      "title": "데이터셋 분리와 스케일링",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q09.json",
+      "sha256": "8da66be535e7cfe8a15fa5b2b920a3af21b3e735057670837a8766776dc9f82a"
+    },
+    {
+      "question_id": "q10",
+      "public_id": "associate-110-q10",
+      "revision": 1,
+      "title": "로지스틱 회귀와 랜덤포레스트 학습",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q10.json",
+      "sha256": "2ae7db90948249025544a1eabc0a9c3d4d7e13fe9984b4f1686c1095b0b5e3cd"
+    },
+    {
+      "question_id": "q11",
+      "public_id": "associate-110-q11",
+      "revision": 1,
+      "title": "두 모델의 재현율 비교",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q11.json",
+      "sha256": "9523154454183710a55563a87fd6997135341dc41fe1ae3af7cf449cfd94321e"
+    },
+    {
+      "question_id": "q12",
+      "public_id": "associate-110-q12",
+      "revision": 1,
+      "title": "특징 중요도 확인",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q12.json",
+      "sha256": "938746e077f9f4579564124b62e2a7ccd779834dc99ef18d0a386cd29c59a0d5"
+    },
+    {
+      "question_id": "q13",
+      "public_id": "associate-110-q13",
+      "revision": 1,
+      "title": "딥러닝 모델 학습",
+      "topic": "deep_learning",
+      "difficulty": "hard",
+      "file": "q13.json",
+      "sha256": "92f108c37422ff4eccb1a9f325fd89e160ba8b6b05a0f1b42814c7950f88a411"
+    },
+    {
+      "question_id": "q14",
+      "public_id": "associate-110-q14",
+      "revision": 1,
+      "title": "학습 곡선과 저장 모델 시뮬레이션",
+      "topic": "deep_learning",
+      "difficulty": "medium",
+      "file": "q14.json",
+      "sha256": "ce71fcf69ff2860c8390ec548e7755e3539256ce09403dee987e3544a274ab03"
+    }
+  ],
+  "scenario_md": "가상의 호텔 체인 StayWell 의 예약 데이터를 읽어들여 데이터를 분석 및 전처리한 후 머신러닝과 딥러닝으로 예약 취소 여부(**is_cancelled: 1 취소, 0 유지**)를 예측하고 결과를 분석하세요.\n\n- 데이터: `hotel_bookings.csv` (예약 2,200건, 14개 컬럼)\n- 문항 구성: 데이터 확인과 시각화(1~5번), 전처리(6~9번), 머신러닝(10~12번), 딥러닝(13~14번)\n\n> 모든 데이터는 실제 개인과 관계없는 합성 데이터입니다.",
+  "datasets": [
+    {
+      "dataset_id": "hotel_bookings",
+      "url_path": "content/associate-110/datasets/hotel_bookings.csv",
+      "sha256": "1089d769a53456db5ac12aff55f45d866653f19fad3cbccff50406f48c97b8f8",
+      "size_bytes": 144239,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261210, SHA-256 1089d769a534",
+      "columns": [
+        {
+          "name": "reservation_id",
+          "type": "문자열",
+          "description": "예약 번호 (HT00001~HT02200). 식별용이라 모델 입력에는 쓰지 않습니다."
+        },
+        {
+          "name": "market_segment",
+          "type": "문자열",
+          "description": "고객 유형: Leisure(여가), Business(출장), Group(단체)"
+        },
+        {
+          "name": "booking_channel",
+          "type": "문자열",
+          "description": "예약 경로: Direct(직접), Agency(대행사), Corporate(기업)"
+        },
+        {
+          "name": "room_type",
+          "type": "문자열",
+          "description": "객실 등급: Standard, Deluxe, Suite"
+        },
+        {
+          "name": "lead_days",
+          "type": "정수",
+          "description": "예약일부터 투숙일까지 남은 일수 (0~300). 일부 매우 긴 값"
+        },
+        {
+          "name": "stay_nights",
+          "type": "정수",
+          "description": "숙박 일수 (1~15)"
+        },
+        {
+          "name": "adults_count",
+          "type": "정수",
+          "description": "성인 수"
+        },
+        {
+          "name": "children_count",
+          "type": "정수",
+          "description": "어린이 수"
+        },
+        {
+          "name": "deposit_type",
+          "type": "문자열",
+          "description": "보증금 유형: NoDeposit(없음), Partial(일부), Full(전액)"
+        },
+        {
+          "name": "previous_cancellations",
+          "type": "정수",
+          "description": "과거 취소 횟수"
+        },
+        {
+          "name": "special_requests",
+          "type": "정수",
+          "description": "특별 요청 수"
+        },
+        {
+          "name": "weekend_nights",
+          "type": "정수",
+          "description": "숙박 일수 가운데 주말 박수 (숙박 일수 이하)"
+        },
+        {
+          "name": "price_per_night",
+          "type": "실수",
+          "description": "1박 요금 (원). 일부 결측"
+        },
+        {
+          "name": "is_cancelled",
+          "type": "정수",
+          "description": "취소 여부 (1: 취소, 0: 유지). 예측 대상"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "name": "acf content build",
+    "version": "0.1.0",
+    "content_contract": "1.3.0"
+  },
+  "source_fingerprint": "e06f0db5eab08c345da8d7396f9803482e1d75789e1fbb9964a956f167303b10",
+  "notebook": {
+    "kind": "question_notebook",
+    "format": "nbformat4.5",
+    "url_path": "content/associate-110/notebooks/associate-110-questions-0e3661996741.ipynb",
+    "sha256": "0e366199674173fffd8c32e158876de49fd7ef7be8421fa4e06d3370b9f35917",
+    "size_bytes": 20617,
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  },
+  "grading": {
+    "kind": "grading_bundle",
+    "url_path": "content/associate-110/grading/associate-110-grading-39d35f99ed06.json",
+    "sha256": "39d35f99ed062e81fad0b4c66fb0e190c87a89c384155e09af928988ddc77f2f",
+    "size_bytes": 41137,
+    "engine_version": "1.11.0",
+    "grading_version": "associate-110-g99ae2ac24200",
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-107",
+  "question_id": "q08",
+  "public_id": "associate-107-q08",
+  "revision": 1,
+  "title": "원-핫 인코딩 (빈칸 채우기)",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "원-핫 인코딩(One-hot encoding)은 범주형 변수를 1과 0의 이진형 벡터로 변환하기 위하여 사용하는 방법입니다.\n\n---\n아래 코드는 주어진 컬럼 리스트(`cols`)를 원-핫 인코딩하는 코드입니다.\n주어진 코드를 확인한 뒤, < blank 1 > 과 < blank 2 > 부분을 채워 코드를 완성하고 실행하세요.\n- 대상 데이터프레임: `df_na`\n- 변환된 값은 0과 1의 정수(int)로 표시하세요.\n- 전처리 반영된 결과를 데이터프레임 변수 `df_preset` 에 저장하세요.\n\n```python\ncols = ['plant', 'line_id', 'material_grade', 'operator_shift']\ndf_preset = pd.< blank 1 >(df_na, < blank 2 >=cols, dtype=int)\n```\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** get_dummies 의 columns 인자로 지정한 컬럼만 원-핫 인코딩한다.\n\n**핵심 개념:** 빈칸은 `get_dummies` 와 `columns` 다. `dtype=int` 가 없으면 True/False 로 만들어진다.\n\n```python\ncols = ['plant', 'line_id', 'material_grade', 'operator_shift']\ndf_preset = pd.get_dummies(df_na, columns=cols, dtype=int)\nprint(df_preset.shape)\n```\n\n**기준 결과:** 범주 3+4+3+3=13개가 원-핫 컬럼이 되어 `df_preset` 2,079행 22열.\n\n**다른 풀이 (컬럼 리스트를 직접 넣음):**\n\n```python\nimport pandas as pd\ndf_preset = pd.get_dummies(df_na, columns=['plant', 'line_id', 'material_grade', 'operator_shift'], dtype=int)\n```\n\n**자주 틀리는 부분:** dtype 를 빼서 bool 컬럼이 되는 것, drop_first=True.\n\n**채점 항목:**\n\n1. 주어진 4개 컬럼 원-핫 (df_na 기준 재계산)\n2. 컬럼 순서 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "cols = ['plant', 'line_id', 'material_grade', 'operator_shift']\ndf_preset = pd.get_dummies(df_na, columns=cols, dtype=int)\nprint(df_preset.shape)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

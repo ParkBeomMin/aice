@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-104",
+  "question_id": "q09",
+  "public_id": "associate-104-q09",
+  "revision": 1,
+  "title": "데이터셋 분리와 MinMax 스케일링",
+  "topic": "preprocessing",
+  "difficulty": "medium",
+  "prompt": "훈련과 검증 각각에 사용할 데이터셋을 분리하려고 합니다.\n\n---\nenergy_kwh 컬럼을 `y` 로, 나머지 컬럼을 `X` 로 할당한 후, 훈련 데이터셋과 검증 데이터셋으로 분리하세요.\n추가로 가이드를 따라서 훈련 데이터셋과 검증 데이터셋에 스케일링을 수행하세요.\n- 대상 데이터프레임: `df_preset`\n- 훈련과 검증 데이터셋 분리\n    - 훈련 데이터셋 label: `y_train`, 훈련 데이터셋 Feature: `X_train`\n    - 검증 데이터셋 label: `y_valid`, 검증 데이터셋 Feature: `X_valid`\n    - 훈련 데이터셋과 검증 데이터셋의 비율은 80:20\n    - random_state: 42\n    - Scikit-learn 의 train_test_split 함수를 활용하세요.\n- MinMaxScaler 스케일링 수행 (최솟값 0, 최댓값 1)\n    - 훈련 데이터셋의 Feature 는 MinMaxScaler 의 fit_transform 함수를 활용하여 `X_train` 변수로 할당\n    - 검증 데이터셋의 Feature 는 MinMaxScaler 의 transform 함수를 활용하여 `X_valid` 변수로 할당\n- 분리된 검증 데이터의 개수(행 수)를 `답안09` 변수에 저장하세요. (예: 답안09=100)\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "building_energy",
+      "url_path": "content/associate-104/datasets/building_energy.csv",
+      "sha256": "1c3c7b0811527ca4fbc07c17ae33b7da35c8899d93156bcfa4573b0c3914d898",
+      "size_bytes": 108748,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261204, SHA-256 1c3c7b081152"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 회귀 데이터를 나누고 MinMaxScaler 를 훈련 데이터에만 fit 한다.\n\n**핵심 개념:** 회귀에서는 타깃이 연속값이라 stratify 를 쓰지 않는다. MinMaxScaler 는 훈련 데이터의 최솟값을 0, 최댓값을 1 로 맞추며, 검증 데이터에는 같은 기준으로 transform 만 한다.\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nX = df_preset.drop('energy_kwh', axis=1)\ny = df_preset['energy_kwh']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = MinMaxScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = X_valid.shape[0]\n```\n\n**기준 결과:** 훈련 1,315행, 검증 329행 (1,644 x 0.2 = 328.8 을 올림).\n\n**다른 풀이 (fit 과 transform 따로):**\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nX = df_preset.drop('energy_kwh', axis=1)\ny = df_preset['energy_kwh']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = MinMaxScaler()\nscaler.fit(X_train)\nX_train = scaler.transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = len(X_valid)\n```\n\n**자주 틀리는 부분:** StandardScaler 를 쓰는 것, 검증 데이터에도 fit 하는 것.\n\n**채점 항목:**\n\n1. 답안09 정답\n2. 분할 재현\n3. 훈련 데이터로만 fit 한 MinMax 스케일링\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import MinMaxScaler\nX = df_preset.drop('energy_kwh', axis=1)\ny = df_preset['energy_kwh']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = MinMaxScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = X_valid.shape[0]\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

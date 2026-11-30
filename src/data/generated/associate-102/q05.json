@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-102",
+  "question_id": "q05",
+  "public_id": "associate-102-q05",
+  "revision": 1,
+  "title": "구역별 평균 소요시간 (pivot_table)",
+  "topic": "pandas",
+  "difficulty": "easy",
+  "prompt": "보관 구역(warehouse_zone)별로 피킹 소요시간(pick_minutes)의 평균을 구하세요.\n\n---\n- 대상 데이터프레임: `df`\n- pivot_table 을 사용하세요.\n    - index: warehouse_zone, values: pick_minutes, aggfunc: 'mean'\n- 구한 결과를 `zone_pivot` 변수에 저장하세요.\n- 출력된 결과를 보고 해석한 것으로 옳지 않은 선택지를 골라 `답안05` 변수에 저장하세요. (예: 답안05=1)\n    1. D 구역의 평균 소요시간은 26분 이상이다.\n    2. A 구역의 평균 소요시간이 가장 길다.\n    3. B 구역의 평균 소요시간이 가장 짧다.\n    4. 평균이 가장 긴 구역과 가장 짧은 구역의 차이는 2분 미만이다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "warehouse_orders",
+      "url_path": "content/associate-102/datasets/warehouse_orders.csv",
+      "sha256": "3376dfe0980179ca23c830b98079fb02ec38356cb4a59e1d7e82e5260793ad0c",
+      "size_bytes": 97585,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261202, SHA-256 3376dfe09801"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** pivot_table 로 범주별 평균표를 만든다.\n\n**핵심 개념:** `df.pivot_table(index=..., values=..., aggfunc='mean')` 은 index 범주별 평균을 DataFrame 으로 돌려준다. `groupby` 로도 같은 표를 만들 수 있다.\n\n```python\nzone_pivot = df.pivot_table(index='warehouse_zone', values='pick_minutes', aggfunc='mean')\nprint(zone_pivot)\n답안05 = 1\n```\n\n**기준 결과:** A 25.64분, B 24.49분, C 25.17분, D 25.41분. D 가 26분 이상이라는 1번이 옳지 않다.\n\n**다른 풀이 (groupby 결과를 DataFrame 으로):**\n\n```python\nzone_pivot = df.groupby('warehouse_zone')[['pick_minutes']].mean()\n답안05 = 1\n```\n\n**자주 틀리는 부분:** aggfunc 를 sum 으로 두는 것.\n\n**채점 항목:**\n\n1. 구역별 평균 소요시간\n2. 답안05 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "zone_pivot = df.pivot_table(index='warehouse_zone', values='pick_minutes', aggfunc='mean')\nprint(zone_pivot)\n답안05 = 1\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

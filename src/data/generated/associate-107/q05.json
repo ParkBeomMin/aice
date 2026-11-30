@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-107",
+  "question_id": "q05",
+  "public_id": "associate-107-q05",
+  "revision": 1,
+  "title": "원자재 등급별 불량률 (groupby)",
+  "topic": "pandas",
+  "difficulty": "easy",
+  "prompt": "원자재 등급(material_grade)별로 불량 여부(defect_24h)의 평균, 즉 불량률을 구하세요.\n\n---\n- 대상 데이터프레임: `df`\n- groupby 를 사용하여 구한 결과를 `grade_defect` 변수에 저장하세요.\n- 출력된 결과를 보고 해석한 것으로 옳지 않은 선택지를 골라 `답안05` 변수에 저장하세요. (예: 답안05=1)\n    1. 불량률이 가장 높은 등급은 C 이다.\n    2. A 등급의 불량률은 0.2 보다 낮다.\n    3. B 등급의 불량률은 A 등급과 C 등급 사이에 있다.\n    4. 등급이 A 에서 C 로 갈수록 불량률이 낮아진다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** groupby 와 mean 으로 0과 1 타깃의 그룹별 비율을 구한다.\n\n**핵심 개념:** 타깃이 0과 1이면 그룹별 평균이 곧 그룹별 불량률이다.\n\n```python\ngrade_defect = df.groupby('material_grade')['defect_24h'].mean()\nprint(grade_defect)\n답안05 = 4\n```\n\n**기준 결과:** A 0.1622, B 0.2297, C 0.2871. A 에서 C 로 갈수록 높아지므로 4번이 옳지 않다.\n\n**다른 풀이 (pivot_table):**\n\n```python\ngrade_defect = df.pivot_table(index='material_grade', values='defect_24h', aggfunc='mean')['defect_24h']\n답안05 = 4\n```\n\n**자주 틀리는 부분:** mean 대신 sum 을 써서 배치 수가 많은 등급이 크게 보이는 것.\n\n**채점 항목:**\n\n1. 등급별 불량률\n2. 답안05 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "grade_defect = df.groupby('material_grade')['defect_24h'].mean()\nprint(grade_defect)\n답안05 = 4\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

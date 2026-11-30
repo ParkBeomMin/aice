@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q03",
+  "public_id": "associate-103-q03",
+  "revision": 1,
+  "title": "이상 로그인 여부별 IP 위험 점수 (boxplot)",
+  "topic": "visualization",
+  "difficulty": "medium",
+  "prompt": "이상 로그인 여부(suspicious_login)에 따라 IP 위험 점수(ip_risk_score)의 분포를 비교해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 boxplot 을 활용하세요.\n    - x: suspicious_login, y: ip_risk_score\n- 출력된 그래프와 다른 해석을 하는 선택지를 골라 `답안03` 변수에 저장하세요. (예: 답안03=1)\n    1. 이상 로그인(1)의 중앙값이 정상 로그인(0)의 중앙값보다 크다.\n    2. 정상 로그인(0)의 3사분위수는 70 이상이다.\n    3. 이상 로그인(1)의 1사분위수는 정상 로그인(0)의 중앙값보다 크다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** boxplot 에서 중앙값과 1, 3사분위수를 구분해 두 그룹을 비교한다.\n\n**핵심 개념:** 상자는 1사분위부터 3사분위, 가운데 선은 중앙값이다. 결측값은 그래프에서 빠진다.\n\n```python\nsns.boxplot(data=df, x='suspicious_login', y='ip_risk_score')\nplt.show()\n답안03 = 2\n```\n\n**기준 결과:** 정상(0): Q1 25.4, 중앙값 39.8, Q3 57.3. 이상(1): Q1 43.5, 중앙값 59.7, Q3 71.65. 정상 로그인의 3사분위수는 57.3 으로 70 미만이므로 2번이 다른 해석이다.\n\n**다른 풀이 (x, y 를 Series 로):**\n\n```python\nsns.boxplot(x=df['suspicious_login'], y=df['ip_risk_score'])\n답안03 = 2\n```\n\n**자주 틀리는 부분:** 두 그룹의 상자를 바꿔 읽는 것.\n\n**채점 항목:**\n\n1. 이상 로그인 여부별 사분위수 상자\n2. 답안03 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "sns.boxplot(data=df, x='suspicious_login', y='ip_risk_score')\nplt.show()\n답안03 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

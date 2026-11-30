@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-106",
+  "question_id": "q05",
+  "public_id": "associate-106-q05",
+  "revision": 1,
+  "title": "지구별 평균 대여 건수 (pivot_table)",
+  "topic": "pandas",
+  "difficulty": "easy",
+  "prompt": "운영 지구(district)별로 하루 대여 건수(rides_count)의 평균을 구하세요.\n\n---\n- 대상 데이터프레임: `df`\n- pivot_table 을 사용하세요.\n    - index: district, values: rides_count, aggfunc: 'mean'\n    - 결과 데이터프레임을 `district_rides` 변수에 저장하세요.\n- 출력된 결과를 보고 해석한 것으로 옳지 않은 선택지를 골라 `답안05` 변수에 저장하세요. (예: 답안05=1)\n    1. 평균 대여 건수가 가장 많은 지구는 A 이다.\n    2. 평균 대여 건수가 가장 적은 지구는 D 이다.\n    3. 모든 지구의 평균 대여 건수는 550건 이상이다.\n    4. F 지구의 평균 대여 건수가 C 지구보다 많다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "bike_demand",
+      "url_path": "content/associate-106/datasets/bike_demand.csv",
+      "sha256": "8b6b2150909767f79155d692412f850f6d06f59110de572e8af097370836c537",
+      "size_bytes": 112825,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261106, SHA-256 8b6b21509097"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** pivot_table 로 범주별 평균 표를 만들고 값을 비교한다.\n\n**핵심 개념:** `pivot_table(index=..., values=..., aggfunc='mean')` 은 index 값마다 values 의 평균을 담은 DataFrame 을 만든다. `groupby(...)[[...]].mean()` 과 같다.\n\n```python\ndistrict_rides = df.pivot_table(index='district', values='rides_count', aggfunc='mean')\nprint(district_rides)\n답안05 = 4\n```\n\n**기준 결과:** 지구별 평균: A 577.79, C 575.70, F 571.99, B 570.66, E 566.52, D 565.02. F 가 C 보다 작으므로 4번이 옳지 않다.\n\n**다른 풀이 (groupby 로 같은 표):**\n\n```python\ndistrict_rides = df.groupby('district')[['rides_count']].mean()\n답안05 = 4\n```\n\n**자주 틀리는 부분:** aggfunc 를 sum 으로 두는 것.\n\n**채점 항목:**\n\n1. 지구별 평균 대여 건수\n2. 지구 인덱스\n3. 답안05 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "district_rides = df.pivot_table(index='district', values='rides_count', aggfunc='mean')\nprint(district_rides)\n답안05 = 4\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

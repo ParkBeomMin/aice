@@ -5,39 +5,51 @@ import { pageUrl, withBase } from '../../lib/paths';
 import AdSlot from '../../components/AdSlot.astro';
 
 const packs = getManifests();
+// associate-101 이상은 실전형 (시험 문항 유형과 같은 14문항), 그 아래는 심화형 (모델링, 평가 심화)
+const num = (id: string) => Number(/(\d+)$/.exec(id)?.[1] ?? 0);
+const groups = [
+  { key: 'practice', name: '실전형', desc: '실제 시험 유형과 같은 흐름이에요. 그래프를 보고 답 고르기, 결측치와 인코딩, 의사결정나무와 랜덤포레스트, 딥러닝 학습과 저장 모델 예측까지 14문항을 풀어요.', items: packs.filter((p) => num(p.pack_id) >= 101) },
+  { key: 'advanced', name: '심화형', desc: '실전형보다 한 단계 깊은 연습이에요. 데이터 누설 방지, 교차 검증, 임계값과 비용, 회귀 지표 등 모델링과 평가를 더 깊게 다뤄요.', items: packs.filter((p) => num(p.pack_id) < 101) },
+].filter((g) => g.items.length);
 ---
 <Base kind="list" title="모의고사 목록" description="AICE Associate 실전 모의고사 회차 목록. 브라우저에서 Python 코드를 작성하고 자동 채점까지 받아보세요." crumbs={[{ label: '모의고사' }]}>
   <div class="ex">
     <header class="ab-hero ex-hero">
       <p class="ab-kicker">AICE Associate 실전 대비</p>
       <h1>모의고사</h1>
-      <p>회차마다 하나의 데이터셋으로 데이터 탐색부터 모델 평가까지 실제 시험 흐름대로 풀어요. 연습 모드로 천천히 풀거나, 실전 모드로 시간을 재고 풀 수 있어요.</p>
+      <p>회차마다 하나의 데이터셋으로 데이터 탐색부터 모델 평가까지 풀어요. 실제 시험 유형을 연습하는 실전형과, 모델링과 평가를 더 깊게 다루는 심화형이 있어요. 연습 모드로 천천히 풀거나, 실전 모드로 시간을 재고 풀 수 있어요.</p>
     </header>
 
-    <ul class="ex-list">
-      {packs.map((p, i) => (
-        <li class="ex-card">
-          <div class="ex-card-main">
-            <div class="ex-tags">
-              <span class="ex-round">{i + 1}회차</span>
-              {p.mock ? <span class="g-chip">합성 데이터 (MOCK)</span> : <span class="g-chip">합성 데이터</span>}
-            </div>
-            <h2><a href={pageUrl('exams', p.pack_id)}>{p.title}</a></h2>
-            <p>{p.summary}</p>
-            <ul class="ex-facts" aria-label="회차 정보">
-              <li><strong>{p.question_count}</strong>문항</li>
-              <li><strong>{p.time_limit_minutes}</strong>분</li>
-              <li>자동 채점</li>
-            </ul>
-          </div>
-          <div class="ex-card-actions">
-            <a class="btn" href={pageUrl('exams', p.pack_id, 'exam')}>실전 모드로 풀기</a>
-            <a class="btn btn-ghost" href={pageUrl('exams', p.pack_id, 'practice')}>연습 모드</a>
-            <a class="cl-more" href={pageUrl('exams', p.pack_id)}>회차 소개와 해설</a>
-          </div>
-        </li>
-      ))}
-    </ul>
+    {groups.map((g) => (
+      <section class="ex-group" aria-labelledby={`ex-${g.key}`}>
+        <h2 class="ex-group-title" id={`ex-${g.key}`}>{g.name} 모의고사 <span class="ex-group-count">{g.items.length}회차</span></h2>
+        <p class="ex-group-desc">{g.desc}</p>
+        <ul class="ex-list">
+          {g.items.map((p, i) => (
+            <li class="ex-card">
+              <div class="ex-card-main">
+                <div class="ex-tags">
+                  <span class="ex-round">{g.name} {i + 1}회차</span>
+                  {p.mock ? <span class="g-chip">합성 데이터 (MOCK)</span> : <span class="g-chip">합성 데이터</span>}
+                </div>
+                <h3><a href={pageUrl('exams', p.pack_id)}>{p.title}</a></h3>
+                <p>{p.summary}</p>
+                <ul class="ex-facts" aria-label="회차 정보">
+                  <li><strong>{p.question_count}</strong>문항</li>
+                  <li><strong>{p.time_limit_minutes}</strong>분</li>
+                  <li>자동 채점</li>
+                </ul>
+              </div>
+              <div class="ex-card-actions">
+                <a class="btn" href={pageUrl('exams', p.pack_id, 'exam')}>실전 모드로 풀기</a>
+                <a class="btn btn-ghost" href={pageUrl('exams', p.pack_id, 'practice')}>연습 모드</a>
+                <a class="cl-more" href={pageUrl('exams', p.pack_id)}>회차 소개와 해설</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
 
     <AdSlot kind="list" unit="content" />
 

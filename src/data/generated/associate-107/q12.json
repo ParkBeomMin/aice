@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-107",
+  "question_id": "q12",
+  "public_id": "associate-107-q12",
+  "revision": 1,
+  "title": "혼동행렬로 놓친 불량 확인",
+  "topic": "evaluation",
+  "difficulty": "medium",
+  "prompt": "불량 배치를 정상으로 잘못 예측하면 추가 검사를 받지 못하므로, 놓친 불량의 개수를 확인하려고 합니다.\n\n---\n아래 가이드를 따라 혼동행렬(confusion matrix)을 구하세요.\n- sklearn.metrics 의 confusion_matrix 를 활용하세요.\n- 검증 정답(`y_valid`)과 11번에서 `rf` 모델로 `X_valid` 를 예측한 값(`y_pred_rf`)으로 혼동행렬을 구하여 `cm` 변수에 저장하고 출력하세요.\n    - 인자 순서는 confusion_matrix(y_valid, y_pred_rf) 로 하세요.\n- 실제로는 불량(1)인데 정상(0)으로 예측한 배치의 개수를 `답안12` 변수에 정수 형태로 저장하세요. (예: 답안12=10)\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 혼동행렬의 행(실제)과 열(예측) 위치를 알고 놓친 양성(FN)을 읽는다.\n\n**핵심 개념:** `confusion_matrix(실제, 예측)` 의 결과는 [[TN, FP], [FN, TP]] 다. 행이 실제, 열이 예측이므로 실제 1, 예측 0 은 `cm[1, 0]` 이다.\n\n```python\nfrom sklearn.metrics import confusion_matrix\ncm = confusion_matrix(y_valid, y_pred_rf)\nprint(cm)\n답안12 = int(cm[1, 0])\n```\n\n**기준 결과:** 랜덤포레스트 혼동행렬 [[326, 2], [60, 28]]. 놓친 불량(FN)은 60개로, 정확도는 높아도 불량의 대부분을 놓치고 있다.\n\n**다른 풀이 (ravel 로 네 칸 꺼냄):**\n\n```python\nfrom sklearn.metrics import confusion_matrix\ncm = confusion_matrix(y_valid, y_pred_rf)\ntn, fp, fn, tp = cm.ravel()\n답안12 = int(fn)\n```\n\n**자주 틀리는 부분:** 인자 순서를 바꾸는 것, FP 칸을 읽는 것.\n\n**채점 항목:**\n\n1. 랜덤포레스트 혼동행렬\n2. 놓친 불량 개수 (FN)\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.metrics import confusion_matrix\ncm = confusion_matrix(y_valid, y_pred_rf)\nprint(cm)\n답안12 = int(cm[1, 0])\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

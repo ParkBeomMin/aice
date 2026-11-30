@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-109",
+  "question_id": "q06",
+  "public_id": "associate-109-q06",
+  "revision": 1,
+  "title": "불필요한 변수 삭제",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 불필요한 변수는 삭제해야 합니다.\n\n---\n아래 가이드를 따라 불필요한 데이터를 삭제하세요.\n- 대상 데이터프레임: `df`\n- 제거할 컬럼: reservation_id, digital_checkin_enabled\n- 전처리 반영된 결과를 새로운 데이터프레임 변수명 `df_del` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "checkup_bookings",
+      "url_path": "content/associate-109/datasets/checkup_bookings.csv",
+      "sha256": "7ca011850295c6a54fe598bb17bf34d8b9417787ff640e06215b40d08bf65ff2",
+      "size_bytes": 89856,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261209, SHA-256 7ca011850295"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** drop 으로 분석에 쓰지 않을 컬럼을 지운다.\n\n**핵심 개념:** `df.drop(columns=[...])` 은 지정한 컬럼만 지운 새 데이터프레임을 돌려준다.\n\n```python\ndf_del = df.drop(columns=['reservation_id', 'digital_checkin_enabled'])\nprint(df_del.shape)\n```\n\n**기준 결과:** `reservation_id`, `digital_checkin_enabled` 삭제 후 `df_del` 1,750행 12열.\n\n**다른 풀이 (axis=1 로 삭제):**\n\n```python\ndf_del = df.drop(['reservation_id', 'digital_checkin_enabled'], axis=1)\n```\n\n**자주 틀리는 부분:** inplace=True 로 원본 df 까지 바꾸는 것.\n\n**채점 항목:**\n\n1. 두 컬럼을 지운 결과\n2. df 는 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "df_del = df.drop(columns=['reservation_id', 'digital_checkin_enabled'])\nprint(df_del.shape)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

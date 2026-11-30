@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-105",
+  "question_id": "q06",
+  "public_id": "associate-105-q06",
+  "revision": 1,
+  "title": "이상치와 불필요한 변수 삭제",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 이상치와 불필요한 변수는 삭제해야 합니다.\n\n---\n아래 가이드를 따라 데이터를 처리하세요.\n- 대상 데이터프레임: `df`\n- basket_value_30d 가 300,000 이상인 행(row)을 삭제하세요.\n    - basket_value_30d 가 결측인 행은 삭제하지 말고 남겨 두세요. (7번에서 처리합니다)\n- 제안 고유 번호인 offer_id 컬럼을 삭제하세요.\n- 전처리 반영된 결과를 새로운 데이터프레임 변수명 `df_del` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "promotion_offers",
+      "url_path": "content/associate-105/datasets/promotion_offers.csv",
+      "sha256": "5e683fcf9ede1ea713edd498976b3751b560d17be2bda1007bc534ad488238b3",
+      "size_bytes": 115132,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261205, SHA-256 5e683fcf9ede"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 결측을 건드리지 않고 조건에 맞는 이상치 행만 지운다.\n\n**핵심 개념:** `df[df['basket_value_30d'] < 300000]` 은 결측(NaN) 행까지 지운다. NaN 과의 비교는 항상 False 이기 때문이다. 조건에 맞는 행의 인덱스를 골라 `drop` 하거나 `~(조건)` 으로 뒤집으면 결측 행이 남는다.\n\n```python\ndf_del = df.drop(df[df['basket_value_30d'] >= 300000].index).drop(columns=['offer_id'])\nprint(df_del.shape)\n```\n\n**기준 결과:** `basket_value_30d` 300,000 이상 23행 삭제, `offer_id` 삭제 후 `df_del` 1,577행 13열 (결측 행 49개 유지).\n\n**다른 풀이 (조건을 뒤집어 남김):**\n\n```python\ndf_del = df[~(df['basket_value_30d'] >= 300000)].drop(columns=['offer_id'])\n```\n\n**자주 틀리는 부분:** < 조건으로 결측 행까지 지우는 것.\n\n**채점 항목:**\n\n1. 고액 행과 offer_id 를 지운 결과\n2. df 는 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "df_del = df.drop(df[df['basket_value_30d'] >= 300000].index).drop(columns=['offer_id'])\nprint(df_del.shape)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q06",
+  "public_id": "associate-103-q06",
+  "revision": 1,
+  "title": "이상치와 불필요한 변수 삭제",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 이상치와 불필요한 변수는 삭제해야 합니다.\n\n---\n아래 가이드를 따라 데이터를 처리하세요.\n- 대상 데이터프레임: `df`\n- days_since_last_login 이 60 이상인 행(row)을 삭제하세요.\n- 인증 이벤트 고유 번호인 auth_id 컬럼을 삭제하세요.\n- 전처리 반영된 결과를 새로운 데이터프레임 변수명 `df_del` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 조건 필터로 이상치 행을 지우고 drop 으로 식별용 컬럼을 지운다.\n\n**핵심 개념:** `df[조건]` 은 조건이 참인 행만 남긴다. 60 이상을 지우려면 60 미만을 남긴다.\n\n```python\ndf_del = df[df['days_since_last_login'] < 60].drop(columns=['auth_id'])\nprint(df_del.shape)\n```\n\n**기준 결과:** `days_since_last_login` 60 이상 11행 삭제, `auth_id` 삭제 후 `df_del` 1,789행 13열.\n\n**다른 풀이 (인덱스로 행 삭제):**\n\n```python\ndf_del = df.drop(df[df['days_since_last_login'] >= 60].index).drop('auth_id', axis=1)\n```\n\n**자주 틀리는 부분:** 60 초과만 지워 60 인 행을 남기는 것.\n\n**채점 항목:**\n\n1. 이상치 행과 auth_id 를 지운 결과\n2. df 는 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "df_del = df[df['days_since_last_login'] < 60].drop(columns=['auth_id'])\nprint(df_del.shape)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

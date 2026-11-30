@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q11",
+  "public_id": "associate-103-q11",
+  "revision": 2,
+  "title": "두 모델의 성능 평가 (F1-score)",
+  "topic": "evaluation",
+  "difficulty": "medium",
+  "prompt": "10번에서 학습한 두 모델의 성능을 비교하려고 합니다.\n\n---\n이상 로그인(1)은 전체의 약 15%로 적기 때문에 정확도보다 F1-score 로 비교하려고 합니다.\n- 성능 평가는 검증 데이터셋(`X_valid`, `y_valid`)을 활용하세요.\n- `lr` 모델과 `rf` 모델로 y값을 예측(predict)하여 각각 `y_pred_lr`, `y_pred_rf` 변수에 저장하세요.\n- 각 예측값의 F1-score 를 구하여 `lr_f1`, `rf_f1` 변수에 저장하세요.\n- F1-score 기준으로 성능이 더 좋은 모델 이름을 `답안11` 변수에 저장하세요.\n    - 예) 답안11='LogisticRegression' 혹은 답안11='RandomForest'\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 양성이 적은 분류 문제에서 F1-score 로 모델을 비교한다.\n\n**핵심 개념:** F1-score 는 정밀도와 재현율의 조화평균이다. 양성이 적으면 정확도는 모두 0으로 예측해도 높게 나오므로 F1 로 비교한다.\n\n```python\nfrom sklearn.metrics import f1_score\ny_pred_lr = lr.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\nlr_f1 = f1_score(y_valid, y_pred_lr)\nrf_f1 = f1_score(y_valid, y_pred_rf)\nprint('로지스틱 회귀 F1:', lr_f1, '랜덤포레스트 F1:', rf_f1)\n답안11 = 'LogisticRegression'\n```\n\n**기준 결과:** 로지스틱 회귀 F1 0.4375, 랜덤포레스트 F1 0.1538. 답은 'LogisticRegression'. (정확도로 비교하면 결론이 달라질 수 있다.)\n\n**다른 풀이 (classification 지표를 직접 계산):**\n\n```python\nfrom sklearn.metrics import precision_score, recall_score\ny_pred_lr = lr.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\np, r = precision_score(y_valid, y_pred_lr), recall_score(y_valid, y_pred_lr)\nlr_f1 = 2 * p * r / (p + r)\np, r = precision_score(y_valid, y_pred_rf), recall_score(y_valid, y_pred_rf)\nrf_f1 = 2 * p * r / (p + r)\n답안11 = 'LogisticRegression' if lr_f1 > rf_f1 else 'RandomForest'\n```\n\n**자주 틀리는 부분:** 정확도로 비교하는 것.\n\n**채점 항목:**\n\n1. lr 예측\n2. rf 예측\n3. lr F1-score\n4. rf F1-score\n5. F1-score 가 더 높은 모델\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.metrics import f1_score\ny_pred_lr = lr.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\nlr_f1 = f1_score(y_valid, y_pred_lr)\nrf_f1 = f1_score(y_valid, y_pred_rf)\nprint('로지스틱 회귀 F1:', lr_f1, '랜덤포레스트 F1:', rf_f1)\n답안11 = 'LogisticRegression'\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

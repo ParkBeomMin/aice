@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-106",
+  "question_id": "q02",
+  "public_id": "associate-106-q02",
+  "revision": 1,
+  "title": "계절별 평균 대여 건수 (barplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "계절(season)에 따라 하루 대여 건수(rides_count)의 평균을 비교해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 barplot 을 활용하세요.\n    - x: season, y: rides_count\n- 출력된 그래프를 보고 해석한 것으로 옳은 선택지를 골라 `답안02` 변수에 저장하세요. (예: 답안02=1)\n    1. 평균 대여 건수가 가장 많은 계절은 Spring 이다.\n    2. Winter 의 평균 대여 건수는 400건보다 적다.\n    3. Autumn 의 평균 대여 건수가 Summer 보다 많다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "bike_demand",
+      "url_path": "content/associate-106/datasets/bike_demand.csv",
+      "sha256": "8b6b2150909767f79155d692412f850f6d06f59110de572e8af097370836c537",
+      "size_bytes": 112825,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261106, SHA-256 8b6b21509097"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** barplot 이 범주별 평균을 막대로 그린다는 점을 알고 계절별 평균을 비교한다.\n\n**핵심 개념:** seaborn `barplot` 은 기본으로 각 범주의 평균을 막대 높이로, 신뢰구간을 검은 선으로 그린다.\n\n```python\nimport matplotlib.pyplot as plt\nsns.barplot(data=df, x='season', y='rides_count')\nplt.show()\n답안02 = 2\n```\n\n**기준 결과:** 계절별 평균: Summer 약 764.5, Autumn 약 577.7, Spring 약 559.2, Winter 약 280.4. Winter 가 400건보다 적으므로 2번이 옳다.\n\n**다른 풀이 (order 지정):**\n\n```python\nimport matplotlib.pyplot as plt\nsns.barplot(data=df, x='season', y='rides_count', order=['Winter', 'Spring', 'Summer', 'Autumn'])\nplt.show()\n답안02 = 2\n```\n\n**자주 틀리는 부분:** 막대 높이를 합계로 착각하는 것, estimator 를 바꾸는 것.\n\n**채점 항목:**\n\n1. 계절별 평균 대여 건수 막대\n2. 답안02 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import matplotlib.pyplot as plt\nsns.barplot(data=df, x='season', y='rides_count')\nplt.show()\n답안02 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

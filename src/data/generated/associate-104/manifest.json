@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.3.0",
+  "pack_id": "associate-104",
+  "title": "AICE Associate 실전형 모의고사 4회차: 스마트 빌딩 전력 사용량 예측",
+  "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn 산점도와 상자 그림, 상관관계, groupby, 이상치와 결측 처리, 순서형 매핑과 원-핫 인코딩, MinMax 스케일링, 회귀 트리 모델과 RMSE, 특징 중요도, 회귀 딥러닝과 MAE 학습 곡선, 저장 모델 예측)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+  "mode": "production",
+  "mock": false,
+  "time_limit_minutes": 90,
+  "question_count": 14,
+  "questions": [
+    {
+      "question_id": "q01",
+      "public_id": "associate-104-q01",
+      "revision": 1,
+      "title": "라이브러리 임포트와 데이터 읽기",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q01.json",
+      "sha256": "78177f462ad1d337a387047ed979d520442f04a0bd6af7494e852358ecb5738f"
+    },
+    {
+      "question_id": "q02",
+      "public_id": "associate-104-q02",
+      "revision": 1,
+      "title": "건물 면적과 전력 사용량의 관계 (scatterplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q02.json",
+      "sha256": "3c062475bf668c71f7717b4eae130a028fdd1ac8ea084a1282084df71a3f96db"
+    },
+    {
+      "question_id": "q03",
+      "public_id": "associate-104-q03",
+      "revision": 1,
+      "title": "건물 유형별 전력 사용량 분포 (boxplot)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q03.json",
+      "sha256": "605e73bb85ed5f93c178781260357bfaed8272ab88554f132e46330dd8585ae7"
+    },
+    {
+      "question_id": "q04",
+      "public_id": "associate-104-q04",
+      "revision": 1,
+      "title": "수치형 변수의 상관관계 (heatmap)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q04.json",
+      "sha256": "b00d5b36809b8f251f28718436b7c0798042eeab89c4a1259198027d4cd1a65f"
+    },
+    {
+      "question_id": "q05",
+      "public_id": "associate-104-q05",
+      "revision": 1,
+      "title": "단열 등급별 평균 전력 사용량 (groupby)",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q05.json",
+      "sha256": "0638bbe7d302edfcd498eb8a2167cde80d2f8c7f28d14df10a2ef50bf0eb98be"
+    },
+    {
+      "question_id": "q06",
+      "public_id": "associate-104-q06",
+      "revision": 1,
+      "title": "이상치와 불필요한 변수 삭제",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q06.json",
+      "sha256": "9a7f13cc1e9013a1c32870c959db52b28ec66dbeded836efe67ccc484b5a5022"
+    },
+    {
+      "question_id": "q07",
+      "public_id": "associate-104-q07",
+      "revision": 1,
+      "title": "결측치 처리",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q07.json",
+      "sha256": "7839535e5504a720fe7aa0a3a92c267db66bd6e8e0b9f34408b1ca75eac8549a"
+    },
+    {
+      "question_id": "q08",
+      "public_id": "associate-104-q08",
+      "revision": 1,
+      "title": "순서형 변환과 원-핫 인코딩 (빈칸 채우기)",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q08.json",
+      "sha256": "84306bc21a1c4a9067af183423dd2ee6d856e03c3d8e740e0528539acd0ba852"
+    },
+    {
+      "question_id": "q09",
+      "public_id": "associate-104-q09",
+      "revision": 1,
+      "title": "데이터셋 분리와 MinMax 스케일링",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q09.json",
+      "sha256": "d64027c75a3540dc742c614cf4e76b73307f88d6ca601a11a3a8d99f5ecde3f6"
+    },
+    {
+      "question_id": "q10",
+      "public_id": "associate-104-q10",
+      "revision": 1,
+      "title": "회귀 트리 모델 학습",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q10.json",
+      "sha256": "762616480cd23fe7dcf747ebb5e0b9765925311f55aba4f048f0a60fb9b4654e"
+    },
+    {
+      "question_id": "q11",
+      "public_id": "associate-104-q11",
+      "revision": 1,
+      "title": "두 모델의 RMSE 비교",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q11.json",
+      "sha256": "2557dc46f0be7e5e6f0b27f057da83c8945c9d388fedce54564062bc2afef15b"
+    },
+    {
+      "question_id": "q12",
+      "public_id": "associate-104-q12",
+      "revision": 1,
+      "title": "특징 중요도 확인",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q12.json",
+      "sha256": "9a11a7781ef7f57bf0b0877dcbc4b0ec565662ef67c2852a8bc0ce27806039ce"
+    },
+    {
+      "question_id": "q13",
+      "public_id": "associate-104-q13",
+      "revision": 1,
+      "title": "회귀 딥러닝 모델 학습",
+      "topic": "deep_learning",
+      "difficulty": "hard",
+      "file": "q13.json",
+      "sha256": "9c3d9b977a07cfe8be222f5daa21b9395d2a11865923cc36d4e63f79438c0306"
+    },
+    {
+      "question_id": "q14",
+      "public_id": "associate-104-q14",
+      "revision": 1,
+      "title": "MAE 학습 곡선과 저장 모델 시뮬레이션",
+      "topic": "deep_learning",
+      "difficulty": "medium",
+      "file": "q14.json",
+      "sha256": "e46b75648b4869c2730af6bbaa695dfda37aa9b54df1a897cfda80c633c462a7"
+    }
+  ],
+  "scenario_md": "스마트 빌딩 운영사 GridLab(가상)의 시간별 전력 관측 데이터를 읽어들여 데이터를 분석 및 전처리한 후 머신러닝과 딥러닝으로 해당 시간의 전력 사용량(**energy_kwh, kWh**)을 예측하고 결과를 분석하세요.\n\n- 데이터: `building_energy.csv` (시간별 관측 1,650건, 14개 컬럼)\n- 문항 구성: 데이터 확인과 시각화(1~5번), 전처리(6~9번), 머신러닝(10~12번), 딥러닝(13~14번)\n\n> 모든 데이터는 실제 건물과 관계없는 합성 데이터입니다.",
+  "datasets": [
+    {
+      "dataset_id": "building_energy",
+      "url_path": "content/associate-104/datasets/building_energy.csv",
+      "sha256": "1c3c7b0811527ca4fbc07c17ae33b7da35c8899d93156bcfa4573b0c3914d898",
+      "size_bytes": 108748,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261204, SHA-256 1c3c7b081152",
+      "columns": [
+        {
+          "name": "reading_id",
+          "type": "문자열",
+          "description": "관측 고유 번호 (EN00001~EN01650). 식별용이라 모델 입력에는 쓰지 않습니다."
+        },
+        {
+          "name": "building_type",
+          "type": "문자열",
+          "description": "건물 유형: Office(사무), Retail(상가), Library(도서관), Factory(공장)"
+        },
+        {
+          "name": "usage_zone",
+          "type": "문자열",
+          "description": "건물이 속한 관리 구역: North, South, Central"
+        },
+        {
+          "name": "day_of_week",
+          "type": "정수",
+          "description": "요일 (0: 월요일 ~ 6: 일요일)"
+        },
+        {
+          "name": "hour",
+          "type": "정수",
+          "description": "관측 시각 (0~23시)"
+        },
+        {
+          "name": "outdoor_temp_c",
+          "type": "실수",
+          "description": "실외 온도 (도씨)"
+        },
+        {
+          "name": "humidity_pct",
+          "type": "실수",
+          "description": "실외 습도 (%). 일부 결측"
+        },
+        {
+          "name": "occupied_people",
+          "type": "정수",
+          "description": "실내 인원 (명)"
+        },
+        {
+          "name": "floor_area_sqm",
+          "type": "실수",
+          "description": "건물 연면적 (제곱미터)"
+        },
+        {
+          "name": "hvac_runtime_minutes",
+          "type": "정수",
+          "description": "해당 시간 냉난방 가동 시간 (0~60분)"
+        },
+        {
+          "name": "insulation_grade",
+          "type": "문자열",
+          "description": "단열 등급: A(우수), B(보통), C(미흡)"
+        },
+        {
+          "name": "solar_generation_kwh",
+          "type": "실수",
+          "description": "태양광 발전량 (kWh). 야간에는 0"
+        },
+        {
+          "name": "previous_hour_kwh",
+          "type": "실수",
+          "description": "직전 한 시간의 전력 사용량 (kWh). 예측 시점에 알 수 있는 값. 일부 결측"
+        },
+        {
+          "name": "energy_kwh",
+          "type": "실수",
+          "description": "해당 시간 전력 사용량 (kWh). 예측 대상"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "name": "acf content build",
+    "version": "0.1.0",
+    "content_contract": "1.3.0"
+  },
+  "source_fingerprint": "9ab2473202a4fd3c000e5c6f8afc9f9042abdd8f9120b4bbd476a34790f55f31",
+  "notebook": {
+    "kind": "question_notebook",
+    "format": "nbformat4.5",
+    "url_path": "content/associate-104/notebooks/associate-104-questions-20009d220bbe.ipynb",
+    "sha256": "20009d220bbec04292a9ef6ee766544e175419aa65262a4ab8a09ca2c1546be1",
+    "size_bytes": 20905,
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  },
+  "grading": {
+    "kind": "grading_bundle",
+    "url_path": "content/associate-104/grading/associate-104-grading-e25cc45ae5a6.json",
+    "sha256": "e25cc45ae5a62fcc0d789132c696ab79e7d5b9e488654292183acade82db4796",
+    "size_bytes": 42427,
+    "engine_version": "1.11.0",
+    "grading_version": "associate-104-g414761710a98",
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-108",
+  "question_id": "q05",
+  "public_id": "associate-108-q05",
+  "revision": 1,
+  "title": "보장 등급별 평균 처리 비용 (groupby)",
+  "topic": "pandas",
+  "difficulty": "easy",
+  "prompt": "보장 등급(coverage_tier)별로 처리 비용(processing_cost)의 평균을 구하세요.\n\n---\n- 대상 데이터프레임: `df`\n- groupby 를 사용하여 구한 결과를 `tier_cost` 변수에 저장하세요.\n- 출력된 결과를 보고 해석한 것으로 옳지 않은 선택지를 골라 `답안05` 변수에 저장하세요. (예: 답안05=1)\n    1. Basic 등급의 평균 처리 비용이 가장 높다.\n    2. Standard 등급의 평균 처리 비용이 Basic 등급보다 높다.\n    3. Plus 등급의 평균 처리 비용이 가장 낮다.\n    4. 평균이 가장 높은 등급과 가장 낮은 등급의 차이는 2,000원보다 작다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "claims_cost",
+      "url_path": "content/associate-108/datasets/claims_cost.csv",
+      "sha256": "cec383e4dd3c50961f4ba29f1c6689c0a8cedc4822c34bbe0a8db593ec223eb2",
+      "size_bytes": 142975,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261208, SHA-256 cec383e4dd3c"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** groupby 와 mean 으로 범주별 평균을 구하고 차이를 해석한다.\n\n**핵심 개념:** `groupby('coverage_tier')['processing_cost'].mean()` 은 등급별 평균을 Series 로 돌려준다.\n\n```python\ntier_cost = df.groupby('coverage_tier')['processing_cost'].mean()\nprint(tier_cost)\n답안05 = 2\n```\n\n**기준 결과:** Basic 30,797, Standard 30,536, Plus 29,797원. Standard 가 Basic 보다 낮으므로 2번이 옳지 않다. 최고와 최저 차이는 약 1,000원이다.\n\n**다른 풀이 (agg('mean')):**\n\n```python\ntier_cost = df.groupby('coverage_tier')['processing_cost'].agg('mean')\n답안05 = 2\n```\n\n**자주 틀리는 부분:** 평균 대신 합계나 중앙값을 쓰는 것.\n\n**채점 항목:**\n\n1. 등급별 평균 처리 비용\n2. 답안05 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "tier_cost = df.groupby('coverage_tier')['processing_cost'].mean()\nprint(tier_cost)\n답안05 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

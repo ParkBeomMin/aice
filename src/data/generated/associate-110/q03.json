@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-110",
+  "question_id": "q03",
+  "public_id": "associate-110-q03",
+  "revision": 1,
+  "title": "숙박 일수와 주말 박수의 관계 (scatterplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "숙박 일수(stay_nights)와 주말 박수(weekend_nights)의 관계를 알아보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 scatterplot 을 활용하세요.\n    - x: stay_nights, y: weekend_nights\n- 출력된 그래프와 다른 해석을 하는 선택지를 골라 `답안03` 변수에 저장하세요. (예: 답안03=1)\n    1. weekend_nights 가 stay_nights 보다 큰 예약은 없다.\n    2. weekend_nights 의 최댓값은 6 이다.\n    3. stay_nights 가 3 인 예약 중에는 weekend_nights 가 4 인 예약이 있다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "hotel_bookings",
+      "url_path": "content/associate-110/datasets/hotel_bookings.csv",
+      "sha256": "1089d769a53456db5ac12aff55f45d866653f19fad3cbccff50406f48c97b8f8",
+      "size_bytes": 144239,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261210, SHA-256 1089d769a534"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** scatterplot 으로 두 수치형 변수의 관계와 범위를 읽는다.\n\n**핵심 개념:** `scatterplot` 은 행마다 (x, y) 점 하나를 찍는다. 정수 값은 같은 위치에 점이 겹쳐 보인다.\n\n```python\nsns.scatterplot(data=df, x='stay_nights', y='weekend_nights')\nplt.show()\n답안03 = 3\n```\n\n**기준 결과:** 모든 예약에서 weekend_nights 는 stay_nights 이하이고, weekend_nights 최댓값은 6 이다. stay_nights 가 3 인 예약의 weekend_nights 는 최대 3 이므로 3번이 그래프와 다른 해석이다.\n\n**다른 풀이 (x, y 를 Series 로):**\n\n```python\nsns.scatterplot(x=df['stay_nights'], y=df['weekend_nights'])\n답안03 = 3\n```\n\n**자주 틀리는 부분:** x 와 y 를 바꿔 그리는 것.\n\n**채점 항목:**\n\n1. stay_nights 와 weekend_nights 의 모든 점\n2. 답안03 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "sns.scatterplot(data=df, x='stay_nights', y='weekend_nights')\nplt.show()\n답안03 = 3\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

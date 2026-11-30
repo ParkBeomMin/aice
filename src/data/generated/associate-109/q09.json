@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-109",
+  "question_id": "q09",
+  "public_id": "associate-109-q09",
+  "revision": 1,
+  "title": "데이터셋 분리와 스케일링",
+  "topic": "preprocessing",
+  "difficulty": "medium",
+  "prompt": "훈련과 검증 각각에 사용할 데이터셋을 분리하려고 합니다.\n\n---\nno_show 컬럼을 `y` 로, 나머지 컬럼을 `X` 로 할당한 후, 훈련 데이터셋과 검증 데이터셋으로 분리하세요.\n추가로 가이드를 따라서 훈련 데이터셋과 검증 데이터셋에 스케일링을 수행하세요.\n- 대상 데이터프레임: `df_preset`\n- 훈련과 검증 데이터셋 분리\n    - 훈련 데이터셋 label: `y_train`, 훈련 데이터셋 Feature: `X_train`\n    - 검증 데이터셋 label: `y_valid`, 검증 데이터셋 Feature: `X_valid`\n    - 훈련 데이터셋과 검증 데이터셋의 비율은 80:20\n    - random_state: 42\n    - 타깃 변수의 클래스 비율이 두 데이터셋에 비슷하게 유지되도록 옵션을 지정하세요.\n    - Scikit-learn 의 train_test_split 함수를 활용하세요.\n- StandardScaler 스케일링 수행\n    - 훈련 데이터셋의 Feature 는 StandardScaler 의 fit_transform 함수를 활용하여 `X_train` 변수로 할당\n    - 검증 데이터셋의 Feature 는 StandardScaler 의 transform 함수를 활용하여 `X_valid` 변수로 할당\n- 검증 데이터셋 label(`y_valid`)에서 미방문(1)인 데이터의 개수를 `답안09` 변수에 저장하세요. (예: 답안09=10)\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "checkup_bookings",
+      "url_path": "content/associate-109/datasets/checkup_bookings.csv",
+      "sha256": "7ca011850295c6a54fe598bb17bf34d8b9417787ff640e06215b40d08bf65ff2",
+      "size_bytes": 89856,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261209, SHA-256 7ca011850295"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** stratify 로 클래스 비율을 유지해 나누고 StandardScaler 의 fit 대상을 구분한다.\n\n**핵심 개념:** `stratify=y` 는 두 데이터의 미방문 비율을 같게 맞춘다. 스케일러는 훈련 데이터로만 fit 하고 검증 데이터에는 transform 만 한다.\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('no_show', axis=1)\ny = df_preset['no_show']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = int(y_valid.sum())\n```\n\n**기준 결과:** 검증 334행 중 미방문(1)은 94개. 훈련 1,336행.\n\n**다른 풀이 (fit 과 transform 따로):**\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('no_show', axis=1)\ny = df_preset['no_show']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_train = scaler.transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = int((y_valid == 1).sum())\n```\n\n**자주 틀리는 부분:** 훈련 데이터의 1 개수를 적는 것, stratify 를 빼는 것.\n\n**채점 항목:**\n\n1. 답안09 정답\n2. 분할 (stratify) 재현\n3. 훈련 데이터로만 fit 한 표준화\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('no_show', axis=1)\ny = df_preset['no_show']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = int(y_valid.sum())\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

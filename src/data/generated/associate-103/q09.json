@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q09",
+  "public_id": "associate-103-q09",
+  "revision": 1,
+  "title": "데이터셋 분리와 스케일링",
+  "topic": "preprocessing",
+  "difficulty": "medium",
+  "prompt": "훈련과 검증 각각에 사용할 데이터셋을 분리하려고 합니다.\n\n---\nsuspicious_login 컬럼을 `y` 로, 나머지 컬럼을 `X` 로 할당한 후, 훈련 데이터셋과 검증 데이터셋으로 분리하세요.\n추가로 가이드를 따라서 훈련 데이터셋과 검증 데이터셋에 스케일링을 수행하세요.\n- 대상 데이터프레임: `df_preset`\n- 훈련과 검증 데이터셋 분리\n    - 훈련 데이터셋 label: `y_train`, 훈련 데이터셋 Feature: `X_train`\n    - 검증 데이터셋 label: `y_valid`, 검증 데이터셋 Feature: `X_valid`\n    - 훈련 데이터셋과 검증 데이터셋의 비율은 75:25\n    - random_state: 42\n    - 타깃 변수의 클래스 비율이 두 데이터셋에 비슷하게 유지되도록 옵션을 지정하세요.\n    - Scikit-learn 의 train_test_split 함수를 활용하세요.\n- StandardScaler 스케일링 수행\n    - 훈련 데이터셋의 Feature 는 StandardScaler 의 fit_transform 함수를 활용하여 `X_train` 변수로 할당\n    - 검증 데이터셋의 Feature 는 StandardScaler 의 transform 함수를 활용하여 `X_valid` 변수로 할당\n- 검증 데이터셋에서 이상 로그인(1)의 개수를 `답안09` 변수에 저장하세요. (예: 답안09=100)\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 불균형 분류에서 stratify 로 클래스 비율을 유지하고, 분할 결과에서 클래스 개수를 센다.\n\n**핵심 개념:** `stratify=y` 는 두 데이터의 타깃 비율을 같게 맞춘다. 0과 1 Series 에서 1의 개수는 `(y_valid == 1).sum()` 또는 `y_valid.sum()`.\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('suspicious_login', axis=1)\ny = df_preset['suspicious_login']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = int((y_valid == 1).sum())\n```\n\n**기준 결과:** 검증 448행 중 이상 로그인 67개 (비율 약 15%).\n\n**다른 풀이 (fit 과 transform 따로, sum 으로 개수):**\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('suspicious_login', axis=1)\ny = df_preset['suspicious_login']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_train = scaler.transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = int(y_valid.sum())\n```\n\n**자주 틀리는 부분:** 검증 데이터 전체 행 수를 적는 것.\n\n**채점 항목:**\n\n1. 답안09 정답\n2. 층화 분할 재현 (75:25)\n3. 훈련 데이터로만 fit 한 표준화\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('suspicious_login', axis=1)\ny = df_preset['suspicious_login']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = int((y_valid == 1).sum())\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-110",
+  "question_id": "q07",
+  "public_id": "associate-110-q07",
+  "revision": 1,
+  "title": "결측치 처리",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 결측치 처리는 필수입니다.\n\n---\n아래 가이드를 따라 결측치를 처리하세요.\n- 대상 데이터프레임: `df_del`\n- 각 컬럼별 결측치 개수를 확인하는 코드를 작성하세요.\n- 전체 결측치 개수를 `답안07` 변수에 저장하세요. (예: 답안07=10)\n- price_per_night 컬럼의 결측치는 평균값으로 대체하세요.\n- 결측치 처리가 반영된 결과를 새로운 데이터프레임 변수명 `df_na` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "hotel_bookings",
+      "url_path": "content/associate-110/datasets/hotel_bookings.csv",
+      "sha256": "1089d769a53456db5ac12aff55f45d866653f19fad3cbccff50406f48c97b8f8",
+      "size_bytes": 144239,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261210, SHA-256 1089d769a534"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** isnull().sum() 으로 결측을 세고 평균으로 채운다.\n\n**핵심 개념:** `isnull().sum()` 은 컬럼별 결측 개수, 한 번 더 `.sum()` 하면 전체 개수다. 평균은 `mean()` 으로 구한다. 이 문제는 시험 형식에 맞춰 분할 전에 채우지만, 실무에서는 훈련 데이터로만 평균을 구해 검증 데이터에도 같은 값을 쓰는 것이 원칙이다.\n\n```python\nprint(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['price_per_night'] = df_na['price_per_night'].fillna(df_na['price_per_night'].mean())\n```\n\n**기준 결과:** `df_del` 전체 결측 128개 (모두 `price_per_night`). 평균으로 채운 뒤 `df_na` 결측 0개.\n\n**다른 풀이 (fillna 에 딕셔너리):**\n\n```python\nprint(df_del.isnull().sum())\n답안07 = 128\ndf_na = df_del.fillna({'price_per_night': df_del['price_per_night'].mean()})\n```\n\n**자주 틀리는 부분:** 원본 df 에서 결측을 세 134 를 적는 것, 중앙값으로 채우는 것, df_del 을 직접 바꾸는 것.\n\n**채점 항목:**\n\n1. 답안07 정답\n2. df_del 평균으로 채움\n3. 다른 컬럼은 그대로\n4. df_del 은 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "print(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['price_per_night'] = df_na['price_per_night'].fillna(df_na['price_per_night'].mean())\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

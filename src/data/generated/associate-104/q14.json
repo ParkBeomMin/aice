@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-104",
+  "question_id": "q14",
+  "public_id": "associate-104-q14",
+  "revision": 1,
+  "title": "MAE 학습 곡선과 저장 모델 시뮬레이션",
+  "topic": "deep_learning",
+  "difficulty": "medium",
+  "prompt": "13번 딥러닝 모델의 학습 과정을 확인하고, 저장한 모델로 시뮬레이션을 하려고 합니다.\n\n---\nMatplotlib 라이브러리를 활용해서 학습 MAE 와 검증 MAE 를 그래프로 표시하세요.\n- `history` 를 활용하여 1개의 그래프에 학습 mae 와 검증 mae 2가지를 모두 표시하세요.\n- 위 2가지 각각의 범례를 'mae', 'val_mae' 로 표시하세요.\n- 그래프의 타이틀은 'Model MAE' 로 표시하세요.\n- X축에는 'Epochs' 라고 표시하고 Y축에는 'MAE' 라고 표시하세요.\n\n다음 가이드를 따라 시뮬레이션을 진행하세요.\n- load_model 을 사용하여 'best_model.h5' 모델을 `best` 변수로 불러오세요.\n- 셀에 주어진 시뮬레이션 데이터 `simul` 에 대한 예측 결과(전력 사용량)를 `sim_pred` 변수에 저장하세요.\n- 예측한 전력 사용량을 소수 첫째 자리까지 반올림하여 `답안14` 변수에 숫자로 저장하세요.\n    - 예) 답안14=12.3\n---",
+  "starter_code": "simul = np.array([[0.0, 0.782609, 0.476596, 0.6675, 0.224227, 0.091648, 0.389831, 0.0, 0.122024, 0.1814, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0]])\n\n# 위 코드를 실행한 후 아래에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "building_energy",
+      "url_path": "content/associate-104/datasets/building_energy.csv",
+      "sha256": "1c3c7b0811527ca4fbc07c17ae33b7da35c8899d93156bcfa4573b0c3914d898",
+      "size_bytes": 108748,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261204, SHA-256 1c3c7b081152"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** MAE 학습 곡선을 그리고 저장한 모델로 연속값을 예측해 반올림한다.\n\n**핵심 개념:** `history.history['mae']`, `['val_mae']` 는 에포크마다 기록한 MAE 다. `predict` 결과는 2차원 배열이라 `[0][0]` 으로 값 하나를 꺼내 `round(값, 1)` 로 반올림한다.\n\n```python\nplt.plot(history.history['mae'], label='mae')\nplt.plot(history.history['val_mae'], label='val_mae')\nplt.title('Model MAE')\nplt.xlabel('Epochs')\nplt.ylabel('MAE')\nplt.legend()\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul)\nprint(sim_pred)\n답안14 = round(float(sim_pred[0][0]), 1)\n```\n\n**기준 결과:** 주어진 관측의 예측 전력 사용량은 약 43.7 kWh 이므로 답은 43.7.\n\n**다른 풀이 (선 순서를 바꾸고 np.round):**\n\n```python\nsimul = np.array([[0.0, 0.782609, 0.476596, 0.6675, 0.224227, 0.091648, 0.389831, 0.0, 0.122024, 0.1814, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0]])\nimport matplotlib.pyplot as plt\nplt.figure()\nplt.plot(history.history['val_mae'], label='val_mae')\nplt.plot(history.history['mae'], label='mae')\nplt.legend()\nplt.title('Model MAE')\nplt.xlabel('Epochs')\nplt.ylabel('MAE')\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul, verbose=0)\n답안14 = np.round(sim_pred[0, 0], 1)\n```\n\n**자주 틀리는 부분:** 반올림하지 않거나 정수로 반올림하는 것, loss 그래프를 그리는 것.\n\n**채점 항목:**\n\n1. 제목 Model MAE\n2. 범례 mae, val_mae\n3. x 축 Epochs\n4. y 축 MAE\n5. mae 선은 학습 MAE\n6. val_mae 선은 검증 MAE\n7. simul 그대로\n8. 저장 모델과 같은 best (구조, 활성화 함수, 가중치)\n9. 저장 모델의 예측값\n10. sim_pred 를 소수 첫째 자리로 반올림\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "plt.plot(history.history['mae'], label='mae')\nplt.plot(history.history['val_mae'], label='val_mae')\nplt.title('Model MAE')\nplt.xlabel('Epochs')\nplt.ylabel('MAE')\nplt.legend()\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul)\nprint(sim_pred)\n답안14 = round(float(sim_pred[0][0]), 1)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

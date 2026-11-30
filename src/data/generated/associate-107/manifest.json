@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.3.0",
+  "pack_id": "associate-107",
+  "title": "AICE Associate 실전형 모의고사 7회차: 제조 공정 품질 불량 예측",
+  "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn countplot, boxplot, heatmap 해석, groupby, 이상치와 결측 처리, 원-핫 인코딩 빈칸 채우기, 분할과 MinMax 스케일링, 로지스틱 회귀와 랜덤포레스트, 혼동행렬, 딥러닝과 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+  "mode": "production",
+  "mock": false,
+  "time_limit_minutes": 90,
+  "question_count": 14,
+  "questions": [
+    {
+      "question_id": "q01",
+      "public_id": "associate-107-q01",
+      "revision": 1,
+      "title": "라이브러리 임포트와 데이터 읽기",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q01.json",
+      "sha256": "f5f7c2f2abd5fc79ade9f6ea12e18ec1d3e282247669f451a376273243e0f56b"
+    },
+    {
+      "question_id": "q02",
+      "public_id": "associate-107-q02",
+      "revision": 1,
+      "title": "근무조별 불량 분포 (countplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q02.json",
+      "sha256": "36becc86d040f337f2729415a4cfd1b18c6f24d4915e4f96aaf31b505036fb31"
+    },
+    {
+      "question_id": "q03",
+      "public_id": "associate-107-q03",
+      "revision": 1,
+      "title": "불량 여부별 보정 경과일 (boxplot)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q03.json",
+      "sha256": "f34cb3b4d8c6cb0a62dc4d0c20fff6af6da6e906129c5cf2f8b6da9a7556ea42"
+    },
+    {
+      "question_id": "q04",
+      "public_id": "associate-107-q04",
+      "revision": 1,
+      "title": "수치형 변수의 상관관계 (heatmap)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q04.json",
+      "sha256": "7ea451684416de729b4bf5c0b0e3ac748d54a8c35904e4207f40fc08f2ada325"
+    },
+    {
+      "question_id": "q05",
+      "public_id": "associate-107-q05",
+      "revision": 1,
+      "title": "원자재 등급별 불량률 (groupby)",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q05.json",
+      "sha256": "93e88afebad79b9cf4e9821b82e9990bf74ad25c00db61c1c00ece5a45624817"
+    },
+    {
+      "question_id": "q06",
+      "public_id": "associate-107-q06",
+      "revision": 1,
+      "title": "이상치와 불필요한 변수 삭제",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q06.json",
+      "sha256": "77f4e80fab0b36d5257bbb4f80f406b7942ac54c633b803bdf67168376f9f7de"
+    },
+    {
+      "question_id": "q07",
+      "public_id": "associate-107-q07",
+      "revision": 1,
+      "title": "결측치 처리",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q07.json",
+      "sha256": "623f7690d3485fe027050a83288e55cca1eaf2ceb0a6c2476e4bf53012c76f5a"
+    },
+    {
+      "question_id": "q08",
+      "public_id": "associate-107-q08",
+      "revision": 1,
+      "title": "원-핫 인코딩 (빈칸 채우기)",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q08.json",
+      "sha256": "5c4655b84f768b80f2c995a99bae230bded9316c2ea0fd85dbf13b734ff43466"
+    },
+    {
+      "question_id": "q09",
+      "public_id": "associate-107-q09",
+      "revision": 1,
+      "title": "데이터셋 분리와 스케일링",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q09.json",
+      "sha256": "f875780425e7d728b6087330a1828b285ba56e567d42a878149157209dac6ebb"
+    },
+    {
+      "question_id": "q10",
+      "public_id": "associate-107-q10",
+      "revision": 1,
+      "title": "로지스틱 회귀와 랜덤포레스트 학습",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q10.json",
+      "sha256": "af0e7ba403bbbece9206b096006cd97540d0716e805dc1fedc9bb20d43d28f40"
+    },
+    {
+      "question_id": "q11",
+      "public_id": "associate-107-q11",
+      "revision": 1,
+      "title": "두 모델의 성능 평가",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q11.json",
+      "sha256": "76c57122b51698d64768e36a8cbd64224d007ab1d51aa0b63607ac2fcd0904b8"
+    },
+    {
+      "question_id": "q12",
+      "public_id": "associate-107-q12",
+      "revision": 1,
+      "title": "혼동행렬로 놓친 불량 확인",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q12.json",
+      "sha256": "edd97f738a2970bd56e6738bc8ccb68fc7343dd148d8a77de07749cc747eb3de"
+    },
+    {
+      "question_id": "q13",
+      "public_id": "associate-107-q13",
+      "revision": 1,
+      "title": "딥러닝 모델 학습",
+      "topic": "deep_learning",
+      "difficulty": "hard",
+      "file": "q13.json",
+      "sha256": "2b1a7b0420d456be15860cfd15c9c139990318d77aa8123e5a559b6ac2063017"
+    },
+    {
+      "question_id": "q14",
+      "public_id": "associate-107-q14",
+      "revision": 1,
+      "title": "학습 곡선과 저장 모델 시뮬레이션",
+      "topic": "deep_learning",
+      "difficulty": "medium",
+      "file": "q14.json",
+      "sha256": "6d0fd3d4a405e6fd2d73515f4f3c0f96fffc77e635c0b76c0498e09803f8d962"
+    }
+  ],
+  "scenario_md": "제조 공장 MakeWorks(가상)의 생산 배치 데이터를 읽어들여 데이터를 분석 및 전처리한 후 머신러닝과 딥러닝으로 배치의 24시간 내 품질 불량 여부(**defect_24h: 1 불량, 0 정상**)를 예측하고 결과를 분석하세요.\n\n- 데이터: `production_batches.csv` (생산 배치 2,100건, 14개 컬럼)\n- 문항 구성: 데이터 확인과 시각화(1~5번), 전처리(6~9번), 머신러닝(10~12번), 딥러닝(13~14번)\n\n> 모든 데이터는 실제 개인, 기관과 관계없는 합성 데이터입니다.",
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97",
+      "columns": [
+        {
+          "name": "batch_id",
+          "type": "문자열",
+          "description": "배치 고유 번호 (PB00001~PB02100). 식별용이라 모델 입력에는 쓰지 않습니다."
+        },
+        {
+          "name": "plant",
+          "type": "문자열",
+          "description": "공장: P1, P2, P3"
+        },
+        {
+          "name": "line_id",
+          "type": "문자열",
+          "description": "생산 라인: L1, L2, L3, L4"
+        },
+        {
+          "name": "material_grade",
+          "type": "문자열",
+          "description": "원자재 등급: A, B, C"
+        },
+        {
+          "name": "operator_shift",
+          "type": "문자열",
+          "description": "작업 근무조: Day(주간), Evening(저녁), Night(야간)"
+        },
+        {
+          "name": "machine_age_months",
+          "type": "정수",
+          "description": "설비 사용 기간 (개월)"
+        },
+        {
+          "name": "temperature_c",
+          "type": "실수",
+          "description": "생산 시작 전 설비 온도 (도씨). 일부 매우 높은 값"
+        },
+        {
+          "name": "vibration_mm_s",
+          "type": "실수",
+          "description": "생산 시작 전 진동 (mm/s). 일부 결측"
+        },
+        {
+          "name": "pressure_bar",
+          "type": "실수",
+          "description": "생산 시작 전 압력 (bar). 일부 결측"
+        },
+        {
+          "name": "cycle_seconds",
+          "type": "실수",
+          "description": "설정 사이클 시간 (초)"
+        },
+        {
+          "name": "reject_count_prev_hour",
+          "type": "정수",
+          "description": "직전 한 시간의 불량 건수 (건)"
+        },
+        {
+          "name": "calibration_days_ago",
+          "type": "정수",
+          "description": "마지막 보정 이후 지난 일수 (일)"
+        },
+        {
+          "name": "precheck_score",
+          "type": "실수",
+          "description": "생산 전 점검 점수 (0~100)"
+        },
+        {
+          "name": "defect_24h",
+          "type": "정수",
+          "description": "생산 후 24시간 내 불량 판정 (1: 불량, 0: 정상). 예측 대상"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "name": "acf content build",
+    "version": "0.1.0",
+    "content_contract": "1.3.0"
+  },
+  "source_fingerprint": "0c89428fd202b9290b2877a6c54ab71a2b79a0fc7c3a0192c7d3f3f91aee33d9",
+  "notebook": {
+    "kind": "question_notebook",
+    "format": "nbformat4.5",
+    "url_path": "content/associate-107/notebooks/associate-107-questions-2885f83272a4.ipynb",
+    "sha256": "2885f83272a43fd001e9be5666bdbe67c31c556b9ed0dbaf95cc770659649ba7",
+    "size_bytes": 20843,
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  },
+  "grading": {
+    "kind": "grading_bundle",
+    "url_path": "content/associate-107/grading/associate-107-grading-55127a5f7e15.json",
+    "sha256": "55127a5f7e15188c05dab3eddde3aedd05e8860d2ebf7fe45cce1f9e67f705d0",
+    "size_bytes": 39898,
+    "engine_version": "1.11.0",
+    "grading_version": "associate-107-g56f89b4803ad",
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  }
+}

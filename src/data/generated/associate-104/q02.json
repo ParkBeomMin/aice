@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-104",
+  "question_id": "q02",
+  "public_id": "associate-104-q02",
+  "revision": 1,
+  "title": "건물 면적과 전력 사용량의 관계 (scatterplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "건물 연면적(floor_area_sqm)과 전력 사용량(energy_kwh)의 관계를 확인해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 scatterplot 을 활용하세요.\n    - x: floor_area_sqm, y: energy_kwh\n- 출력된 그래프를 보고 해석한 것으로 옳은 선택지를 골라 `답안02` 변수에 저장하세요. (예: 답안02=1)\n    1. floor_area_sqm 이 클수록 energy_kwh 는 작아지는 경향이 있다.\n    2. floor_area_sqm 이 클수록 energy_kwh 도 커지는 경향이 있다.\n    3. energy_kwh 가 250 을 넘는 관측이 있다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "building_energy",
+      "url_path": "content/associate-104/datasets/building_energy.csv",
+      "sha256": "1c3c7b0811527ca4fbc07c17ae33b7da35c8899d93156bcfa4573b0c3914d898",
+      "size_bytes": 108748,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261204, SHA-256 1c3c7b081152"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** scatterplot 으로 두 수치형 변수의 관계 방향을 읽는다.\n\n**핵심 개념:** 산점도의 점들이 오른쪽 위로 올라가면 양의 관계, 오른쪽 아래로 내려가면 음의 관계다.\n\n```python\nimport matplotlib.pyplot as plt\nsns.scatterplot(data=df, x='floor_area_sqm', y='energy_kwh')\nplt.show()\n답안02 = 2\n```\n\n**기준 결과:** 두 변수의 상관계수는 약 0.80 으로 면적이 클수록 사용량도 커진다. `energy_kwh` 최댓값은 220 이라 250 을 넘는 점은 없다. 답은 2번.\n\n**다른 풀이 (x, y 를 Series 로):**\n\n```python\nsns.scatterplot(x=df['floor_area_sqm'], y=df['energy_kwh'])\n답안02 = 2\n```\n\n**자주 틀리는 부분:** x 와 y 를 바꿔 그리는 것.\n\n**채점 항목:**\n\n1. 면적과 사용량 산점도 점\n2. 답안02 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import matplotlib.pyplot as plt\nsns.scatterplot(data=df, x='floor_area_sqm', y='energy_kwh')\nplt.show()\n답안02 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

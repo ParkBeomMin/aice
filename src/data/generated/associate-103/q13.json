@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q13",
+  "public_id": "associate-103-q13",
+  "revision": 1,
+  "title": "딥러닝 모델 학습 (softmax 2클래스)",
+  "topic": "deep_learning",
+  "difficulty": "hard",
+  "prompt": "suspicious_login 을 예측하는 딥러닝 모델을 만들려고 합니다.\n\n---\n셀에 주어진 코드를 먼저 실행한 뒤, 아래 가이드에 따라 모델링하고 학습을 진행하세요. 주어진 코드는 타깃을 원-핫 형태(`y_train_oh`, `y_valid_oh`)로 바꿉니다.\n- Tensorflow framework 를 사용하여 딥러닝 모델을 만들고 `model` 변수에 저장하세요.\n- 아래의 설계된 모델을 구현하세요.\n\n| 순서 | 층 | 노드 수 (Dropout 은 비율) | 활성화 함수 |\n|---|---|---|---|\n| 1 | Dense (입력 크기: X_train 의 컬럼 수) | 64 | relu |\n| 2 | Dropout | 0.3 | 없음 |\n| 3 | Dense | 32 | relu |\n| 4 | Dense (출력층) | 2 | softmax |\n\n- 손실함수는 'categorical_crossentropy' 를 사용하고, 손실함수를 최적화하기 위한 알고리즘은 'adam' 을 사용하세요.\n- 각 에포크마다 검증 데이터셋을 'accuracy' 로 평가하세요.\n- 하이퍼파라미터 epochs: 50, batch_size: 32 로 설정하세요.\n- 학습 데이터로 `X_train`, `y_train_oh` 를 사용하고, 각 에포크마다 loss 와 metrics 를 평가하기 위한 데이터로 `X_valid`, `y_valid_oh` 를 사용하세요.\n- EarlyStopping 을 사용하여 val_loss 를 기준으로 5회 대기 후 성능이 향상되지 않으면 종료하고, 가장 좋았던 가중치로 되돌리도록 설정하세요. 변수명은 `es` 로 하세요.\n- ModelCheckpoint 를 활용하여 val_loss 가 가장 낮은 모델을 'best_model.h5' 라는 이름으로 저장하세요. 변수명은 `mc` 로 하세요.\n- 학습정보는 `history` 변수에 저장하세요.\n---",
+  "starter_code": "import random\nimport numpy as np\nimport tensorflow as tf\nfrom tensorflow.keras.models import Sequential, load_model\nfrom tensorflow.keras.layers import Dense, Dropout\nfrom tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint\nfrom tensorflow.keras.utils import to_categorical\n\nrandom.seed(42)\nnp.random.seed(42)\ntf.random.set_seed(42)\n\n# 타깃을 2개 클래스의 원-핫 형태로 변환합니다.\ny_train_oh = to_categorical(y_train, num_classes=2)\ny_valid_oh = to_categorical(y_valid, num_classes=2)\n\n# 위 코드를 실행한 후 아래에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** to_categorical 로 바꾼 타깃과 softmax 2노드 출력층, categorical_crossentropy 로 분류 딥러닝을 학습한다.\n\n**핵심 개념:** 2클래스 원-핫 타깃은 출력층 `Dense(2, activation='softmax')` 와 'categorical_crossentropy' 를 쓴다. 출력 두 값은 각 클래스의 확률이고 합이 1이다.\n\n```python\nmodel = Sequential()\nmodel.add(Dense(64, activation='relu', input_shape=(X_train.shape[1],)))\nmodel.add(Dropout(0.3))\nmodel.add(Dense(32, activation='relu'))\nmodel.add(Dense(2, activation='softmax'))\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\nes = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True, verbose=1)\nmc = ModelCheckpoint('best_model.h5', monitor='val_loss', save_best_only=True, verbose=1)\nhistory = model.fit(X_train, y_train_oh, epochs=50, batch_size=32, validation_data=(X_valid, y_valid_oh), callbacks=[es, mc], verbose=0)\n```\n\n**기준 결과:** 이 사이트의 실행 환경(브라우저용 Keras 학습 호환 모듈) 기준으로 18 에포크에서 조기 종료된다. 실제 TensorFlow 환경과 학습 결과 및 지원 기능이 다를 수 있다.\n\n**다른 풀이 (Sequential 에 리스트로):**\n\n```python\nimport random\nimport numpy as np\nimport tensorflow as tf\nfrom tensorflow.keras.models import Sequential, load_model\nfrom tensorflow.keras.layers import Dense, Dropout\nfrom tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint\nfrom tensorflow.keras.utils import to_categorical\nrandom.seed(42)\nnp.random.seed(42)\ntf.random.set_seed(42)\ny_train_oh = to_categorical(y_train, num_classes=2)\ny_valid_oh = to_categorical(y_valid, num_classes=2)\nmodel = Sequential([Dense(64, activation='relu', input_shape=(X_train.shape[1],)), Dropout(0.3), Dense(32, activation='relu'), Dense(2, activation='softmax')])\nmodel.compile(loss='categorical_crossentropy', optimizer='adam', metrics=['accuracy'])\nes = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)\nmc = ModelCheckpoint('best_model.h5', monitor='val_loss', save_best_only=True)\nhistory = model.fit(X_train, y_train_oh, epochs=50, batch_size=32, validation_data=(X_valid, y_valid_oh), callbacks=[es, mc], verbose=0)\n```\n\n**자주 틀리는 부분:** 원-핫이 아닌 y_train 으로 학습하는 것, 출력층을 1노드 sigmoid 로 두는 것.\n\n**채점 항목:**\n\n1. 층 구성\n2. 입력 크기\n3. 손실함수\n4. 최적화 adam\n5. 평가지표 accuracy\n6. EarlyStopping 이 val_loss 최소화를 봄\n7. EarlyStopping patience 5\n8. 가장 좋은 가중치로 복원\n9. ModelCheckpoint 가 val_loss 최소화를 봄\n10. 가장 좋은 모델만 저장\n11. 저장 파일 best_model.h5\n12. epochs 50, batch_size 32\n13. 원-핫 타깃으로 훈련, 검증\n14. 콜백 es, mc 전달\n15. model 학습 결과인 history (검증 기록 포함)\n16. val_loss 가 가장 낮은 에포크의 모델 저장\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "model = Sequential()\nmodel.add(Dense(64, activation='relu', input_shape=(X_train.shape[1],)))\nmodel.add(Dropout(0.3))\nmodel.add(Dense(32, activation='relu'))\nmodel.add(Dense(2, activation='softmax'))\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\nes = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True, verbose=1)\nmc = ModelCheckpoint('best_model.h5', monitor='val_loss', save_best_only=True, verbose=1)\nhistory = model.fit(X_train, y_train_oh, epochs=50, batch_size=32, validation_data=(X_valid, y_valid_oh), callbacks=[es, mc], verbose=0)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

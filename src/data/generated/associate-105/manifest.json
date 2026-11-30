@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.3.0",
+  "pack_id": "associate-105",
+  "title": "AICE Associate 실전형 모의고사 5회차: 유통 멤버십 프로모션 반응 예측",
+  "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn countplot과 barplot, 히스토그램, groupby, 이상치와 결측 처리, 원-핫 인코딩, 분할과 표준화, 의사결정나무와 랜덤포레스트의 재현율 비교, 특징 중요도, 딥러닝과 손실 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+  "mode": "production",
+  "mock": false,
+  "time_limit_minutes": 90,
+  "question_count": 14,
+  "questions": [
+    {
+      "question_id": "q01",
+      "public_id": "associate-105-q01",
+      "revision": 1,
+      "title": "라이브러리 임포트와 데이터 읽기",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q01.json",
+      "sha256": "1ea3b4a68a06a9b01a3ed607484dffb274316fcd2c32fa5d0a9cad8f733559e6"
+    },
+    {
+      "question_id": "q02",
+      "public_id": "associate-105-q02",
+      "revision": 1,
+      "title": "채널별 수락 여부 분포 (countplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q02.json",
+      "sha256": "61b1801557d07ad43d49596d1b17add6f8b24bb1138c0cada6f4a5436aca7edc"
+    },
+    {
+      "question_id": "q03",
+      "public_id": "associate-105-q03",
+      "revision": 1,
+      "title": "고객 세그먼트별 수락률 (barplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q03.json",
+      "sha256": "0d286aaf0f3a072ef578818cd55764f0e7db7f727cdef8a3e6b40c48420d4ed5"
+    },
+    {
+      "question_id": "q04",
+      "public_id": "associate-105-q04",
+      "revision": 1,
+      "title": "마지막 구매 후 경과일 분포 (histplot)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q04.json",
+      "sha256": "bf9a0b49f904d360d4ffa747f1f97063bc4dd21efdfdd8a7582d4e3130c7a50d"
+    },
+    {
+      "question_id": "q05",
+      "public_id": "associate-105-q05",
+      "revision": 1,
+      "title": "프로모션 종류별 평균 할인율 (groupby)",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q05.json",
+      "sha256": "014d3b7ce9ee8cfcb5d93d4cdc5f0f33542df443b0143aad4fab41a6c1b05108"
+    },
+    {
+      "question_id": "q06",
+      "public_id": "associate-105-q06",
+      "revision": 1,
+      "title": "이상치와 불필요한 변수 삭제",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q06.json",
+      "sha256": "2fdb5ed8e0ed0053192c74ae5f9ed3d4118a2c75546a0acd25990b0a20fc9e30"
+    },
+    {
+      "question_id": "q07",
+      "public_id": "associate-105-q07",
+      "revision": 1,
+      "title": "결측치 처리",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q07.json",
+      "sha256": "5d47d3934a9906e7dc72c70ff1c38bf572e8b1210d3cf7a66496b2bd24d8412a"
+    },
+    {
+      "question_id": "q08",
+      "public_id": "associate-105-q08",
+      "revision": 1,
+      "title": "원-핫 인코딩 (빈칸 채우기)",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q08.json",
+      "sha256": "740a9433ef9b0de646a7b53f35a5603952083f7615317ec9435204e47ec81b9d"
+    },
+    {
+      "question_id": "q09",
+      "public_id": "associate-105-q09",
+      "revision": 1,
+      "title": "데이터셋 분리와 스케일링",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q09.json",
+      "sha256": "d1cdeb3e130da05ba59eff6d651b9b63883698446324e461852481b1e79fc165"
+    },
+    {
+      "question_id": "q10",
+      "public_id": "associate-105-q10",
+      "revision": 1,
+      "title": "의사결정나무와 랜덤포레스트 학습",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q10.json",
+      "sha256": "6bb93b1fb0f279b56accea2ca82a45073d0d4e804b94a05777e7ab24869cadcc"
+    },
+    {
+      "question_id": "q11",
+      "public_id": "associate-105-q11",
+      "revision": 1,
+      "title": "두 모델의 재현율 비교",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q11.json",
+      "sha256": "24fc2091751f753d67953a955c9eff42332a9ace5d28b882225e0b0b29aaaddb"
+    },
+    {
+      "question_id": "q12",
+      "public_id": "associate-105-q12",
+      "revision": 1,
+      "title": "특징 중요도 확인",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q12.json",
+      "sha256": "f1672fbc5dc7c17fc6b711670d5108b8c98d8e2ef9a973251aec967249783a89"
+    },
+    {
+      "question_id": "q13",
+      "public_id": "associate-105-q13",
+      "revision": 1,
+      "title": "딥러닝 모델 학습",
+      "topic": "deep_learning",
+      "difficulty": "hard",
+      "file": "q13.json",
+      "sha256": "cfaf050eed8179cd7818eb8e423b0aebeef0531db362727c8f5389ba88476179"
+    },
+    {
+      "question_id": "q14",
+      "public_id": "associate-105-q14",
+      "revision": 1,
+      "title": "손실 학습 곡선과 저장 모델 시뮬레이션",
+      "topic": "deep_learning",
+      "difficulty": "medium",
+      "file": "q14.json",
+      "sha256": "0b4cfc0336a58eeea93d9cbd7c0f57b20b87c2954c59ac985dbdf493767a96ea"
+    }
+  ],
+  "scenario_md": "리테일 브랜드 ShopNest(가상)의 멤버십 프로모션 제안 데이터를 읽어들여 데이터를 분석 및 전처리한 후 머신러닝과 딥러닝으로 고객의 프로모션 수락 여부(**responded: 1 수락, 0 미수락**)를 예측하고 결과를 분석하세요.\n\n- 데이터: `promotion_offers.csv` (제안 1,600건, 14개 컬럼)\n- 문항 구성: 데이터 확인과 시각화(1~5번), 전처리(6~9번), 머신러닝(10~12번), 딥러닝(13~14번)\n\n> 모든 데이터는 실제 개인과 관계없는 합성 데이터입니다.",
+  "datasets": [
+    {
+      "dataset_id": "promotion_offers",
+      "url_path": "content/associate-105/datasets/promotion_offers.csv",
+      "sha256": "5e683fcf9ede1ea713edd498976b3751b560d17be2bda1007bc534ad488238b3",
+      "size_bytes": 115132,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261205, SHA-256 5e683fcf9ede",
+      "columns": [
+        {
+          "name": "offer_id",
+          "type": "문자열",
+          "description": "제안 고유 번호 (PR00001~PR01600). 식별용이라 모델 입력에는 쓰지 않습니다."
+        },
+        {
+          "name": "shopper_segment",
+          "type": "문자열",
+          "description": "고객 세그먼트: New(신규), Active(활동), Loyal(충성), Dormant(휴면)"
+        },
+        {
+          "name": "channel",
+          "type": "문자열",
+          "description": "제안 채널: App, Email, SMS"
+        },
+        {
+          "name": "region_group",
+          "type": "문자열",
+          "description": "지역 구분: Metro(수도권), Regional(지방)"
+        },
+        {
+          "name": "promotion_type",
+          "type": "문자열",
+          "description": "프로모션 종류: Coupon(쿠폰), Points(적립금), FreeShipping(무료 배송)"
+        },
+        {
+          "name": "discount_pct",
+          "type": "실수",
+          "description": "제안 할인율 (0~30%)"
+        },
+        {
+          "name": "basket_value_30d",
+          "type": "실수",
+          "description": "최근 30일 구매 금액 (원). 일부 결측, 일부 고액"
+        },
+        {
+          "name": "visits_last_30d",
+          "type": "정수",
+          "description": "최근 30일 방문 횟수 (회)"
+        },
+        {
+          "name": "coupon_use_30d",
+          "type": "정수",
+          "description": "최근 30일 쿠폰 사용 횟수 (회)"
+        },
+        {
+          "name": "loyalty_months",
+          "type": "정수",
+          "description": "멤버십 가입 기간 (개월)"
+        },
+        {
+          "name": "email_open_rate",
+          "type": "실수",
+          "description": "과거 30일 마케팅 이메일 열람률 (0~1). 이번 제안 이전 정보. 일부 결측"
+        },
+        {
+          "name": "days_since_last_purchase",
+          "type": "정수",
+          "description": "마지막 구매 이후 지난 일수 (일)"
+        },
+        {
+          "name": "device_type",
+          "type": "문자열",
+          "description": "주 사용 기기: Desktop, Mobile, Tablet"
+        },
+        {
+          "name": "responded",
+          "type": "정수",
+          "description": "제안 수락 여부 (1: 수락, 0: 미수락). 예측 대상"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "name": "acf content build",
+    "version": "0.1.0",
+    "content_contract": "1.3.0"
+  },
+  "source_fingerprint": "e0da4030c401e345cade075067a57611d0eb20fa49b96b3896de34e3bead09c9",
+  "notebook": {
+    "kind": "question_notebook",
+    "format": "nbformat4.5",
+    "url_path": "content/associate-105/notebooks/associate-105-questions-594c50290372.ipynb",
+    "sha256": "594c50290372878a09b5775376b8ecdbc9e9a21e9b62b44bc389ba11b364a90e",
+    "size_bytes": 21429,
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  },
+  "grading": {
+    "kind": "grading_bundle",
+    "url_path": "content/associate-105/grading/associate-105-grading-0e062f951a67.json",
+    "sha256": "0e062f951a67582d92c75db7f63df2a0a13df1a4a918590cc1f01d591aa199cf",
+    "size_bytes": 40501,
+    "engine_version": "1.11.0",
+    "grading_version": "associate-105-ga765fe1dbea9",
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  }
+}

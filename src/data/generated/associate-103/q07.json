@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q07",
+  "public_id": "associate-103-q07",
+  "revision": 1,
+  "title": "결측치 처리",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 결측치 처리는 필수입니다.\n\n---\n아래 가이드를 따라 결측치를 처리하세요.\n- 대상 데이터프레임: `df_del`\n- 각 컬럼별 결측치 개수를 확인하는 코드를 작성하세요.\n- 전체 결측치 개수를 `답안07` 변수에 저장하세요. (예: 답안07=10)\n- ip_risk_score 컬럼의 결측치는 중앙값으로 대체하세요.\n- distance_from_usual_km 컬럼의 결측치는 평균값으로 대체하세요.\n- 결측치 처리가 반영된 결과를 새로운 데이터프레임 변수명 `df_na` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 두 컬럼의 결측을 서로 다른 통계(중앙값, 평균)로 채운다.\n\n**핵심 개념:** 컬럼마다 `fillna` 를 따로 쓰거나 `fillna({'컬럼': 값})` 딕셔너리로 한 번에 채울 수 있다. 실무에서는 훈련 데이터로 구한 통계를 검증 데이터에도 쓰는 것이 원칙이다.\n\n```python\nprint(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['ip_risk_score'] = df_na['ip_risk_score'].fillna(df_na['ip_risk_score'].median())\ndf_na['distance_from_usual_km'] = df_na['distance_from_usual_km'].fillna(df_na['distance_from_usual_km'].mean())\n```\n\n**기준 결과:** `df_del` 전체 결측 165개 (`ip_risk_score` 75, `distance_from_usual_km` 90). 채운 뒤 `df_na` 결측 0개.\n\n**다른 풀이 (fillna 에 딕셔너리):**\n\n```python\nprint(df_del.isna().sum())\n답안07 = 165\ndf_na = df_del.fillna({'ip_risk_score': df_del['ip_risk_score'].median(), 'distance_from_usual_km': df_del['distance_from_usual_km'].mean()})\n```\n\n**자주 틀리는 부분:** 원본 df 의 결측 167개를 적는 것, 두 컬럼의 통계를 바꿔 쓰는 것.\n\n**채점 항목:**\n\n1. 답안07 정답\n2. ip_risk_score 를 중앙값으로\n3. distance_from_usual_km 을 평균으로\n4. 다른 컬럼은 그대로\n5. df_del 은 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "print(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['ip_risk_score'] = df_na['ip_risk_score'].fillna(df_na['ip_risk_score'].median())\ndf_na['distance_from_usual_km'] = df_na['distance_from_usual_km'].fillna(df_na['distance_from_usual_km'].mean())\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-110",
+  "question_id": "q10",
+  "public_id": "associate-110-q10",
+  "revision": 1,
+  "title": "로지스틱 회귀와 랜덤포레스트 학습",
+  "topic": "machine_learning",
+  "difficulty": "medium",
+  "prompt": "is_cancelled 를 예측하는 머신러닝 모델을 만들려고 합니다.\n\n---\n로지스틱 회귀(Logistic Regression)와 랜덤포레스트(Random Forest)는 입력 변수의 패턴을 학습하여 범주형 타깃을 예측하는 데 활용되는 대표적인 지도학습 알고리즘입니다.\n아래 가이드에 따라 두 가지 분류 모델을 만들고 학습을 진행하세요.\n- sklearn 의 로지스틱 회귀(LogisticRegression)\n    - max_iter: 1000으로 설정\n    - random_state: 120으로 설정\n    - 모델을 `lr` 변수에 저장하세요.\n- sklearn 의 랜덤포레스트(RandomForestClassifier)\n    - 트리의 최대 깊이: 6으로 설정\n    - n_estimators: 50으로 설정\n    - random_state: 120으로 설정\n    - 모델을 `rfc` 변수에 저장하세요.\n- 위의 2개 모델에 대해 fit 을 활용해 학습하세요. 학습에는 훈련 데이터셋(`X_train`, `y_train`)만 사용하고 `X_valid` 는 사용하지 마세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "hotel_bookings",
+      "url_path": "content/associate-110/datasets/hotel_bookings.csv",
+      "sha256": "1089d769a53456db5ac12aff55f45d866653f19fad3cbccff50406f48c97b8f8",
+      "size_bytes": 144239,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261210, SHA-256 1089d769a534"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 로지스틱 회귀와 랜덤포레스트 분류 모델을 주어진 하이퍼파라미터로 만들고 학습한다.\n\n**핵심 개념:** 로지스틱 회귀는 선형 결합에 시그모이드를 씌워 확률을 내는 모델이고, 랜덤포레스트는 나무 여러 개의 투표다. `max_iter` 는 최적화 반복 수, `n_estimators` 는 나무 수, `max_depth` 는 나무 깊이다.\n\n```python\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nlr = LogisticRegression(max_iter=1000, random_state=120)\nrfc = RandomForestClassifier(max_depth=6, n_estimators=50, random_state=120)\nlr.fit(X_train, y_train)\nrfc.fit(X_train, y_train)\n```\n\n**기준 결과:** 두 모델 모두 `X_train` 1,708행 20열로 학습.\n\n**다른 풀이 (생성과 fit 을 한 줄로 (n_jobs 지정)):**\n\n```python\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nlr = LogisticRegression(random_state=120, max_iter=1000, n_jobs=-1).fit(X_train, y_train)\nrfc = RandomForestClassifier(n_estimators=50, random_state=120, max_depth=6).fit(X_train, y_train)\n```\n\n**자주 틀리는 부분:** 검증 데이터로 학습하는 것, 하이퍼파라미터 하나를 빠뜨리는 것.\n\n**채점 항목:**\n\n1. LogisticRegression\n2. lr 하이퍼파라미터\n3. lr 을 훈련 데이터로 학습\n4. RandomForestClassifier\n5. rfc 하이퍼파라미터\n6. rfc 를 훈련 데이터로 학습\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nlr = LogisticRegression(max_iter=1000, random_state=120)\nrfc = RandomForestClassifier(max_depth=6, n_estimators=50, random_state=120)\nlr.fit(X_train, y_train)\nrfc.fit(X_train, y_train)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

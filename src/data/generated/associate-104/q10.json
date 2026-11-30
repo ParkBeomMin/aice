@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-104",
+  "question_id": "q10",
+  "public_id": "associate-104-q10",
+  "revision": 1,
+  "title": "회귀 트리 모델 학습",
+  "topic": "machine_learning",
+  "difficulty": "medium",
+  "prompt": "energy_kwh 를 예측하는 머신러닝 회귀 모델을 만들려고 합니다.\n\n---\n의사결정나무(decision tree)와 랜덤포레스트(RandomForest)는 분류뿐 아니라 연속된 값을 예측하는 회귀에도 사용할 수 있습니다.\n아래 가이드에 따라 두 회귀 모델을 만들고 학습을 진행하세요.\n- 의사결정나무 회귀(DecisionTreeRegressor)\n    - 트리의 최대 깊이: 6으로 설정\n    - 리프 노드가 가져야 할 최소 샘플 수(min_samples_leaf): 5로 설정\n    - random_state: 42로 설정\n    - 모델을 `dt` 변수에 저장하세요.\n- 랜덤포레스트 회귀(RandomForestRegressor)\n    - 트리의 개수(n_estimators): 50으로 설정\n    - 트리의 최대 깊이: 8로 설정\n    - random_state: 42로 설정\n    - 모델을 `rf` 변수에 저장하세요.\n- 위의 2개 모델에 대해 fit 을 활용해 학습하세요. 학습에는 훈련 데이터셋(`X_train`, `y_train`)만 사용하고 `X_valid` 는 사용하지 마세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "building_energy",
+      "url_path": "content/associate-104/datasets/building_energy.csv",
+      "sha256": "1c3c7b0811527ca4fbc07c17ae33b7da35c8899d93156bcfa4573b0c3914d898",
+      "size_bytes": 108748,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261204, SHA-256 1c3c7b081152"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 의사결정나무와 랜덤포레스트 회귀 모델을 하이퍼파라미터에 맞게 학습한다.\n\n**핵심 개념:** `DecisionTreeRegressor`, `RandomForestRegressor` 는 리프의 평균값으로 연속값을 예측한다. `min_samples_leaf` 는 리프 하나가 가져야 할 최소 샘플 수다.\n\n```python\nfrom sklearn.tree import DecisionTreeRegressor\nfrom sklearn.ensemble import RandomForestRegressor\ndt = DecisionTreeRegressor(max_depth=6, min_samples_leaf=5, random_state=42)\nrf = RandomForestRegressor(n_estimators=50, max_depth=8, random_state=42)\ndt.fit(X_train, y_train)\nrf.fit(X_train, y_train)\n```\n\n**기준 결과:** 두 모델 모두 `X_train` 1,315행 17열로 학습.\n\n**다른 풀이 (생성과 fit 을 한 줄로):**\n\n```python\nfrom sklearn.tree import DecisionTreeRegressor\nfrom sklearn.ensemble import RandomForestRegressor\ndt = DecisionTreeRegressor(random_state=42, min_samples_leaf=5, max_depth=6).fit(X_train, y_train)\nrf = RandomForestRegressor(random_state=42, max_depth=8, n_estimators=50).fit(X_train, y_train)\n```\n\n**자주 틀리는 부분:** Classifier 를 쓰는 것, 하이퍼파라미터를 빠뜨리는 것.\n\n**채점 항목:**\n\n1. DecisionTreeRegressor\n2. dt 하이퍼파라미터\n3. dt 를 훈련 데이터로 학습\n4. RandomForestRegressor\n5. rf 하이퍼파라미터\n6. rf 를 훈련 데이터로 학습\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.tree import DecisionTreeRegressor\nfrom sklearn.ensemble import RandomForestRegressor\ndt = DecisionTreeRegressor(max_depth=6, min_samples_leaf=5, random_state=42)\nrf = RandomForestRegressor(n_estimators=50, max_depth=8, random_state=42)\ndt.fit(X_train, y_train)\nrf.fit(X_train, y_train)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

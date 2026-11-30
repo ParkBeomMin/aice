@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-106",
+  "question_id": "q03",
+  "public_id": "associate-106-q03",
+  "revision": 1,
+  "title": "기온과 대여 건수의 관계 (scatterplot)",
+  "topic": "visualization",
+  "difficulty": "medium",
+  "prompt": "예보 기온(temp_c)과 하루 대여 건수(rides_count)의 관계를 확인해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 scatterplot 을 활용하세요.\n    - x: temp_c, y: rides_count\n- 출력된 그래프와 다른 해석을 하는 선택지를 골라 `답안03` 변수에 저장하세요. (예: 답안03=1)\n    1. 기온이 높을수록 대여 건수가 많아지는 경향이 있다.\n    2. 기온이 0도보다 낮은 날의 대여 건수는 모두 500건 미만이다.\n    3. 대여 건수가 1,500건을 넘는 날이 있다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "bike_demand",
+      "url_path": "content/associate-106/datasets/bike_demand.csv",
+      "sha256": "8b6b2150909767f79155d692412f850f6d06f59110de572e8af097370836c537",
+      "size_bytes": 112825,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261106, SHA-256 8b6b21509097"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** scatterplot 으로 두 수치형 변수의 관계와 값의 범위를 읽는다.\n\n**핵심 개념:** `scatterplot` 은 행 하나를 점 하나로 찍는다. 점들이 오른쪽 위로 올라가면 양의 관계다.\n\n```python\nsns.scatterplot(data=df, x='temp_c', y='rides_count')\nplt.show()\n답안03 = 3\n```\n\n**기준 결과:** 기온과 대여 건수의 상관계수 약 0.79 로 기온이 높을수록 대여가 많다. 영하인 날의 대여 건수 최댓값은 459건, 전체 최댓값은 1,246건이라 3번이 다른 해석이다.\n\n**다른 풀이 (plt.scatter 로 그림):**\n\n```python\nimport matplotlib.pyplot as plt\nplt.scatter(df['temp_c'], df['rides_count'])\nplt.show()\n답안03 = 3\n```\n\n**자주 틀리는 부분:** x 와 y 를 바꿔 그리는 것.\n\n**채점 항목:**\n\n1. 기온과 대여 건수 점\n2. 답안03 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "sns.scatterplot(data=df, x='temp_c', y='rides_count')\nplt.show()\n답안03 = 3\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

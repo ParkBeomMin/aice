@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-107",
+  "question_id": "q02",
+  "public_id": "associate-107-q02",
+  "revision": 1,
+  "title": "근무조별 불량 분포 (countplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "작업 근무조(operator_shift)에 따른 불량 여부(defect_24h)의 분포를 확인해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 countplot 을 활용하세요.\n    - x: operator_shift, hue: defect_24h\n- 출력된 그래프를 보고 해석한 것으로 옳은 선택지를 골라 `답안02` 변수에 저장하세요. (예: 답안02=1)\n    1. 불량(1) 배치가 가장 많은 근무조는 Night 이다.\n    2. 모든 근무조에서 정상(0) 배치가 불량(1) 배치보다 많다.\n    3. Evening 근무조의 불량(1) 배치는 200개가 넘는다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** countplot 에 hue 를 주어 범주별 개수를 두 그룹으로 나눠 비교한다.\n\n**핵심 개념:** `hue` 를 지정하면 x 축 범주마다 막대가 hue 값 수만큼 나뉜다. 근무조 3개 x 불량 여부 2개로 막대 6개가 그려진다.\n\n```python\nimport matplotlib.pyplot as plt\nsns.countplot(data=df, x='operator_shift', hue='defect_24h')\nplt.show()\n답안02 = 2\n```\n\n**기준 결과:** Day 0:828, 1:246, Evening 0:492, 1:119, Night 0:324, 1:91. 모든 근무조에서 정상이 더 많으므로 2번이 옳다.\n\n**다른 풀이 (order 지정):**\n\n```python\nimport matplotlib.pyplot as plt\nsns.countplot(data=df, x='operator_shift', hue='defect_24h', order=['Day', 'Evening', 'Night'])\nplt.show()\n답안02 = 2\n```\n\n**자주 틀리는 부분:** hue 를 빼서 불량 여부 구분이 사라지는 것.\n\n**채점 항목:**\n\n1. 근무조별, 불량 여부별 실제 건수 막대\n2. 답안02 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import matplotlib.pyplot as plt\nsns.countplot(data=df, x='operator_shift', hue='defect_24h')\nplt.show()\n답안02 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

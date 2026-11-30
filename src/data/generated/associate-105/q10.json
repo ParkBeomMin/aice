@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-105",
+  "question_id": "q10",
+  "public_id": "associate-105-q10",
+  "revision": 1,
+  "title": "의사결정나무와 랜덤포레스트 학습",
+  "topic": "machine_learning",
+  "difficulty": "medium",
+  "prompt": "responded 를 예측하는 머신러닝 모델을 만들려고 합니다.\n\n---\n의사결정나무(decision tree)와 랜덤포레스트(RandomForest)는 여러 가지 규칙을 순차적으로 적용하면서 독립변수 공간을 분할하는 모형으로 분류와 회귀분석에 모두 사용될 수 있습니다.\n아래 가이드에 따라 두 모델을 만들고 학습을 진행하세요.\n- 의사결정나무(decision tree)\n    - 트리의 최대 깊이: 4로 설정\n    - 노드를 분할하기 위한 최소한의 샘플 데이터 수(min_samples_split): 10으로 설정\n    - random_state: 42로 설정\n    - 모델을 `dt` 변수에 저장하세요.\n- 랜덤포레스트(RandomForest)\n    - 트리의 개수(n_estimators): 100으로 설정\n    - 트리의 최대 깊이: 6으로 설정\n    - random_state: 42로 설정\n    - 모델을 `rf` 변수에 저장하세요.\n- 위의 2개 모델에 대해 fit 을 활용해 학습하세요. 학습에는 훈련 데이터셋(`X_train`, `y_train`)만 사용하고 `X_valid` 는 사용하지 마세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "promotion_offers",
+      "url_path": "content/associate-105/datasets/promotion_offers.csv",
+      "sha256": "5e683fcf9ede1ea713edd498976b3751b560d17be2bda1007bc534ad488238b3",
+      "size_bytes": 115132,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261205, SHA-256 5e683fcf9ede"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 의사결정나무와 랜덤포레스트 분류 모델을 하이퍼파라미터에 맞게 학습한다.\n\n**핵심 개념:** 의사결정나무는 나무 하나, 랜덤포레스트는 나무 여러 개의 투표다. `min_samples_split` 은 노드를 나누는 최소 샘플 수다.\n\n```python\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\ndt = DecisionTreeClassifier(max_depth=4, min_samples_split=10, random_state=42)\nrf = RandomForestClassifier(n_estimators=100, max_depth=6, random_state=42)\ndt.fit(X_train, y_train)\nrf.fit(X_train, y_train)\n```\n\n**기준 결과:** 두 모델 모두 `X_train` 1,261행 22열로 학습.\n\n**다른 풀이 (생성과 fit 을 한 줄로):**\n\n```python\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\ndt = DecisionTreeClassifier(random_state=42, min_samples_split=10, max_depth=4).fit(X_train, y_train)\nrf = RandomForestClassifier(random_state=42, max_depth=6, n_estimators=100).fit(X_train, y_train)\n```\n\n**자주 틀리는 부분:** 검증 데이터로 학습하는 것, 하이퍼파라미터 하나를 빠뜨리는 것.\n\n**채점 항목:**\n\n1. DecisionTreeClassifier\n2. dt 하이퍼파라미터\n3. dt 를 훈련 데이터로 학습\n4. RandomForestClassifier\n5. rf 하이퍼파라미터\n6. rf 를 훈련 데이터로 학습\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\ndt = DecisionTreeClassifier(max_depth=4, min_samples_split=10, random_state=42)\nrf = RandomForestClassifier(n_estimators=100, max_depth=6, random_state=42)\ndt.fit(X_train, y_train)\nrf.fit(X_train, y_train)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

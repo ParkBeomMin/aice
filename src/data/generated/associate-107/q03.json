@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-107",
+  "question_id": "q03",
+  "public_id": "associate-107-q03",
+  "revision": 1,
+  "title": "불량 여부별 보정 경과일 (boxplot)",
+  "topic": "visualization",
+  "difficulty": "medium",
+  "prompt": "불량 여부(defect_24h)에 따라 마지막 보정 이후 지난 일수(calibration_days_ago)의 분포를 비교해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 boxplot 을 활용하세요.\n    - x: defect_24h, y: calibration_days_ago\n- 출력된 그래프와 다른 해석을 하는 선택지를 골라 `답안03` 변수에 저장하세요. (예: 답안03=1)\n    1. 불량(1) 배치의 중앙값이 정상(0) 배치보다 크다.\n    2. 정상(0) 배치의 상자(사분위 범위)가 불량(1) 배치보다 길다.\n    3. 불량(1) 배치의 중앙값은 150일을 넘는다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** boxplot 에서 중앙값과 사분위 범위(상자 길이)를 구분해 읽는다.\n\n**핵심 개념:** 상자는 1사분위부터 3사분위(사분위 범위), 가운데 선은 중앙값이다.\n\n```python\nsns.boxplot(data=df, x='defect_24h', y='calibration_days_ago')\nplt.show()\n답안03 = 3\n```\n\n**기준 결과:** 정상(0): Q1 38, 중앙값 77, Q3 119 (상자 길이 81). 불량(1): Q1 103, 중앙값 136.5, Q3 약 165.2 (상자 길이 약 62). 불량 중앙값이 150일을 넘지 않으므로 3번이 다른 해석이다.\n\n**다른 풀이 (x, y 를 Series 로):**\n\n```python\nsns.boxplot(x=df['defect_24h'], y=df['calibration_days_ago'])\n답안03 = 3\n```\n\n**자주 틀리는 부분:** x 와 y 를 바꿔 그리는 것.\n\n**채점 항목:**\n\n1. 불량 여부별 사분위수 상자\n2. 답안03 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "sns.boxplot(data=df, x='defect_24h', y='calibration_days_ago')\nplt.show()\n답안03 = 3\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-107",
+  "question_id": "q01",
+  "public_id": "associate-107-q01",
+  "revision": 1,
+  "title": "라이브러리 임포트와 데이터 읽기",
+  "topic": "pandas",
+  "difficulty": "easy",
+  "prompt": "모델링을 위해 분석 및 처리할 데이터 파일을 읽어오려고 합니다.\n\n---\n- Pandas 라이브러리를 별칭 `pd` 로, Seaborn 라이브러리를 별칭 `sns` 로 임포트하세요.\n- pandas 함수로 `production_batches.csv` 파일을 읽어 데이터프레임 변수명 `df` 에 할당하세요.\n- `info()` 와 `describe()` 로 데이터프레임의 정보를 출력하세요.\n- 출력된 데이터프레임의 정보와 일치하지 않는 내용을 골라 `답안01` 변수에 저장하세요. (예: 답안01=1)\n    1. 총 데이터 행(row)의 개수는 2,100개이고, 컬럼은 14개이다.\n    2. 결측치가 있는 컬럼은 vibration_mm_s, pressure_bar 2개이다.\n    3. defect_24h 의 평균은 0.3 이상이다.\n    4. temperature_c 의 최댓값은 94.7 이다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "production_batches",
+      "url_path": "content/associate-107/datasets/production_batches.csv",
+      "sha256": "3a1486511c970411a450b5b11f40a333be71c2f6fe275cc6f59151ec9ba42ee7",
+      "size_bytes": 119702,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261107, SHA-256 3a1486511c97"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 라이브러리를 별칭으로 불러오고 info, describe 결과에서 행 수, 결측 컬럼, 타깃 비율, 최댓값을 읽어 낸다.\n\n**핵심 개념:** `df.info()` 는 행 수, 결측 아닌 값 개수, 타입을, `df.describe()` 는 평균, 사분위수, 최댓값을 보여 준다. 0과 1 타깃의 평균은 1의 비율이다.\n\n```python\nimport pandas as pd\nimport seaborn as sns\ndf = pd.read_csv('production_batches.csv')\ndf.info()\nprint(df.describe())\n답안01 = 3\n```\n\n**기준 결과:** 2,100행 14열, 결측 컬럼은 `vibration_mm_s`(92개), `pressure_bar`(75개) 2개, `defect_24h` 평균 약 0.217 (0.3 미만), `temperature_c` 최댓값 94.7. 따라서 3번이 틀린 설명이다.\n\n**다른 풀이 (head 와 shape 로 확인):**\n\n```python\nimport pandas as pd\nimport seaborn as sns\ndf = pd.read_csv('production_batches.csv')\nprint(df.shape)\n답안01 = 3\n```\n\n**자주 틀리는 부분:** 평균 0.217 을 30% 이상으로 읽는 것.\n\n**채점 항목:**\n\n1. pandas 를 pd 로 임포트\n2. seaborn 을 sns 로 임포트\n3. CSV 를 그대로 읽은 df\n4. 답안01 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import pandas as pd\nimport seaborn as sns\ndf = pd.read_csv('production_batches.csv')\ndf.info()\nprint(df.describe())\n답안01 = 3\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

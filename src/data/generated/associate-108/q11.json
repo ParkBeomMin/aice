@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-108",
+  "question_id": "q11",
+  "public_id": "associate-108-q11",
+  "revision": 1,
+  "title": "두 모델의 성능 평가 (RMSE)",
+  "topic": "evaluation",
+  "difficulty": "medium",
+  "prompt": "10번에서 만든 두 회귀 모델의 성능을 평가하려고 합니다.\n\n---\n아래 가이드에 따라 예측 결과의 RMSE(평균 제곱 오차의 제곱근)를 구하고 평가하세요.\n- 성능 평가는 검증 데이터셋(`X_valid`, `y_valid`)을 활용하세요.\n- `dt` 모델로 y값을 예측(predict)하여 `y_pred_dt` 에 저장하세요.\n- `rf` 모델로 y값을 예측(predict)하여 `y_pred_rf` 에 저장하세요.\n- sklearn 의 mean_squared_error 와 np.sqrt 를 활용하여 두 모델의 RMSE 를 각각 `dt_rmse`, `rf_rmse` 변수에 저장하세요.\n- RMSE 가 더 작은(성능이 더 좋은) 모델 이름을 `답안11` 변수에 저장하세요.\n    - 예) 답안11='DecisionTree' 혹은 답안11='RandomForest'\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "claims_cost",
+      "url_path": "content/associate-108/datasets/claims_cost.csv",
+      "sha256": "cec383e4dd3c50961f4ba29f1c6689c0a8cedc4822c34bbe0a8db593ec223eb2",
+      "size_bytes": 142975,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261208, SHA-256 cec383e4dd3c"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** RMSE 로 두 회귀 모델을 비교하고, 오차 지표는 작을수록 좋다는 점을 적용한다.\n\n**핵심 개념:** RMSE 는 오차 제곱 평균의 제곱근으로, 타깃과 같은 단위(원)다. 작을수록 좋다.\n\n```python\nimport numpy as np\nfrom sklearn.metrics import mean_squared_error\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_rmse = np.sqrt(mean_squared_error(y_valid, y_pred_dt))\nrf_rmse = np.sqrt(mean_squared_error(y_valid, y_pred_rf))\nprint('의사결정나무 RMSE:', dt_rmse, '랜덤포레스트 RMSE:', rf_rmse)\n답안11 = 'DecisionTree' if dt_rmse < rf_rmse else 'RandomForest'\n```\n\n**기준 결과:** 의사결정나무 RMSE 약 8,385원, 랜덤포레스트 약 7,502원으로 랜덤포레스트가 더 작다. 답은 'RandomForest'.\n\n**다른 풀이 (직접 계산):**\n\n```python\nimport numpy as np\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_rmse = np.sqrt(((y_valid - y_pred_dt) ** 2).mean())\nrf_rmse = np.sqrt(((y_valid - y_pred_rf) ** 2).mean())\n답안11 = 'RandomForest'\n```\n\n**자주 틀리는 부분:** 제곱근을 빼고 MSE 를 적는 것, 큰 쪽을 좋은 모델로 고르는 것.\n\n**채점 항목:**\n\n1. dt 예측\n2. rf 예측\n3. dt RMSE\n4. rf RMSE\n5. RMSE 가 더 작은 모델\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import numpy as np\nfrom sklearn.metrics import mean_squared_error\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_rmse = np.sqrt(mean_squared_error(y_valid, y_pred_dt))\nrf_rmse = np.sqrt(mean_squared_error(y_valid, y_pred_rf))\nprint('의사결정나무 RMSE:', dt_rmse, '랜덤포레스트 RMSE:', rf_rmse)\n답안11 = 'DecisionTree' if dt_rmse < rf_rmse else 'RandomForest'\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

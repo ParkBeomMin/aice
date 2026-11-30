@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-105",
+  "question_id": "q04",
+  "public_id": "associate-105-q04",
+  "revision": 1,
+  "title": "마지막 구매 후 경과일 분포 (histplot)",
+  "topic": "visualization",
+  "difficulty": "medium",
+  "prompt": "마지막 구매 후 지난 일수(days_since_last_purchase)의 분포를 확인해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 histplot 을 활용하세요.\n    - x: days_since_last_purchase, 구간 수(bins): 18\n- 출력된 그래프를 보고 해석한 것으로 옳지 않은 선택지를 골라 `답안04` 변수에 저장하세요. (예: 답안04=1)\n    1. 막대가 가장 높은 구간은 0~10일 구간이다.\n    2. 마지막 구매 후 150일이 넘은 고객은 전체의 5% 이상이다.\n    3. 지난 일수가 길어질수록 고객 수가 대체로 줄어드는, 오른쪽으로 꼬리가 긴 분포이다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "promotion_offers",
+      "url_path": "content/associate-105/datasets/promotion_offers.csv",
+      "sha256": "5e683fcf9ede1ea713edd498976b3751b560d17be2bda1007bc534ad488238b3",
+      "size_bytes": 115132,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261205, SHA-256 5e683fcf9ede"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** histplot 으로 한 변수의 분포 모양과 구간별 개수를 읽는다.\n\n**핵심 개념:** `bins=18` 이면 최솟값 0 부터 최댓값 180 까지를 10일씩 18개 구간으로 나눈다. 꼬리가 오른쪽으로 길면 평균이 중앙값보다 크다.\n\n```python\nsns.histplot(data=df, x='days_since_last_purchase', bins=18)\nplt.show()\n답안04 = 2\n```\n\n**기준 결과:** 0~10일 구간이 393명으로 가장 높고, 150일을 넘는 고객은 16명(1%)뿐이다. 평균 약 33.3일, 중앙값 23일의 오른쪽 꼬리 분포. 2번이 옳지 않다.\n\n**다른 풀이 (matplotlib hist):**\n\n```python\nimport matplotlib.pyplot as plt\nplt.hist(df['days_since_last_purchase'], bins=18)\nplt.show()\n답안04 = 2\n```\n\n**자주 틀리는 부분:** bins 를 지정하지 않아 구간이 달라지는 것.\n\n**채점 항목:**\n\n1. 18개 구간 히스토그램\n2. 답안04 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "sns.histplot(data=df, x='days_since_last_purchase', bins=18)\nplt.show()\n답안04 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

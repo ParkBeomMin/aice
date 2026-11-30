@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-105",
+  "question_id": "q07",
+  "public_id": "associate-105-q07",
+  "revision": 1,
+  "title": "결측치 처리",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 결측치 처리는 필수입니다.\n\n---\n아래 가이드를 따라 결측치를 처리하세요.\n- 대상 데이터프레임: `df_del`\n- 각 컬럼별 결측치 개수를 확인하는 코드를 작성하세요.\n- 전체 결측치 개수를 `답안07` 변수에 저장하세요. (예: 답안07=10)\n- basket_value_30d 컬럼의 결측치는 중앙값으로 대체하세요.\n- email_open_rate 컬럼의 결측치는 평균값으로 대체하세요.\n- 결측치 처리가 반영된 결과를 새로운 데이터프레임 변수명 `df_na` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "promotion_offers",
+      "url_path": "content/associate-105/datasets/promotion_offers.csv",
+      "sha256": "5e683fcf9ede1ea713edd498976b3751b560d17be2bda1007bc534ad488238b3",
+      "size_bytes": 115132,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261205, SHA-256 5e683fcf9ede"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 결측을 세고 컬럼마다 다른 통계(중앙값, 평균)로 채운다.\n\n**핵심 개념:** `fillna` 에 컬럼별 값을 담은 딕셔너리를 넘기면 컬럼마다 다른 값으로 채울 수 있다. 통계는 `df_del` 기준으로 구한다.\n\n```python\nprint(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['basket_value_30d'] = df_na['basket_value_30d'].fillna(df_na['basket_value_30d'].median())\ndf_na['email_open_rate'] = df_na['email_open_rate'].fillna(df_na['email_open_rate'].mean())\n```\n\n**기준 결과:** `df_del` 전체 결측 150개 (`basket_value_30d` 49, `email_open_rate` 101). 채운 뒤 `df_na` 결측 0개. 시험 형식에 맞춰 분할 전에 채우지만, 실무에서는 훈련 데이터로만 통계를 구하는 것이 원칙이다.\n\n**다른 풀이 (fillna 에 딕셔너리):**\n\n```python\nprint(df_del.isnull().sum())\n답안07 = 150\ndf_na = df_del.fillna({'basket_value_30d': df_del['basket_value_30d'].median(), 'email_open_rate': df_del['email_open_rate'].mean()})\n```\n\n**자주 틀리는 부분:** 원본 df 의 결측 개수를 적는 것, 두 컬럼의 통계를 바꾸는 것.\n\n**채점 항목:**\n\n1. 답안07 정답\n2. basket_value_30d 를 중앙값으로\n3. email_open_rate 를 평균으로\n4. 다른 컬럼은 그대로\n5. df_del 은 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "print(df_del.isnull().sum())\n답안07 = int(df_del.isnull().sum().sum())\ndf_na = df_del.copy()\ndf_na['basket_value_30d'] = df_na['basket_value_30d'].fillna(df_na['basket_value_30d'].median())\ndf_na['email_open_rate'] = df_na['email_open_rate'].fillna(df_na['email_open_rate'].mean())\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

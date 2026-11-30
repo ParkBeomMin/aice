@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-104",
+  "question_id": "q06",
+  "public_id": "associate-104-q06",
+  "revision": 1,
+  "title": "이상치와 불필요한 변수 삭제",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "모델링 성능을 제대로 얻기 위해서 이상치와 불필요한 변수는 삭제해야 합니다.\n\n---\n아래 가이드를 따라 데이터를 처리하세요.\n- 대상 데이터프레임: `df`\n- occupied_people 가 400 이상인 행(row)을 삭제하세요.\n- 관측 고유 번호인 reading_id 컬럼을 삭제하세요.\n- 전처리 반영된 결과를 새로운 데이터프레임 변수명 `df_del` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "building_energy",
+      "url_path": "content/associate-104/datasets/building_energy.csv",
+      "sha256": "1c3c7b0811527ca4fbc07c17ae33b7da35c8899d93156bcfa4573b0c3914d898",
+      "size_bytes": 108748,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261204, SHA-256 1c3c7b081152"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 조건 필터로 이상치 행을 지우고 drop 으로 식별용 컬럼을 지운다.\n\n**핵심 개념:** `df[조건]` 은 조건이 참인 행만 남긴다. 400 이상을 지우려면 400 미만을 남긴다. `drop(columns=[...])` 은 새 DataFrame 을 돌려주므로 `df` 는 그대로다.\n\n```python\ndf_del = df[df['occupied_people'] < 400].drop(columns=['reading_id'])\nprint(df_del.shape)\n```\n\n**기준 결과:** `occupied_people` 400 이상 6행 삭제, `reading_id` 삭제 후 `df_del` 1,644행 13열.\n\n**다른 풀이 (인덱스로 행 삭제):**\n\n```python\ndf_del = df.drop(df[df['occupied_people'] >= 400].index).drop('reading_id', axis=1)\n```\n\n**자주 틀리는 부분:** inplace=True 로 원본 df 까지 바꾸는 것.\n\n**채점 항목:**\n\n1. 이상치 행과 reading_id 를 지운 결과\n2. df 는 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "df_del = df[df['occupied_people'] < 400].drop(columns=['reading_id'])\nprint(df_del.shape)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

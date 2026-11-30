@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-105",
+  "question_id": "q02",
+  "public_id": "associate-105-q02",
+  "revision": 1,
+  "title": "채널별 수락 여부 분포 (countplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "제안 채널(channel)에 따른 수락 여부(responded)의 분포를 확인해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 countplot 을 활용하세요.\n    - x: channel, hue: responded\n- 출력된 그래프를 보고 해석한 것으로 옳은 선택지를 골라 `답안02` 변수에 저장하세요. (예: 답안02=1)\n    1. 수락한 고객(1)이 가장 많은 채널은 Email 이다.\n    2. SMS 채널에서 수락한 고객은 200명이 넘는다.\n    3. 모든 채널에서 수락하지 않은 고객(0)이 수락한 고객(1)보다 많다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "promotion_offers",
+      "url_path": "content/associate-105/datasets/promotion_offers.csv",
+      "sha256": "5e683fcf9ede1ea713edd498976b3751b560d17be2bda1007bc534ad488238b3",
+      "size_bytes": 115132,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261205, SHA-256 5e683fcf9ede"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** countplot 에 hue 를 주어 범주별 개수를 두 그룹으로 나눠 비교한다.\n\n**핵심 개념:** `hue` 를 지정하면 x 축 범주마다 막대가 hue 값 수만큼 나뉜다. 채널 3개 x 수락 여부 2개로 막대 6개가 그려진다.\n\n```python\nimport matplotlib.pyplot as plt\nsns.countplot(data=df, x='channel', hue='responded')\nplt.show()\n답안02 = 3\n```\n\n**기준 결과:** App 0:456, 1:272, Email 0:335, 1:234, SMS 0:181, 1:122. 수락이 가장 많은 채널은 App 이고, 모든 채널에서 미수락이 더 많으므로 3번이 옳다.\n\n**다른 풀이 (order 지정):**\n\n```python\nimport matplotlib.pyplot as plt\nsns.countplot(data=df, x='channel', hue='responded', order=['SMS', 'Email', 'App'])\nplt.show()\n답안02 = 3\n```\n\n**자주 틀리는 부분:** hue 를 빼서 수락 여부 구분이 사라지는 것.\n\n**채점 항목:**\n\n1. 채널별, 수락 여부별 실제 건수 막대\n2. 답안02 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import matplotlib.pyplot as plt\nsns.countplot(data=df, x='channel', hue='responded')\nplt.show()\n답안02 = 3\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

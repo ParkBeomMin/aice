@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-109",
+  "question_id": "q11",
+  "public_id": "associate-109-q11",
+  "revision": 1,
+  "title": "두 모델의 성능 평가 (F1-score)",
+  "topic": "evaluation",
+  "difficulty": "medium",
+  "prompt": "10번에서 만든 의사결정나무와 랜덤포레스트 모델의 성능을 평가하려고 합니다.\n\n---\n아래 가이드에 따라 예측 결과의 F1-score 를 구하고 평가하세요.\n- 성능 평가는 검증 데이터셋(`X_valid`, `y_valid`)을 활용하세요.\n- `dt` 모델로 y값을 예측(predict)하여 `y_pred_dt` 에 저장하세요.\n- `rf` 모델로 y값을 예측(predict)하여 `y_pred_rf` 에 저장하세요.\n- 검증 정답(`y_valid`)과 각 예측값의 F1-score 를 구하여 `dt_f1`, `rf_f1` 변수에 저장하세요.\n- F1-score 가 더 높은 모델 이름을 `답안11` 변수에 저장하세요.\n    - 예) 답안11='DecisionTree' 혹은 답안11='RandomForest'\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "checkup_bookings",
+      "url_path": "content/associate-109/datasets/checkup_bookings.csv",
+      "sha256": "7ca011850295c6a54fe598bb17bf34d8b9417787ff640e06215b40d08bf65ff2",
+      "size_bytes": 89856,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261209, SHA-256 7ca011850295"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** F1-score 로 두 분류 모델을 비교한다.\n\n**핵심 개념:** F1-score 는 정밀도와 재현율의 조화 평균으로, 미방문(1)처럼 적은 클래스를 얼마나 잘 찾는지 본다.\n\n```python\nfrom sklearn.metrics import f1_score\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_f1 = f1_score(y_valid, y_pred_dt)\nrf_f1 = f1_score(y_valid, y_pred_rf)\nprint('의사결정나무 F1:', dt_f1, '랜덤포레스트 F1:', rf_f1)\n답안11 = 'DecisionTree' if dt_f1 > rf_f1 else 'RandomForest'\n```\n\n**기준 결과:** 의사결정나무 F1 0.412, 랜덤포레스트 0.444 로 랜덤포레스트가 더 높다. 답은 'RandomForest'.\n\n**다른 풀이 (f1_score 를 import 별칭으로):**\n\n```python\nfrom sklearn import metrics\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_f1 = metrics.f1_score(y_valid, y_pred_dt)\nrf_f1 = metrics.f1_score(y_valid, y_pred_rf)\n답안11 = 'DecisionTree' if dt_f1 > rf_f1 else 'RandomForest'\n```\n\n**자주 틀리는 부분:** 정확도로 비교하는 것.\n\n**채점 항목:**\n\n1. dt 예측\n2. rf 예측\n3. dt F1-score\n4. rf F1-score\n5. F1 이 더 높은 모델\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.metrics import f1_score\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_f1 = f1_score(y_valid, y_pred_dt)\nrf_f1 = f1_score(y_valid, y_pred_rf)\nprint('의사결정나무 F1:', dt_f1, '랜덤포레스트 F1:', rf_f1)\n답안11 = 'DecisionTree' if dt_f1 > rf_f1 else 'RandomForest'\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

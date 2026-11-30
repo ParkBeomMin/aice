@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.3.0",
+  "pack_id": "associate-108",
+  "title": "AICE Associate 실전형 모의고사 8회차: 보험 청구 처리 비용 예측",
+  "summary": "실제 시험과 비슷한 흐름(데이터 확인, histplot, boxplot, heatmap 해석, 이상치와 결측 처리, 원-핫 인코딩, 분할과 표준화, 회귀 나무 모델과 RMSE 비교, 특징 중요도, 회귀 딥러닝과 MAE 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+  "mode": "production",
+  "mock": false,
+  "time_limit_minutes": 90,
+  "question_count": 14,
+  "questions": [
+    {
+      "question_id": "q01",
+      "public_id": "associate-108-q01",
+      "revision": 1,
+      "title": "라이브러리 임포트와 데이터 읽기",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q01.json",
+      "sha256": "f00e48aecdcdb8012615e8ec0dcf61120c6d1c63f8a5dfcdec85500ff0400d99"
+    },
+    {
+      "question_id": "q02",
+      "public_id": "associate-108-q02",
+      "revision": 1,
+      "title": "처리 비용 분포 (histplot)",
+      "topic": "visualization",
+      "difficulty": "easy",
+      "file": "q02.json",
+      "sha256": "90f343321a6ca59353d2f6d2587f2a7b0cc95552acedbe87965b6a1247a92c83"
+    },
+    {
+      "question_id": "q03",
+      "public_id": "associate-108-q03",
+      "revision": 1,
+      "title": "청구 분야별 처리 비용 (boxplot)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q03.json",
+      "sha256": "505133e2e2cf68e17b469072ba390650a602133ffdad5bddf6f1cfc1f0eb584f"
+    },
+    {
+      "question_id": "q04",
+      "public_id": "associate-108-q04",
+      "revision": 1,
+      "title": "수치형 변수의 상관관계 (heatmap)",
+      "topic": "visualization",
+      "difficulty": "medium",
+      "file": "q04.json",
+      "sha256": "1731191ebef4b8354d81b4681a8454681db9ced39bdc4f45977651e9bcf2fb04"
+    },
+    {
+      "question_id": "q05",
+      "public_id": "associate-108-q05",
+      "revision": 1,
+      "title": "보장 등급별 평균 처리 비용 (groupby)",
+      "topic": "pandas",
+      "difficulty": "easy",
+      "file": "q05.json",
+      "sha256": "7c7c462a25029fc2c77bdf254222c6d0f285800c513ecaa592dac4085fbdc12e"
+    },
+    {
+      "question_id": "q06",
+      "public_id": "associate-108-q06",
+      "revision": 1,
+      "title": "이상치와 불필요한 변수 삭제",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q06.json",
+      "sha256": "f1d776b583747f5c9b4bbb56bee809cc3db2e73faa2fb0e0b7ddfee239f2da67"
+    },
+    {
+      "question_id": "q07",
+      "public_id": "associate-108-q07",
+      "revision": 1,
+      "title": "결측치 처리",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q07.json",
+      "sha256": "12541e89fd7d88a9336862371b97960133f08cba725b60cce0ec27177ce7f659"
+    },
+    {
+      "question_id": "q08",
+      "public_id": "associate-108-q08",
+      "revision": 1,
+      "title": "원-핫 인코딩",
+      "topic": "preprocessing",
+      "difficulty": "easy",
+      "file": "q08.json",
+      "sha256": "5ced4cc6bde85f0870f32fe6cbcc11cf0c19015d242826b3b27025d2f9dc1c77"
+    },
+    {
+      "question_id": "q09",
+      "public_id": "associate-108-q09",
+      "revision": 1,
+      "title": "데이터셋 분리와 스케일링",
+      "topic": "preprocessing",
+      "difficulty": "medium",
+      "file": "q09.json",
+      "sha256": "9714e1565ebbefd7e2da2a61f7903c171a398f5b90949dc1c2f1725ef1027300"
+    },
+    {
+      "question_id": "q10",
+      "public_id": "associate-108-q10",
+      "revision": 1,
+      "title": "회귀 나무 모델 학습",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q10.json",
+      "sha256": "ecdc2287d6d922ab7ad146409d711487c2bb38dbbeee3c39ac9015621b6e23ff"
+    },
+    {
+      "question_id": "q11",
+      "public_id": "associate-108-q11",
+      "revision": 1,
+      "title": "두 모델의 성능 평가 (RMSE)",
+      "topic": "evaluation",
+      "difficulty": "medium",
+      "file": "q11.json",
+      "sha256": "8a5e0683001d8535cd0c4a32099fce291da78f45ca269fbd7886f80e9922bada"
+    },
+    {
+      "question_id": "q12",
+      "public_id": "associate-108-q12",
+      "revision": 1,
+      "title": "특징 중요도 확인",
+      "topic": "machine_learning",
+      "difficulty": "medium",
+      "file": "q12.json",
+      "sha256": "75fec8bc6031e8dd4ce6144f71f685a73a1043899bedb7ea579854336e8d6bd7"
+    },
+    {
+      "question_id": "q13",
+      "public_id": "associate-108-q13",
+      "revision": 1,
+      "title": "딥러닝 회귀 모델 학습",
+      "topic": "deep_learning",
+      "difficulty": "hard",
+      "file": "q13.json",
+      "sha256": "161a0bf395fa6da864689eea6472d7b038723f5a99bbc21a7127f227aebeff4e"
+    },
+    {
+      "question_id": "q14",
+      "public_id": "associate-108-q14",
+      "revision": 1,
+      "title": "MAE 학습 곡선과 저장 모델 시뮬레이션",
+      "topic": "deep_learning",
+      "difficulty": "medium",
+      "file": "q14.json",
+      "sha256": "1b07956725bfc5f60d9cfbcdf431f58061defe088a2bd27de0a884ed2ed8e517"
+    }
+  ],
+  "scenario_md": "보험사 SafeClaim(가상)의 청구 데이터를 읽어들여 데이터를 분석 및 전처리한 후 머신러닝과 딥러닝으로 청구 1건을 처리하는 데 드는 비용(**processing_cost, 원**)을 예측하고 결과를 분석하세요.\n\n- 데이터: `claims_cost.csv` (청구 1,850건, 14개 컬럼)\n- 문항 구성: 데이터 확인과 시각화(1~5번), 전처리(6~9번), 머신러닝(10~12번), 딥러닝(13~14번)\n\n> 모든 데이터는 실제 개인이나 회사와 관계없는 합성 데이터입니다.",
+  "datasets": [
+    {
+      "dataset_id": "claims_cost",
+      "url_path": "content/associate-108/datasets/claims_cost.csv",
+      "sha256": "cec383e4dd3c50961f4ba29f1c6689c0a8cedc4822c34bbe0a8db593ec223eb2",
+      "size_bytes": 142975,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261208, SHA-256 cec383e4dd3c",
+      "columns": [
+        {
+          "name": "claim_id",
+          "type": "문자열",
+          "description": "청구 고유 번호 (CL00001~CL01850). 식별용이라 모델 입력에는 쓰지 않습니다."
+        },
+        {
+          "name": "service_type",
+          "type": "문자열",
+          "description": "청구 분야: Repair(수리), Travel(여행), Device(기기), Property(재산)"
+        },
+        {
+          "name": "region_group",
+          "type": "문자열",
+          "description": "지역 구분: Urban(도시), Suburban(교외), Rural(지방)"
+        },
+        {
+          "name": "claim_channel",
+          "type": "문자열",
+          "description": "접수 경로: Online, Phone, Branch(지점)"
+        },
+        {
+          "name": "coverage_tier",
+          "type": "문자열",
+          "description": "보장 등급: Basic, Standard, Plus"
+        },
+        {
+          "name": "claim_items",
+          "type": "정수",
+          "description": "청구 항목 수 (1~20)"
+        },
+        {
+          "name": "total_requested_amount",
+          "type": "실수",
+          "description": "접수 시 청구한 금액 (원). 일부 매우 큰 값"
+        },
+        {
+          "name": "document_pages",
+          "type": "실수",
+          "description": "제출 서류 쪽수. 일부 결측이라 실수로 저장"
+        },
+        {
+          "name": "triage_estimated_minutes",
+          "type": "실수",
+          "description": "사전 분류 담당자가 추정한 처리 시간 (분)"
+        },
+        {
+          "name": "risk_flag_count",
+          "type": "정수",
+          "description": "사전 점검에서 표시된 위험 신호 수 (0~5)"
+        },
+        {
+          "name": "account_tenure_months",
+          "type": "정수",
+          "description": "가입 기간 (개월)"
+        },
+        {
+          "name": "missing_document_count",
+          "type": "정수",
+          "description": "접수 시 빠진 서류 수 (0~9)"
+        },
+        {
+          "name": "complexity_score",
+          "type": "실수",
+          "description": "사전 분류 복잡도 점수 (0~1)"
+        },
+        {
+          "name": "processing_cost",
+          "type": "실수",
+          "description": "청구 처리 비용 (원). 예측 대상"
+        }
+      ]
+    }
+  ],
+  "generator": {
+    "name": "acf content build",
+    "version": "0.1.0",
+    "content_contract": "1.3.0"
+  },
+  "source_fingerprint": "e6a599b617590fb0e935e534f2de475bcf53be25f089ec6bf338986f9de6856e",
+  "notebook": {
+    "kind": "question_notebook",
+    "format": "nbformat4.5",
+    "url_path": "content/associate-108/notebooks/associate-108-questions-e6c5bc79e14c.ipynb",
+    "sha256": "e6c5bc79e14cf215da33dda5f9787357e0a4cbf679666686422ee68c34790b8d",
+    "size_bytes": 20708,
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  },
+  "grading": {
+    "kind": "grading_bundle",
+    "url_path": "content/associate-108/grading/associate-108-grading-774284e50189.json",
+    "sha256": "774284e5018958415a168e499e16c92eb9a4486b4292a9fbbbc6175d23bca6e8",
+    "size_bytes": 40926,
+    "engine_version": "1.11.0",
+    "grading_version": "associate-108-gadbba612239c",
+    "question_ids": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14"
+    ]
+  }
+}

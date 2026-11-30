@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-110",
+  "question_id": "q08",
+  "public_id": "associate-110-q08",
+  "revision": 1,
+  "title": "원-핫 인코딩 (빈칸 채우기)",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "원-핫 인코딩(One-hot encoding)은 범주형 변수를 1과 0의 이진형 벡터로 변환하기 위하여 사용하는 방법입니다.\n\n---\n아래 코드는 `cols` 에 주어진 범주형 컬럼을 원-핫 인코딩하는 코드입니다.\n주어진 코드를 확인한 뒤, < blank 1 > 과 < blank 2 > 부분을 채워 코드를 완성하고 실행하세요.\n- 대상 데이터프레임: `df_na`\n- 원-핫 인코딩 대상: `cols` 의 4개 컬럼\n- 변환된 값은 0과 1의 정수(int)로 표시하세요.\n- 전처리 반영된 결과를 데이터프레임 변수 `df_preset` 에 저장하세요.\n\n```python\ncols = ['market_segment', 'booking_channel', 'room_type', 'deposit_type']\ndf_preset = pd.< blank 1 >(df_na, < blank 2 >=cols, dtype=int)\n```\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "hotel_bookings",
+      "url_path": "content/associate-110/datasets/hotel_bookings.csv",
+      "sha256": "1089d769a53456db5ac12aff55f45d866653f19fad3cbccff50406f48c97b8f8",
+      "size_bytes": 144239,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261210, SHA-256 1089d769a534"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** get_dummies 의 columns 인자로 지정한 범주형 컬럼만 원-핫 인코딩한다.\n\n**핵심 개념:** `pd.get_dummies(df_na, columns=cols, dtype=int)` 는 `cols` 에 적은 컬럼만 범주마다 0과 1 컬럼으로 바꾼다. 빈칸 1은 `get_dummies`, 빈칸 2는 `columns` 이다.\n\n```python\ncols = ['market_segment', 'booking_channel', 'room_type', 'deposit_type']\ndf_preset = pd.get_dummies(df_na, columns=cols, dtype=int)\nprint(df_preset.shape)\n```\n\n**기준 결과:** 범주 3+3+3+3=12개 원-핫 컬럼이 생겨 `df_preset` 2,136행 21열.\n\n**다른 풀이 (columns 없이 문자열 컬럼 전체):**\n\n```python\ncols = ['market_segment', 'booking_channel', 'room_type', 'deposit_type']\nimport pandas as pd\ndf_preset = pd.get_dummies(df_na, dtype=int)\n```\n\n**자주 틀리는 부분:** drop_first=True 로 범주 하나씩을 빠뜨리는 것.\n\n**채점 항목:**\n\n1. 4개 범주형 컬럼 원-핫 (df_na 기준 재계산)\n2. 컬럼 순서 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "cols = ['market_segment', 'booking_channel', 'room_type', 'deposit_type']\ndf_preset = pd.get_dummies(df_na, columns=cols, dtype=int)\nprint(df_preset.shape)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

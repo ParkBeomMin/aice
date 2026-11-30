@@ -100,6 +100,87 @@
       "mock": false,
       "manifest_file": "associate-101/manifest.json",
       "manifest_sha256": "0e0095a58329dc7ca88272d06ad64f4f437015e73c772b2a9d808a49a44203ac"
+    },
+    {
+      "pack_id": "associate-102",
+      "title": "AICE Associate 실전형 모의고사 2회차: 물류센터 피킹 소요시간 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn histplot, barplot, heatmap 해석, pivot_table, 이상치와 결측 처리, 원-핫 인코딩, MinMax 스케일링, 의사결정나무와 랜덤포레스트 회귀, MAE 비교, 특징 중요도, 회귀 딥러닝과 손실 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-102/manifest.json",
+      "manifest_sha256": "c6c21dd9a272a60560d489b93e418caf711c1db476412f834962930cec1ebab7"
+    },
+    {
+      "pack_id": "associate-103",
+      "title": "AICE Associate 실전형 모의고사 3회차: 로그인 보안 위험 탐지",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn countplot, boxplot, heatmap 해석, groupby, 이상치와 두 컬럼 결측 처리, 원-핫 인코딩 빈칸 채우기, 층화 분할과 표준화, 로지스틱 회귀와 랜덤포레스트, F1 비교, 특징 중요도, 2클래스 softmax 딥러닝과 정확도 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-103/manifest.json",
+      "manifest_sha256": "24777e89d7fc4583519baf6cc0275cfd1bbca2db8891f194caa6df1cd57595e9"
+    },
+    {
+      "pack_id": "associate-104",
+      "title": "AICE Associate 실전형 모의고사 4회차: 스마트 빌딩 전력 사용량 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn 산점도와 상자 그림, 상관관계, groupby, 이상치와 결측 처리, 순서형 매핑과 원-핫 인코딩, MinMax 스케일링, 회귀 트리 모델과 RMSE, 특징 중요도, 회귀 딥러닝과 MAE 학습 곡선, 저장 모델 예측)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-104/manifest.json",
+      "manifest_sha256": "000dcb38678e46c0d8bb3f4d59aa8d80433b30d3bebcce8926094ad42cec0d2e"
+    },
+    {
+      "pack_id": "associate-105",
+      "title": "AICE Associate 실전형 모의고사 5회차: 유통 멤버십 프로모션 반응 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn countplot과 barplot, 히스토그램, groupby, 이상치와 결측 처리, 원-핫 인코딩, 분할과 표준화, 의사결정나무와 랜덤포레스트의 재현율 비교, 특징 중요도, 딥러닝과 손실 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-105/manifest.json",
+      "manifest_sha256": "adc920ded581d55e6cefaf02d33860361f195b0ed222eb1b852e9c23834412a9"
+    },
+    {
+      "pack_id": "associate-106",
+      "title": "AICE Associate 실전형 모의고사 6회차: 공유 자전거 대여 수요 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn barplot, scatterplot, heatmap 해석, pivot_table, 이상치와 결측 처리, 원-핫 인코딩, 분할과 스케일링, 회귀 트리 모델과 R2 비교, 특징 중요도, 회귀 딥러닝과 손실 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-106/manifest.json",
+      "manifest_sha256": "5c4d171d4d913477a72fff08e0882c5234a9a37f902ebeadc005c6ab84369484"
+    },
+    {
+      "pack_id": "associate-107",
+      "title": "AICE Associate 실전형 모의고사 7회차: 제조 공정 품질 불량 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn countplot, boxplot, heatmap 해석, groupby, 이상치와 결측 처리, 원-핫 인코딩 빈칸 채우기, 분할과 MinMax 스케일링, 로지스틱 회귀와 랜덤포레스트, 혼동행렬, 딥러닝과 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-107/manifest.json",
+      "manifest_sha256": "53776c694f5a342abe0665f4f7f1457d6f18b27956fec44c2933727069019ffb"
+    },
+    {
+      "pack_id": "associate-108",
+      "title": "AICE Associate 실전형 모의고사 8회차: 보험 청구 처리 비용 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, histplot, boxplot, heatmap 해석, 이상치와 결측 처리, 원-핫 인코딩, 분할과 표준화, 회귀 나무 모델과 RMSE 비교, 특징 중요도, 회귀 딥러닝과 MAE 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-108/manifest.json",
+      "manifest_sha256": "d62b70c0467859ef5342075c372a10bf93e95ac85af9f08ade1996c00e708be7"
+    },
+    {
+      "pack_id": "associate-109",
+      "title": "AICE Associate 실전형 모의고사 9회차: 건강검진 예약 미방문 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, countplot, histplot, heatmap 해석, pivot_table, 불필요한 변수와 결측 처리, 원-핫 인코딩 빈칸 채우기, 분할과 표준화, 의사결정나무와 랜덤포레스트 F1 비교, 특징 중요도, 2클래스 softmax 딥러닝과 손실 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-109/manifest.json",
+      "manifest_sha256": "4320cfe4d1d479584d657c019e7ad25cf997db4032a952b1b4d4588a2691280e"
+    },
+    {
+      "pack_id": "associate-110",
+      "title": "AICE Associate 실전형 모의고사 10회차: 호텔 예약 취소 예측",
+      "summary": "실제 시험과 비슷한 흐름(데이터 확인, seaborn countplot, scatterplot, heatmap 해석, 이상치와 결측 처리, 원-핫 인코딩, 분할과 MinMax 스케일링, 로지스틱 회귀와 랜덤포레스트, 재현율 비교, 특징 중요도, BatchNormalization 을 넣은 딥러닝과 학습 곡선, 저장 모델 시뮬레이션)으로 14문항을 풉니다. 데이터는 모두 합성입니다. 공식 주관 기관이 만들거나 인증한 문제가 아니며, 공개된 샘플 문항의 유형만 참고해 새로 만든 연습용 문제입니다.",
+      "question_count": 14,
+      "mock": false,
+      "manifest_file": "associate-110/manifest.json",
+      "manifest_sha256": "83a946f145be1e39539e0ddfd7da55fc3643ed7af9dde6716af479eb8d19fe22"
     }
   ]
 }

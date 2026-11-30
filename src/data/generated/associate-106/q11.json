@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-106",
+  "question_id": "q11",
+  "public_id": "associate-106-q11",
+  "revision": 1,
+  "title": "두 모델의 성능 평가 (R2)",
+  "topic": "evaluation",
+  "difficulty": "medium",
+  "prompt": "10번에서 만든 두 회귀 모델의 성능을 평가하려고 합니다.\n\n---\n아래 가이드에 따라 예측 결과의 R2(결정계수)를 구하고 평가하세요.\n- 성능 평가는 검증 데이터셋(`X_valid`, `y_valid`)을 활용하세요.\n- `dt` 모델로 y값을 예측(predict)하여 `y_pred_dt` 에 저장하세요.\n- 검증 정답(`y_valid`)과 예측값(`y_pred_dt`)의 R2 를 sklearn 의 r2_score 로 구하여 `dt_r2` 변수에 저장하세요.\n- `rf` 모델로 y값을 예측(predict)하여 `y_pred_rf` 에 저장하세요.\n- 검증 정답(`y_valid`)과 예측값(`y_pred_rf`)의 R2 를 구하여 `rf_r2` 변수에 저장하세요.\n- R2 가 더 높은(성능이 더 좋은) 모델 이름을 `답안11` 변수에 저장하세요.\n    - 예) 답안11='DecisionTree' 혹은 답안11='RandomForest'\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "bike_demand",
+      "url_path": "content/associate-106/datasets/bike_demand.csv",
+      "sha256": "8b6b2150909767f79155d692412f850f6d06f59110de572e8af097370836c537",
+      "size_bytes": 112825,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261106, SHA-256 8b6b21509097"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** R2 로 회귀 모델을 비교한다 (클수록 좋음).\n\n**핵심 개념:** R2(결정계수)는 1에 가까울수록 좋은 회귀 지표다. 회귀 모델의 `score` 도 R2 를 돌려준다.\n\n```python\nfrom sklearn.metrics import r2_score\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_r2 = r2_score(y_valid, y_pred_dt)\nrf_r2 = r2_score(y_valid, y_pred_rf)\nprint('의사결정나무:', dt_r2, '랜덤포레스트:', rf_r2)\n답안11 = 'RandomForest'\n```\n\n**기준 결과:** 의사결정나무 R2 약 0.772, 랜덤포레스트 R2 약 0.843 으로 답은 'RandomForest'.\n\n**다른 풀이 (model.score 로 R2):**\n\n```python\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_r2 = dt.score(X_valid, y_valid)\nrf_r2 = rf.score(X_valid, y_valid)\n답안11 = 'DecisionTree' if dt_r2 > rf_r2 else 'RandomForest'\n```\n\n**자주 틀리는 부분:** MSE 처럼 작을수록 좋은 지표와 헷갈리는 것.\n\n**채점 항목:**\n\n1. dt 예측\n2. rf 예측\n3. dt R2\n4. rf R2\n5. R2 가 더 높은 모델\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "from sklearn.metrics import r2_score\ny_pred_dt = dt.predict(X_valid)\ny_pred_rf = rf.predict(X_valid)\ndt_r2 = r2_score(y_valid, y_pred_dt)\nrf_r2 = r2_score(y_valid, y_pred_rf)\nprint('의사결정나무:', dt_r2, '랜덤포레스트:', rf_r2)\n답안11 = 'RandomForest'\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

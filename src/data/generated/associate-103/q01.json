@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q01",
+  "public_id": "associate-103-q01",
+  "revision": 1,
+  "title": "라이브러리 임포트와 데이터 읽기",
+  "topic": "pandas",
+  "difficulty": "easy",
+  "prompt": "모델링을 위해 분석 및 처리할 데이터 파일을 읽어오려고 합니다.\n\n---\n- Pandas 라이브러리를 별칭 `pd` 로, Seaborn 라이브러리를 별칭 `sns` 로 임포트하세요.\n- pandas 함수로 `auth_events.csv` 파일을 읽어 데이터프레임 변수명 `df` 에 할당하세요.\n- `info()` 와 `describe()` 로 데이터프레임의 정보를 출력하세요.\n- 출력된 데이터프레임의 정보와 일치하지 않는 내용을 골라 `답안01` 변수에 저장하세요. (예: 답안01=1)\n    1. 총 데이터 행(row)의 개수는 1,800개이고, 컬럼은 14개이다.\n    2. 결측치가 있는 컬럼은 ip_risk_score 와 distance_from_usual_km 2개이다.\n    3. suspicious_login 의 평균은 0.2 이상이다.\n    4. failed_attempts_24h 의 최댓값은 6 이다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** 라이브러리를 별칭으로 불러오고 info, describe 결과에서 행 수, 결측 컬럼, 평균, 최댓값을 읽어 낸다.\n\n**핵심 개념:** `df.info()` 는 행 수와 컬럼별 결측 아닌 값 개수를, `df.describe()` 는 수치형 컬럼의 평균과 최댓값을 보여 준다. 0과 1 컬럼의 평균은 1의 비율이다.\n\n```python\nimport pandas as pd\nimport seaborn as sns\ndf = pd.read_csv('auth_events.csv')\ndf.info()\nprint(df.describe())\n답안01 = 3\n```\n\n**기준 결과:** 1,800행 14열, 결측 컬럼은 `ip_risk_score`(76개), `distance_from_usual_km`(91개) 2개, `suspicious_login` 평균 0.149, `failed_attempts_24h` 최댓값 6. 평균이 0.2 이상이라는 3번이 틀린 설명이다.\n\n**다른 풀이 (head 와 결측 확인):**\n\n```python\nimport pandas as pd\nimport seaborn as sns\ndf = pd.read_csv('auth_events.csv')\nprint(df.head())\nprint(df.isnull().sum())\n답안01 = 3\n```\n\n**자주 틀리는 부분:** 0과 1 타깃의 평균을 비율로 읽지 못하는 것.\n\n**채점 항목:**\n\n1. pandas 를 pd 로 임포트\n2. seaborn 을 sns 로 임포트\n3. CSV 를 그대로 읽은 df\n4. 답안01 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import pandas as pd\nimport seaborn as sns\ndf = pd.read_csv('auth_events.csv')\ndf.info()\nprint(df.describe())\n답안01 = 3\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

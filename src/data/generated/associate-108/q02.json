@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-108",
+  "question_id": "q02",
+  "public_id": "associate-108-q02",
+  "revision": 1,
+  "title": "처리 비용 분포 (histplot)",
+  "topic": "visualization",
+  "difficulty": "easy",
+  "prompt": "예측 대상인 처리 비용(processing_cost)의 분포를 확인해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 histplot 을 활용하세요.\n    - x: processing_cost, 구간 수(bins): 20\n- 출력된 그래프를 보고 해석한 것으로 옳은 선택지를 골라 `답안02` 변수에 저장하세요. (예: 답안02=1)\n    1. 처리 비용이 큰 쪽(오른쪽)으로 꼬리가 길게 늘어진 분포이다.\n    2. 가장 높은 막대는 처리 비용 50,000원 이상인 구간에 있다.\n    3. 모든 막대의 높이가 거의 같은 고른 분포이다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "claims_cost",
+      "url_path": "content/associate-108/datasets/claims_cost.csv",
+      "sha256": "cec383e4dd3c50961f4ba29f1c6689c0a8cedc4822c34bbe0a8db593ec223eb2",
+      "size_bytes": 142975,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261208, SHA-256 cec383e4dd3c"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** histplot 으로 연속형 타깃의 분포 모양(꼬리 방향, 가장 많은 구간)을 읽는다.\n\n**핵심 개념:** 히스토그램은 값의 구간별 개수다. 큰 값 쪽으로 낮은 막대가 길게 이어지면 오른쪽으로 꼬리가 긴(오른쪽으로 치우친) 분포다.\n\n```python\nimport matplotlib.pyplot as plt\nsns.histplot(data=df, x='processing_cost', bins=20)\nplt.show()\n답안02 = 1\n```\n\n**기준 결과:** 가장 높은 막대는 약 23,365~26,930원 구간(299건)이고, 60,000원 이상 구간의 막대는 매우 낮다. 평균 30,506원이 중앙값 28,610원보다 커서 오른쪽 꼬리가 긴 분포다. 답은 1번.\n\n**다른 풀이 (x 에 Series 지정):**\n\n```python\nimport matplotlib.pyplot as plt\nsns.histplot(x=df['processing_cost'], bins=20, color='orange')\nplt.show()\n답안02 = 1\n```\n\n**자주 틀리는 부분:** bins 를 지정하지 않아 막대 수가 달라지는 것.\n\n**채점 항목:**\n\n1. processing_cost 20구간 히스토그램\n2. 답안02 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "import matplotlib.pyplot as plt\nsns.histplot(data=df, x='processing_cost', bins=20)\nplt.show()\n답안02 = 1\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

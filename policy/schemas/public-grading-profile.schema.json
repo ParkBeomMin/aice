@@ -113,7 +113,11 @@
             "keras_fit",
             "heatmap_annot_match",
             "threshold_yn",
-            "keras_checkpoint"
+            "keras_checkpoint",
+            "cell_hist_match",
+            "cell_scatter_match",
+            "group_stat",
+            "first_value"
           ]
         },
         "var": {
@@ -898,6 +902,17 @@
             "type": "string",
             "pattern": "^[A-Za-z_가-힣][A-Za-z0-9_가-힣]{0,63}$"
           }
+        },
+        "digits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "scaler_kind": {
+          "enum": [
+            "standard",
+            "minmax"
+          ]
         }
       }
     },

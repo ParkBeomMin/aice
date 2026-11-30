@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-103",
+  "question_id": "q05",
+  "public_id": "associate-103-q05",
+  "revision": 1,
+  "title": "기기별 이상 로그인 비율 (groupby)",
+  "topic": "pandas",
+  "difficulty": "easy",
+  "prompt": "기기 종류(device_family)별로 이상 로그인 여부(suspicious_login)의 평균, 즉 이상 로그인 비율을 구하세요.\n\n---\n- 대상 데이터프레임: `df`\n- groupby 를 사용하여 구한 결과를 `device_rate` 변수에 저장하세요.\n- 출력된 결과를 보고 해석한 것으로 옳은 선택지를 골라 `답안05` 변수에 저장하세요. (예: 답안05=1)\n    1. Mobile 의 이상 로그인 비율이 가장 높다.\n    2. Desktop 의 이상 로그인 비율이 가장 높다.\n    3. Tablet 의 이상 로그인 비율이 가장 낮다.\n    4. 세 기기의 이상 로그인 비율은 모두 0.2 이상이다.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "auth_events",
+      "url_path": "content/associate-103/datasets/auth_events.csv",
+      "sha256": "7fc3948a9128d78de881a28a390575df52f59a4b3ce2413db5d073952f2f0d0b",
+      "size_bytes": 101231,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261203, SHA-256 7fc3948a9128"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** groupby 와 mean 으로 0과 1 타깃의 그룹별 비율을 구한다.\n\n**핵심 개념:** 타깃이 0과 1이면 그룹별 평균이 곧 그룹별 비율이다.\n\n```python\ndevice_rate = df.groupby('device_family')['suspicious_login'].mean()\nprint(device_rate)\n답안05 = 2\n```\n\n**기준 결과:** Desktop 0.1542, Tablet 0.1488, Mobile 0.1447. Desktop 이 가장 높으므로 2번이 옳다.\n\n**다른 풀이 (pivot_table):**\n\n```python\ndevice_rate = df.pivot_table(index='device_family', values='suspicious_login', aggfunc='mean')['suspicious_login']\n답안05 = 2\n```\n\n**자주 틀리는 부분:** mean 대신 sum 을 써서 건수가 많은 Mobile 이 크게 보이는 것.\n\n**채점 항목:**\n\n1. 기기별 이상 로그인 비율\n2. 답안05 정답\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "device_rate = df.groupby('device_family')['suspicious_login'].mean()\nprint(device_rate)\n답안05 = 2\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

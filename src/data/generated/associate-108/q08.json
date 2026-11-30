@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-108",
+  "question_id": "q08",
+  "public_id": "associate-108-q08",
+  "revision": 1,
+  "title": "원-핫 인코딩",
+  "topic": "preprocessing",
+  "difficulty": "easy",
+  "prompt": "원-핫 인코딩(One-hot encoding)은 범주형 변수를 1과 0의 이진형 벡터로 변환하기 위하여 사용하는 방법입니다.\n\n---\n원-핫 인코딩으로 아래 조건에 해당하는 컬럼 데이터를 변환하세요.\n- 대상 데이터프레임: `df_na`\n- 원-핫 인코딩 대상: service_type, region_group, claim_channel, coverage_tier\n- 활용 함수: Pandas 의 get_dummies\n- 변환된 값은 0과 1의 정수(int)로 표시하세요.\n- 해당 전처리가 반영된 결과를 데이터프레임 변수 `df_preset` 에 저장하세요.\n---",
+  "starter_code": "# 여기에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "claims_cost",
+      "url_path": "content/associate-108/datasets/claims_cost.csv",
+      "sha256": "cec383e4dd3c50961f4ba29f1c6689c0a8cedc4822c34bbe0a8db593ec223eb2",
+      "size_bytes": 142975,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261208, SHA-256 cec383e4dd3c"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** get_dummies 의 columns 로 지정한 범주형 컬럼을 원-핫 인코딩한다.\n\n**핵심 개념:** `pd.get_dummies(df_na, columns=[...], dtype=int)` 는 지정한 컬럼만 범주마다 0과 1 컬럼으로 바꾸고 나머지 컬럼은 그대로 둔다.\n\n```python\ndf_preset = pd.get_dummies(df_na, columns=['service_type', 'region_group', 'claim_channel', 'coverage_tier'], dtype=int)\nprint(df_preset.shape)\n```\n\n**기준 결과:** 범주 4+3+3+3 = 13개 원-핫 컬럼이 생겨 `df_preset` 은 1,842행 22열.\n\n**다른 풀이 (object 컬럼 전체 (같은 4개)):**\n\n```python\ndf_preset = pd.get_dummies(df_na, dtype=int)\n```\n\n**자주 틀리는 부분:** drop_first=True 로 범주 하나씩을 빠뜨리는 것.\n\n**채점 항목:**\n\n1. 범주형 4개 컬럼 원-핫 (df_na 기준 재계산)\n2. 컬럼 순서 그대로\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "df_preset = pd.get_dummies(df_na, columns=['service_type', 'region_group', 'claim_channel', 'coverage_tier'], dtype=int)\nprint(df_preset.shape)\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}

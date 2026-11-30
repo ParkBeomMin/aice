@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "associate-109",
+  "question_id": "q14",
+  "public_id": "associate-109-q14",
+  "revision": 1,
+  "title": "손실 곡선과 저장 모델 시뮬레이션",
+  "topic": "deep_learning",
+  "difficulty": "medium",
+  "prompt": "13번 딥러닝 모델의 학습 과정을 확인하고, 저장한 모델로 시뮬레이션을 하려고 합니다.\n\n---\nMatplotlib 라이브러리를 활용해서 학습 loss 와 검증 loss 를 그래프로 표시하세요.\n- `history` 를 활용하여 1개의 그래프에 학습 loss 와 검증 loss 2가지를 모두 표시하세요.\n- 위 2가지 각각의 범례를 'loss', 'val_loss' 로 표시하세요.\n- 그래프의 타이틀은 'Model Loss' 로 표시하세요.\n- X축에는 'Epochs' 라고 표시하고 Y축에는 'Loss' 라고 표시하세요.\n\n다음 가이드를 따라 시뮬레이션을 진행하세요.\n- load_model 을 사용하여 'best_model.h5' 모델을 `best` 변수로 불러오세요.\n- 셀에 주어진 시뮬레이션 데이터 `simul` 에 대한 예측 결과(클래스별 확률)를 `sim_pred` 변수에 저장하세요.\n- 미방문(1) 확률이 방문(0) 확률보다 크면 'Y', 아니면 'N' 을 `답안14` 변수에 저장하세요.\n    - 예) 답안14='Y' 또는 답안14='N'\n---",
+  "starter_code": "simul = np.array([[-1.507124, 1.625611, -1.718331, 2.395933, 0.74385, -0.161196, -0.614022, -1.660136, -0.434295, 1.789206, -0.951761, -0.633947, -0.909744, 1.95974, -0.718651]])\n\n# 위 코드를 실행한 후 아래에 답안코드를 작성하세요.\n",
+  "runtime": {
+    "type": "pyodide",
+    "max_execution_ms": 30000,
+    "packages": [
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "matplotlib",
+      "seaborn"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset_id": "checkup_bookings",
+      "url_path": "content/associate-109/datasets/checkup_bookings.csv",
+      "sha256": "7ca011850295c6a54fe598bb17bf34d8b9417787ff640e06215b40d08bf65ff2",
+      "size_bytes": 89856,
+      "license": "CC BY 4.0 (출처: ParkBeomMin, AICE 실전 모의고사), 합성 데이터, 생성 시드 20261209, SHA-256 7ca011850295"
+    }
+  ],
+  "grading": {
+    "type": "result_assertions",
+    "profile": "associate-v1"
+  },
+  "explanation": {
+    "available": true,
+    "body_md": "**학습 목표:** history 로 손실 곡선을 그리고 저장한 모델의 클래스별 확률로 미방문 여부를 판단한다.\n\n**핵심 개념:** softmax 출력은 클래스별 확률이고 합이 1이다. `sim_pred[0]` 의 1번 칸이 미방문 확률이며 `argmax` 로 더 큰 클래스를 고른다.\n\n```python\nplt.plot(history.history['loss'], label='loss')\nplt.plot(history.history['val_loss'], label='val_loss')\nplt.title('Model Loss')\nplt.xlabel('Epochs')\nplt.ylabel('Loss')\nplt.legend()\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul)\nprint(sim_pred)\n답안14 = 'Y' if sim_pred[0].argmax() == 1 else 'N'\n```\n\n**기준 결과:** 주어진 예약의 미방문 확률은 약 0.95, 방문 확률은 약 0.05 이므로 'Y'.\n\n**다른 풀이 (선 순서를 바꿔 그림):**\n\n```python\nsimul = np.array([[-1.507124, 1.625611, -1.718331, 2.395933, 0.74385, -0.161196, -0.614022, -1.660136, -0.434295, 1.789206, -0.951761, -0.633947, -0.909744, 1.95974, -0.718651]])\nimport matplotlib.pyplot as plt\nplt.figure()\nplt.plot(history.history['val_loss'], label='val_loss')\nplt.plot(history.history['loss'], label='loss')\nplt.legend()\nplt.title('Model Loss')\nplt.xlabel('Epochs')\nplt.ylabel('Loss')\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul, verbose=0)\n답안14 = 'Y' if np.argmax(sim_pred, axis=1)[0] == 1 else 'N'\n```\n\n**자주 틀리는 부분:** 0번 칸(방문 확률)으로 판단하는 것, 정확도 그래프를 그리는 것.\n\n**채점 항목:**\n\n1. 제목 Model Loss\n2. 범례 loss, val_loss\n3. x 축 Epochs\n4. y 축 Loss\n5. loss 선은 학습 손실\n6. val_loss 선은 검증 손실\n7. simul 그대로\n8. 저장 모델과 같은 best (구조, 활성화 함수, 가중치)\n9. 저장 모델의 클래스별 확률\n10. sim_pred 로 판단한 Y/N\n"
+  },
+  "answer": {
+    "available": true,
+    "code": "plt.plot(history.history['loss'], label='loss')\nplt.plot(history.history['val_loss'], label='val_loss')\nplt.title('Model Loss')\nplt.xlabel('Epochs')\nplt.ylabel('Loss')\nplt.legend()\nplt.show()\nbest = load_model('best_model.h5')\nsim_pred = best.predict(simul)\nprint(sim_pred)\n답안14 = 'Y' if sim_pred[0].argmax() == 1 else 'N'\n"
+  },
+  "video": {
+    "youtube_id": null,
+    "start_seconds": null
+  },
+  "publication_status": "approved"
+}
