@@ -31,12 +31,12 @@
     {
       "question_id": "q03",
       "public_id": "associate-108-q03",
-      "revision": 1,
+      "revision": 2,
       "title": "청구 분야별 처리 비용 (boxplot)",
       "topic": "visualization",
       "difficulty": "medium",
       "file": "q03.json",
-      "sha256": "505133e2e2cf68e17b469072ba390650a602133ffdad5bddf6f1cfc1f0eb584f"
+      "sha256": "e44f238670f1d2886c15a5d08acd925dadab74b872ff6cf5ab61654fd7f7271d"
     },
     {
       "question_id": "q04",
@@ -236,13 +236,13 @@
     "version": "0.1.0",
     "content_contract": "1.3.0"
   },
-  "source_fingerprint": "e6a599b617590fb0e935e534f2de475bcf53be25f089ec6bf338986f9de6856e",
+  "source_fingerprint": "524859d0bbc8f39b5a6b1b874c7d89368560d1976ae41f096cbe0bc6ddc59215",
   "notebook": {
     "kind": "question_notebook",
     "format": "nbformat4.5",
-    "url_path": "content/associate-108/notebooks/associate-108-questions-e6c5bc79e14c.ipynb",
-    "sha256": "e6c5bc79e14cf215da33dda5f9787357e0a4cbf679666686422ee68c34790b8d",
-    "size_bytes": 20708,
+    "url_path": "content/associate-108/notebooks/associate-108-questions-8ea800bb81d9.ipynb",
+    "sha256": "8ea800bb81d9fc3a31e1e9ae8b042a28d29df89f3ac2c986675492cbbf18784b",
+    "size_bytes": 20710,
     "question_ids": [
       "q01",
       "q02",

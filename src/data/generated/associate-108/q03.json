@@ -3,11 +3,11 @@
   "pack_id": "associate-108",
   "question_id": "q03",
   "public_id": "associate-108-q03",
-  "revision": 1,
+  "revision": 2,
   "title": "청구 분야별 처리 비용 (boxplot)",
   "topic": "visualization",
   "difficulty": "medium",
-  "prompt": "청구 분야(service_type)에 따라 처리 비용(processing_cost)의 분포를 비교해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 boxplot 을 활용하세요.\n    - x: service_type, y: processing_cost\n- 출력된 그래프와 다른 해석을 하는 선택지를 골라 `답안03` 변수에 저장하세요. (예: 답안03=1)\n    1. 네 청구 분야 모두 중앙값이 25,000원과 30,000원 사이에 있다.\n    2. Property 의 중앙값이 네 청구 분야 중 가장 크다.\n    3. 네 청구 분야 모두 상자 위쪽에 이상치 점이 있다.\n---",
+  "prompt": "청구 분야(service_type)에 따라 처리 비용(processing_cost)의 분포를 비교해 보려고 합니다.\n\n---\n다음 가이드를 따라 그래프를 시각화하세요.\n- 대상 데이터프레임: `df`\n- Seaborn 의 boxplot 을 활용하세요.\n    - x: service_type, y: processing_cost\n- 출력된 그래프와 다른 해석을 하는 선택지를 골라 `답안03` 변수에 저장하세요. (예: 답안03=1)\n    1. 네 청구 분야 모두 중앙값이 25,000원과 30,000원 사이에 있다.\n    2. Property 의 중앙값이 네 청구 분야 중 가장 크다.\n    3. Device 의 3사분위수는 Property 의 3사분위수보다 높다.\n---",
   "starter_code": "# 여기에 답안코드를 작성하세요.\n",
   "runtime": {
     "type": "pyodide",
@@ -35,7 +35,7 @@
   },
   "explanation": {
     "available": true,
-    "body_md": "**학습 목표:** boxplot 에서 그룹별 중앙값, 사분위 범위, 이상치 점을 비교한다.\n\n**핵심 개념:** 상자는 1사분위부터 3사분위, 가운데 선은 중앙값, 수염 밖 점은 이상치다.\n\n```python\nsns.boxplot(data=df, x='service_type', y='processing_cost')\nplt.show()\n답안03 = 2\n```\n\n**기준 결과:** 중앙값은 Device 28,751, Property 27,655, Repair 28,488, Travel 29,308원으로 Property 가 가장 작다. 네 분야 모두 상자 위쪽에 이상치 점이 있다. 2번이 다른 해석이다.\n\n**다른 풀이 (x 순서 지정):**\n\n```python\nsns.boxplot(data=df, x='service_type', y='processing_cost', order=['Repair', 'Travel', 'Device', 'Property'])\n답안03 = 2\n```\n\n**자주 틀리는 부분:** x 와 y 를 바꿔 그리는 것.\n\n**채점 항목:**\n\n1. 청구 분야별 사분위수 상자\n2. 답안03 정답\n"
+    "body_md": "**학습 목표:** boxplot 에서 그룹별 중앙값, 사분위 범위, 이상치 점을 비교한다.\n\n**핵심 개념:** 상자는 1사분위부터 3사분위, 가운데 선은 중앙값, 수염 밖 점은 이상치다.\n\n```python\nsns.boxplot(data=df, x='service_type', y='processing_cost')\nplt.show()\n답안03 = 2\n```\n\n**기준 결과:** 중앙값은 Device 28,751, Property 27,655, Repair 28,488, Travel 29,308원으로 Property 가 가장 작다. 3사분위수는 Device 37,094원, Property 34,308.5원으로 Device 가 더 높다. 2번이 다른 해석이다.\n\n**다른 풀이 (x 순서 지정):**\n\n```python\nsns.boxplot(data=df, x='service_type', y='processing_cost', order=['Repair', 'Travel', 'Device', 'Property'])\n답안03 = 2\n```\n\n**자주 틀리는 부분:** x 와 y 를 바꿔 그리는 것.\n\n**채점 항목:**\n\n1. 청구 분야별 사분위수 상자\n2. 답안03 정답\n"
   },
   "answer": {
     "available": true,
