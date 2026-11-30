@@ -91,12 +91,12 @@
     {
       "question_id": "q09",
       "public_id": "associate-106-q09",
-      "revision": 1,
+      "revision": 2,
       "title": "데이터셋 분리와 스케일링",
       "topic": "preprocessing",
       "difficulty": "medium",
       "file": "q09.json",
-      "sha256": "f065439224983762443f70bc1c558bcec2a7fc8a08369cedc6407c840b66d389"
+      "sha256": "0f63760464fdb61014aa6c2a7bcd59c2e332a32c1d89464d952a513ad1c3c145"
     },
     {
       "question_id": "q10",
@@ -236,7 +236,7 @@
     "version": "0.1.0",
     "content_contract": "1.3.0"
   },
-  "source_fingerprint": "dfac09a14ba8f2c3b861501c385f5ae62d37be131cfd3d9f2c59aff9266d3de7",
+  "source_fingerprint": "db1437462e121daa915b9f75ed244e93dab3ef2af787eccecfb3eb0827531cf5",
   "notebook": {
     "kind": "question_notebook",
     "format": "nbformat4.5",

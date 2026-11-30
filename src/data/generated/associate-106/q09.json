@@ -3,7 +3,7 @@
   "pack_id": "associate-106",
   "question_id": "q09",
   "public_id": "associate-106-q09",
-  "revision": 1,
+  "revision": 2,
   "title": "데이터셋 분리와 스케일링",
   "topic": "preprocessing",
   "difficulty": "medium",
@@ -35,7 +35,7 @@
   },
   "explanation": {
     "available": true,
-    "body_md": "**학습 목표:** 회귀 문제의 분할(stratify 없이)과 StandardScaler 의 fit 대상 구분을 익힌다.\n\n**핵심 개념:** 회귀는 타깃이 연속형이라 stratify 를 쓰지 않는다. 스케일러는 훈련 데이터로만 fit 하고 검증 데이터에는 transform 만 한다.\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('rides_count', axis=1)\ny = df_preset['rides_count']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = X_valid.shape[0]\n```\n\n**기준 결과:** 훈련 1,528행, 검증 383행 (1,911 x 0.2 = 382.2 를 올림). Feature 20개.\n\n**다른 풀이 (fit 과 transform 따로):**\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('rides_count', axis=1)\ny = df_preset['rides_count']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_train = scaler.transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = len(X_valid)\n```\n\n**자주 틀리는 부분:** 검증 데이터에도 fit_transform 을 하는 것.\n\n**채점 항목:**\n\n1. 답안09 정답\n2. 분할 재현\n3. 훈련 데이터로만 fit 한 표준화\n"
+    "body_md": "**학습 목표:** 회귀 문제의 분할(stratify 없이)과 StandardScaler 의 fit 대상 구분을 익힌다. 이 데이터는 날짜 순서가 있어 실제 미래 수요 예측이라면 시간 순서대로 나누어 검증하는 것이 더 적절하다.\n\n**핵심 개념:** 회귀는 타깃이 연속형이라 stratify 를 쓰지 않는다. 스케일러는 훈련 데이터로만 fit 하고 검증 데이터에는 transform 만 한다.\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('rides_count', axis=1)\ny = df_preset['rides_count']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = X_valid.shape[0]\n```\n\n**기준 결과:** 훈련 1,528행, 검증 383행 (1,911 x 0.2 = 382.2 를 올림). Feature 20개.\n\n**다른 풀이 (fit 과 transform 따로):**\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX = df_preset.drop('rides_count', axis=1)\ny = df_preset['rides_count']\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = StandardScaler()\nscaler.fit(X_train)\nX_train = scaler.transform(X_train)\nX_valid = scaler.transform(X_valid)\n답안09 = len(X_valid)\n```\n\n**자주 틀리는 부분:** 검증 데이터에도 fit_transform 을 하는 것.\n\n**채점 항목:**\n\n1. 답안09 정답\n2. 분할 재현\n3. 훈련 데이터로만 fit 한 표준화\n"
   },
   "answer": {
     "available": true,
