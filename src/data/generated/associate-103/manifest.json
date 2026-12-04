@@ -71,12 +71,12 @@
     {
       "question_id": "q07",
       "public_id": "associate-103-q07",
-      "revision": 1,
+      "revision": 2,
       "title": "결측치 처리",
       "topic": "preprocessing",
       "difficulty": "easy",
       "file": "q07.json",
-      "sha256": "2a73e6c4d44868e7da3c3b39cc6d70b2d8ef6e957408973d483f6e7321f50c73"
+      "sha256": "092c16aff4831acb74cd94c4c455b3e3b724e96d18b1b19a72395d4e8a380d76"
     },
     {
       "question_id": "q08",
@@ -236,7 +236,7 @@
     "version": "0.1.0",
     "content_contract": "1.3.0"
   },
-  "source_fingerprint": "4b1fedccac7529a89cbf7d8e0db4348f1f5ce74255d7ee2c7cd87b3a471f552c",
+  "source_fingerprint": "59e757277b24070610f1eb8362682ae4c0245ba9f764b8142ab01853e83dca97",
   "notebook": {
     "kind": "question_notebook",
     "format": "nbformat4.5",

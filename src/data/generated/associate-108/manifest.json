@@ -131,12 +131,12 @@
     {
       "question_id": "q13",
       "public_id": "associate-108-q13",
-      "revision": 1,
+      "revision": 2,
       "title": "딥러닝 회귀 모델 학습",
       "topic": "deep_learning",
       "difficulty": "hard",
       "file": "q13.json",
-      "sha256": "161a0bf395fa6da864689eea6472d7b038723f5a99bbc21a7127f227aebeff4e"
+      "sha256": "e308a497556f69ae5b835fd050844e826c8842ffc9a402fdcc5b5bac294563fe"
     },
     {
       "question_id": "q14",
@@ -236,7 +236,7 @@
     "version": "0.1.0",
     "content_contract": "1.3.0"
   },
-  "source_fingerprint": "524859d0bbc8f39b5a6b1b874c7d89368560d1976ae41f096cbe0bc6ddc59215",
+  "source_fingerprint": "9cbb915d99bb5347a52d326666cea16784c62fbf32dd31706f9a7098ceb94f00",
   "notebook": {
     "kind": "question_notebook",
     "format": "nbformat4.5",

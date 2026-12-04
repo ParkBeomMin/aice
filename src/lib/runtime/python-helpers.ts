@@ -54,9 +54,28 @@ def _acf_figures():
     plt.close("all")
     return out
 
+_acf_pd_ready = False
+
+def _acf_pandas_like_jupyter(code):
+    # Pyodide 에는 IPython 커널이 없어 pandas 가 터미널로 판단하고 display.max_columns=0 (화면 폭 자동) 이 된다.
+    # 그러면 print(df.describe()) 가 가운데 컬럼을 ... 로 생략한다. Jupyter 기본값(최대 20열, 폭 80자 줄바꿈)으로 맞춘다.
+    global _acf_pd_ready
+    if _acf_pd_ready:
+        return
+    if "pandas" not in sys.modules and not any(m in ("pandas", "seaborn", "sklearn") for m in _acf_imports(code)):
+        return
+    try:
+        import pandas as _pd
+        _pd.set_option("display.max_columns", 20)
+        _pd.set_option("display.width", 80)
+        _acf_pd_ready = True
+    except Exception:
+        pass
+
 async def _acf_run(code):
     outs = []
     ok = True
+    _acf_pandas_like_jupyter(code)
     try:
         res = await eval_code_async(code, globals=_acf_ns)
         r = _acf_result(res)

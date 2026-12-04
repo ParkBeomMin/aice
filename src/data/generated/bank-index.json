@@ -117,7 +117,7 @@
       "question_count": 14,
       "mock": false,
       "manifest_file": "associate-103/manifest.json",
-      "manifest_sha256": "24777e89d7fc4583519baf6cc0275cfd1bbca2db8891f194caa6df1cd57595e9"
+      "manifest_sha256": "582adbfff0fa16a7537621ae59ec26b7c0b2a77c3bd267502e4b3e03dc92e3ef"
     },
     {
       "pack_id": "associate-104",
@@ -162,7 +162,7 @@
       "question_count": 14,
       "mock": false,
       "manifest_file": "associate-108/manifest.json",
-      "manifest_sha256": "47e3e713a3628289bb9ffb257303e1ab8a006808f464be555fee11811a89cb18"
+      "manifest_sha256": "575920d6f53569784d435a50ee3d537d501ac109a5a62009965cc867779697ad"
     },
     {
       "pack_id": "associate-109",
